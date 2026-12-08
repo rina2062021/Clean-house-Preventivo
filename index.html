@@ -545,87 +545,53 @@ label:has(> input#operator-names) { display:none !important; }
   body:not(.pdf-export-active) #root > .min-h-screen > main { order:4; }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto {
     display:flex !important;
-    flex-direction:column !important;
-    align-items:stretch !important;
+    flex-direction:row !important;
+    align-items:center !important;
     gap:8px !important;
     width:100% !important;
     max-width:none !important;
-    padding:10px 16px !important;
+    box-sizing:border-box !important;
+    padding:10px 12px !important;
   }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:first-child {
-    flex:none !important;
-    width:100% !important;
-    gap:9px !important;
+    display:flex !important;
+    flex:0 0 auto !important;
+    width:auto !important;
+    gap:8px !important;
     min-width:0 !important;
   }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 .header-logo-box {
-    width:48px !important;
-    height:48px !important;
-    min-width:48px !important;
-    min-height:48px !important;
-    flex:0 0 48px !important;
-    border-radius:14px !important;
+    width:44px !important;
+    height:44px !important;
+    min-width:44px !important;
+    min-height:44px !important;
+    flex:0 0 44px !important;
+    border-radius:12px !important;
   }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 .header-logo-box + div {
     min-width:0 !important;
-    line-height:1.15 !important;
+    line-height:1.1 !important;
   }
-  body:not(.pdf-export-active) header.no-print.sticky.top-0 .header-logo-box + div > div:first-child { font-size:14px !important; }
-  body:not(.pdf-export-active) header.no-print.sticky.top-0 .header-logo-box + div > div:nth-child(2) {
-    margin-top:3px !important;
-    font-size:8px !important;
-    letter-spacing:.08em !important;
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 .header-logo-box + div > div:first-child {
+    font-size:13px !important;
     white-space:nowrap !important;
   }
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 .header-logo-box + div > div:nth-child(2),
   body:not(.pdf-export-active) header.no-print.sticky.top-0 .header-logo-box + div > div:nth-child(3) { display:none !important; }
-  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) {
-    display:grid !important;
-    grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) !important;
-    align-items:center !important;
-    gap:8px !important;
-    flex:none !important;
-    width:100% !important;
-    max-width:none !important;
-    min-width:0 !important;
-    overflow-wrap:anywhere !important;
-    text-align:left !important;
-  }
-  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div {
-    display:none !important;
-    color:#475569 !important;
-    font-size:10px !important;
-    font-weight:500 !important;
-    line-height:1.35 !important;
-    white-space:normal !important;
-    overflow-wrap:anywhere !important;
-  }
-  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div::before,
-  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div::after { content:none !important; }
-  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(2),
-  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(3) { display:block !important; }
-  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(2) {
-    color:#0a1931 !important;
-    font-size:12px !important;
-    font-weight:800 !important;
-    white-space:nowrap !important;
-  }
-  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(3) {
-    font-size:9px !important;
-    line-height:1.2 !important;
-  }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 {
     position:static !important;
     top:auto !important;
   }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) {
     display:flex !important;
+    flex:1 1 auto !important;
     flex-direction:column !important;
-    align-items:stretch !important;
+    align-items:flex-end !important;
     gap:2px !important;
-    width:100% !important;
+    width:auto !important;
     max-width:none !important;
     min-width:0 !important;
-    text-align:left !important;
+    text-align:right !important;
   }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div {
     display:block !important;
@@ -638,32 +604,30 @@ label:has(> input#operator-names) { display:none !important; }
     font-weight:400 !important;
     line-height:1.3 !important;
     white-space:normal !important;
-    overflow-wrap:anywhere !important;
+  }
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div::before,
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div::after {
+    content:none !important;
   }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(n+4) {
     display:none !important;
   }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(1)::before {
-    content:"P.IVA 14884440968\A CF NSASDY88R28Z336M\A REA MI-2812992" !important;
+    content:"Tel +39 331 4307261" !important;
   }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(2)::before {
-    content:"Tel +39 331 4307261\A WhatsApp +39 334 624 8590" !important;
+    content:"WhatsApp +39 334 624 8590" !important;
   }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(3)::before {
-    content:"VIA FRANCESCO CORDONI 24, 20077 MELEGNANO (MI)\A PEC: clean_house@legalmail.it\A Email info@chcleanhouse.it" !important;
+    content:"Email info@chcleanhouse.it" !important;
   }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(-n+3)::before {
     display:block !important;
     color:#475569 !important;
     font-size:10px !important;
     font-weight:400 !important;
-    line-height:1.3 !important;
-    white-space:pre-line !important;
-    overflow-wrap:anywhere !important;
-    word-break:normal !important;
-  }
-  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div::after {
-    content:none !important;
+    line-height:1.35 !important;
+    white-space:nowrap !important;
   }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 [class~="lg:hidden"] { display:none !important; }
   body:not(.pdf-export-active) .hero-strip > div.mx-auto {
