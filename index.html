@@ -613,6 +613,58 @@ label:has(> input#operator-names) { display:none !important; }
     font-size:9px !important;
     line-height:1.2 !important;
   }
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 {
+    position:static !important;
+    top:auto !important;
+  }
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:2px !important;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    text-align:left !important;
+  }
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div {
+    display:block !important;
+    box-sizing:border-box !important;
+    width:100% !important;
+    min-width:0 !important;
+    margin:0 !important;
+    color:transparent !important;
+    font-size:0 !important;
+    font-weight:400 !important;
+    line-height:1.3 !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+  }
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(n+4) {
+    display:none !important;
+  }
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(1)::before {
+    content:"P.IVA 14884440968\A CF NSASDY88R28Z336M\A REA MI-2812992" !important;
+  }
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(2)::before {
+    content:"Tel +39 331 4307261\A WhatsApp +39 334 624 8590" !important;
+  }
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(3)::before {
+    content:"VIA FRANCESCO CORDONI 24, 20077 MELEGNANO (MI)\A PEC: clean_house@legalmail.it\A Email info@chcleanhouse.it" !important;
+  }
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div:nth-child(-n+3)::before {
+    display:block !important;
+    color:#475569 !important;
+    font-size:10px !important;
+    font-weight:400 !important;
+    line-height:1.3 !important;
+    white-space:pre-line !important;
+    overflow-wrap:anywhere !important;
+    word-break:normal !important;
+  }
+  body:not(.pdf-export-active) header.no-print.sticky.top-0 > div.mx-auto > div:nth-child(2) > div::after {
+    content:none !important;
+  }
   body:not(.pdf-export-active) header.no-print.sticky.top-0 [class~="lg:hidden"] { display:none !important; }
   body:not(.pdf-export-active) .hero-strip > div.mx-auto {
     display:flex !important;
@@ -977,14 +1029,13 @@ label:has(> input#operator-names) { display:none !important; }
   body:not(.pdf-export-active) .configurator-sticky-total {
     width:auto !important;
     max-width:none !important;
-    left:12px !important;
-    right:12px !important;
-    position:static !important;
-    width:auto !important;
-    max-width:none !important;
+    position:sticky !important;
+    top:8px !important;
+    bottom:auto !important;
+    z-index:62 !important;
     left:auto !important;
     right:auto !important;
-    bottom:auto !important;
+    align-self:stretch !important;
     margin:14px 14px 0 !important;
     min-height:68px !important;
     padding:12px 16px !important;
