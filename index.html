@@ -465,6 +465,25 @@ label:has(> input#operator-names) { display:none !important; }
     font-size:12px !important;
   }
 }
+@media screen and (max-width:760px) {
+  #root [class~="md:grid-cols-2"] { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  #root [class~="sm:flex-row"],
+  #root [class~="lg:flex-row"] { flex-direction:row !important; }
+  #root [class~="sm:gap-6"] { gap:24px !important; }
+  #root [class~="lg:block"] { display:block !important; }
+  #root [class~="lg:flex"] { display:flex !important; }
+  #root [class~="lg:hidden"] { display:none !important; }
+  #root [class~="lg:items-center"] { align-items:center !important; }
+  #root [class~="lg:p-7"] { padding:28px !important; }
+  #root [class~="lg:pb-28"] { padding-bottom:112px !important; }
+  #root [class~="lg:px-8"] { padding-right:32px !important; padding-left:32px !important; }
+  #root [class~="lg:py-4"] { padding-top:16px !important; padding-bottom:16px !important; }
+  #root [class~="lg:py-8"] { padding-top:32px !important; padding-bottom:32px !important; }
+  #root [class~="lg:text-[11px]"] { font-size:11px !important; }
+  #root [class~="lg:text-[13px]"] { font-size:13px !important; }
+  #root [class~="lg:text-[24px]"] { font-size:24px !important; }
+  #root [class~="lg:text-[30px]"] { font-size:30px !important; }
+}
 </style><style>
 @font-face {
   font-family: "Optimistic";
