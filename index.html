@@ -985,6 +985,65 @@ label:has(> input#operator-names) { display:none !important; }
     line-height:1.2 !important;
     overflow-wrap:anywhere !important;
   }
+  body:not(.pdf-export-active) .garden-package-configurator .grid:has(> .garden-package-card) {
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:12px !important;
+  }
+  body:not(.pdf-export-active) .garden-package-card > div:first-child {
+    box-sizing:border-box !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:flex-start !important;
+    gap:12px !important;
+    width:100% !important;
+  }
+  body:not(.pdf-export-active) .garden-package-card > div:first-child > div:nth-child(2) {
+    order:1 !important;
+    box-sizing:border-box !important;
+    width:100% !important;
+    min-width:0 !important;
+    flex:0 0 auto !important;
+    font-size:12px !important;
+    line-height:1.4 !important;
+  }
+  body:not(.pdf-export-active) .garden-package-card > div:first-child > div:nth-child(3) {
+    order:2 !important;
+    box-sizing:border-box !important;
+    width:100% !important;
+    min-width:0 !important;
+    flex:0 0 auto !important;
+  }
+  body:not(.pdf-export-active) .garden-package-card > div:first-child > div:nth-child(3) > div:first-child {
+    margin-bottom:8px !important;
+    text-align:left !important;
+    font-size:12px !important;
+  }
+  body:not(.pdf-export-active) .garden-package-card > div:first-child > div:nth-child(3) > div:last-child > button {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px !important;
+    box-sizing:border-box !important;
+    width:100% !important;
+    min-height:52px !important;
+    padding:10px 12px !important;
+    border-radius:12px !important;
+    font-size:12px !important;
+    line-height:1.25 !important;
+    text-align:left !important;
+    white-space:normal !important;
+  }
+  body:not(.pdf-export-active) .garden-package-card > div:first-child > button:first-child {
+    order:3 !important;
+    box-sizing:border-box !important;
+    align-self:stretch !important;
+    width:100% !important;
+    min-width:0 !important;
+    padding:12px 0 0 !important;
+    border-top:1px solid rgba(148,163,184,.45) !important;
+    flex:0 0 auto !important;
+  }
   body:not(.pdf-export-active) footer { margin-top:16px !important; }
   body:not(.pdf-export-active) footer > div {
     display:flex !important;
@@ -2980,5 +3039,4 @@ f("div",{children:"• Ceratura scale se presente marmo"})
 })();
 </script>
 </body>
-</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="7b9d8ea2-3312-45e9-a3c2-c32b916d48be" data-app-host="app.netlify.com" data-account-tier="free"></script>
-<script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="e8ddc4ab-7062-44d9-9c36-4d435b356cc3" data-app-host="app.netlify.com"></script>
+</html>
