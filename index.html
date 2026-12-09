@@ -3016,23 +3016,50 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       window.setTimeout(()=>URL.revokeObjectURL(downloadUrl),60000);
     }
 
-    function openPdfInWindow(pdfBlob,outputWindow,printAfterLoad=false){
+    function printPdf(pdfBlob){
+      const pdfUrl=URL.createObjectURL(pdfBlob);
+      const iframe=document.createElement("iframe");
+      iframe.title="Stampa preventivo CLEAN HOUSE";
+      iframe.style.cssText="position:fixed;top:0;left:-10000px;width:100vw;height:100vh;border:0;z-index:-1";
+      let cleanupTimer;
+      let printStarted=false;
+      const cleanup=()=>{
+        window.clearTimeout(cleanupTimer);
+        iframe.remove();
+        URL.revokeObjectURL(pdfUrl);
+      };
+      iframe.onload=()=>{
+        if(printStarted)return;
+        printStarted=true;
+        const printWindow=iframe.contentWindow;
+        if(!printWindow){
+          cleanup();
+          alert("Impossibile aprire il PDF per la stampa.");
+          return;
+        }
+        printWindow.addEventListener("afterprint",cleanup,{once:true});
+        window.setTimeout(()=>{
+          try{
+            printWindow.focus();
+            printWindow.print();
+          }catch(error){
+            console.error("PDF print failed",error);
+            cleanup();
+            alert("Impossibile avviare la stampa del PDF. Riprova.");
+          }
+        },250);
+      };
+      iframe.onerror=()=>{
+        cleanup();
+        alert("Impossibile caricare il PDF per la stampa.");
+      };
+      document.body.append(iframe);
+      cleanupTimer=window.setTimeout(cleanup,60000);
+      iframe.src=pdfUrl;
+    }
+
+    function openPdfInWindow(pdfBlob,outputWindow){
       const previewUrl=URL.createObjectURL(pdfBlob);
-      if(printAfterLoad){
-        outputWindow.addEventListener("load",()=>{
-          window.setTimeout(()=>{
-            if(!outputWindow.closed){
-              try{
-                outputWindow.focus();
-                outputWindow.print();
-              }catch(error){
-                console.error("PDF print failed",error);
-                alert("PDF aperto nel visualizzatore. Avvia la stampa dal comando Stampa del visualizzatore.");
-              }
-            }
-          },250);
-        },{once:true});
-      }
       try{
         outputWindow.location.replace(`${previewUrl}#view=FitH`);
       }catch(error){
@@ -3047,22 +3074,50 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       },1000);
     }
 
+    async function copyPublicLink(){
+      const publicLink="https://www.chcleanhouse.it";
+      if(navigator.clipboard?.writeText){
+        try{
+          await navigator.clipboard.writeText(publicLink);
+          return;
+        }catch(error){
+          console.warn("Clipboard API unavailable; trying the browser copy fallback.",error);
+        }
+      }
+      const textArea=document.createElement("textarea");
+      textArea.value=publicLink;
+      textArea.setAttribute("readonly","");
+      textArea.style.cssText="position:fixed;top:0;left:-9999px";
+      document.body.append(textArea);
+      textArea.select();
+      let copied=false;
+      try{
+        copied=document.execCommand("copy");
+      }catch(error){
+        console.warn("Legacy clipboard fallback failed.",error);
+      }finally{
+        textArea.remove();
+      }
+      if(!copied)throw new Error(`PDF scaricato, ma copia del link non riuscita. Copialo manualmente: ${publicLink}`);
+    }
+
     async function sharePdf(pdfBlob,fileName){
       const file=new File([pdfBlob],fileName,{type:"application/pdf"});
       if(typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]})){
         try{
           await navigator.share({files:[file],title:"Preventivo CLEAN HOUSE"});
+          return;
         }catch(error){
           if(error.name==="AbortError")return;
           if(error.name==="NotAllowedError"||error.name==="NotSupportedError"){
-            downloadPdf(pdfBlob,fileName);
-            return;
+            console.warn("File sharing unavailable; downloading the PDF and copying the site link.",error);
+          }else{
+            throw error;
           }
-          throw error;
         }
-        return;
       }
       downloadPdf(pdfBlob,fileName);
+      await copyPublicLink();
     }
 
     async function ensureHtml2PdfLoaded(){
@@ -3107,7 +3162,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       await prepareImages(exportRoot);
       await ensureHtml2PdfLoaded();
       if(typeof window.html2pdf!=="function")throw new Error("Il generatore PDF non è disponibile.");
-      const needsNativeWindow=outputMode==="print"||(outputMode==="view"&&outputWindow);
+      const needsNativeWindow=outputMode==="view"&&outputWindow;
       if(outputMode==="view"&&!needsNativeWindow)createPreview(exportRoot,modes);
       const renderHost=document.createElement("div");
       renderHost.id="pdf-render-host";
@@ -3116,7 +3171,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       renderHost.append(exportRoot);
       document.body.append(renderHost);
       const fileServices=modes.map(mode=>serviceLabels[mode].toUpperCase().replace(/\s+/g,"_")).join("_");
-      const fileName=`CLEAN_HOUSE_${fileServices}.pdf`;
+      const fileName=outputMode==="download"?"Preventivo-Clean-House.pdf":outputMode==="share"?"Preventivo.pdf":`CLEAN_HOUSE_${fileServices}.pdf`;
       const options={
         margin:0,
         image:{type:"jpeg",quality:.98},
@@ -3134,8 +3189,10 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         pdfBlob=await pdfWorker.outputPdf("blob");
         if(outputMode==="download"){
           downloadPdf(pdfBlob,fileName);
+        }else if(outputMode==="print"){
+          printPdf(pdfBlob);
         }else if(needsNativeWindow){
-          openPdfInWindow(pdfBlob,outputWindow,outputMode==="print");
+          openPdfInWindow(pdfBlob,outputWindow);
         }else if(outputMode==="share"){
           await sharePdf(pdfBlob,fileName);
         }
@@ -3181,7 +3238,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
           }catch(error){
             outputWindow?.close();
             console.error("PDF generation failed",error);
-            alert(outputMode==="view"?"Impossibile caricare o visualizzare il PDF. Verifica la connessione e riprova.":outputMode==="share"?"Impossibile condividere il PDF. Riprova o scarica il file.":"Errore durante la generazione PDF. Riprova.");
+            alert(outputMode==="view"?"Impossibile caricare o visualizzare il PDF. Verifica la connessione e riprova.":outputMode==="share"?(error.message||"Impossibile condividere il PDF. Riprova."):outputMode==="print"?"Impossibile preparare la stampa PDF. Riprova.":"Errore durante la generazione PDF. Riprova.");
           }finally{
             unified.disabled=false;
             const currentModes=selectedModes(originalButtons());
@@ -3273,7 +3330,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
     }
     if(combinedPdfButton.disabled)return;
     let outputWindow=null;
-    if(outputMode==="print"||(outputMode==="view"&&window.matchMedia("(max-width:760px)").matches)){
+    if(outputMode==="view"&&window.matchMedia("(max-width:760px)").matches){
       outputWindow=window.open("about:blank","_blank");
       if(!outputWindow){
         alert("Il browser ha bloccato l'apertura del PDF. Consenti l'apertura in una nuova scheda e riprova.");
