@@ -2524,17 +2524,42 @@ f("div",{children:"• Ceratura scale se presente marmo"})
     }
 
     async function prepareImages(root){
-      await Promise.all(Array.from(root.querySelectorAll("img"),async image=>{
-        if(!image.complete||!image.naturalWidth)await image.decode();
-        if(!image.naturalWidth)throw new Error(`Immagine PDF non caricata: ${image.alt||image.src}`);
-        if(!image.src.startsWith("data:")){
-          const canvas=document.createElement("canvas");
-          canvas.width=image.naturalWidth;
-          canvas.height=image.naturalHeight;
-          canvas.getContext("2d").drawImage(image,0,0);
-          image.src=canvas.toDataURL("image/png");
+      if(document.fonts?.ready){
+        try{
+          await document.fonts.ready;
+        }catch(error){
+          console.warn("PDF font loading failed; using available fallback fonts.",error);
         }
-        image.style.display="block";
+      }
+      await Promise.all(Array.from(root.querySelectorAll("img"),async image=>{
+        const isLogo=image.alt==="Clean House Logo";
+        try{
+          if(!image.complete||!image.naturalWidth){
+            if(typeof image.decode==="function")await image.decode();
+            else await new Promise((resolve,reject)=>{
+              image.addEventListener("load",resolve,{once:true});
+              image.addEventListener("error",()=>reject(new Error("Immagine non caricata.")),{once:true});
+            });
+          }
+          if(!image.naturalWidth)throw new Error("Immagine non caricata.");
+          if(!image.src.startsWith("data:")){
+            const canvas=document.createElement("canvas");
+            canvas.width=image.naturalWidth;
+            canvas.height=image.naturalHeight;
+            const context=canvas.getContext("2d");
+            if(!context)throw new Error("Impossibile elaborare l'immagine.");
+            context.drawImage(image,0,0);
+            image.src=canvas.toDataURL("image/png");
+          }
+          image.style.display="block";
+        }catch(error){
+          if(isLogo){
+            console.warn("Logo PDF non disponibile; continuo senza logo.",error);
+            image.remove();
+            return;
+          }
+          throw new Error(`Immagine PDF non disponibile (${image.alt||image.src}): ${error.message||error}`);
+        }
       }));
     }
 
@@ -3142,8 +3167,8 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       if(typeof window.html2pdf!=="function")throw new Error("Il generatore PDF non è disponibile.");
     }
 
-    async function exportCombined(modes,outputMode="download",outputWindow=null){
-      if(!modes.length)return;
+    async function generatePdfBlob(modes){
+      if(!modes.length)throw new Error("Seleziona un servizio per generare il PDF.");
       const source=document.getElementById("pdf-template");
       if(!source)throw new Error("Modello PDF non trovato.");
       const exportRoot=document.createElement("div");
@@ -3162,16 +3187,13 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       await prepareImages(exportRoot);
       await ensureHtml2PdfLoaded();
       if(typeof window.html2pdf!=="function")throw new Error("Il generatore PDF non è disponibile.");
-      const needsNativeWindow=outputMode==="view"&&outputWindow;
-      if(outputMode==="view"&&!needsNativeWindow)createPreview(exportRoot,modes);
+      const previewRoot=exportRoot.cloneNode(true);
       const renderHost=document.createElement("div");
       renderHost.id="pdf-render-host";
       renderHost.setAttribute("aria-hidden","true");
       renderHost.style.cssText="position:fixed;top:0;left:0;z-index:-1;width:210mm;max-width:none;pointer-events:none";
       renderHost.append(exportRoot);
       document.body.append(renderHost);
-      const fileServices=modes.map(mode=>serviceLabels[mode].toUpperCase().replace(/\s+/g,"_")).join("_");
-      const fileName=outputMode==="download"?"Preventivo-Clean-House.pdf":outputMode==="share"?"Preventivo.pdf":`CLEAN_HOUSE_${fileServices}.pdf`;
       const options={
         margin:0,
         image:{type:"jpeg",quality:.98},
@@ -3185,22 +3207,29 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       try{
         exportFitPages=fitPagesToPrintableArea(Array.from(exportRoot.children),296);
         exportRoot.style.cssText="width:210mm;max-width:100%;margin:0;padding:0;background:#fff";
-        const pdfWorker=window.html2pdf().set({...options,filename:fileName}).from(exportRoot);
+        const pdfWorker=window.html2pdf().set(options).from(exportRoot);
         pdfBlob=await pdfWorker.outputPdf("blob");
-        if(outputMode==="download"){
-          downloadPdf(pdfBlob,fileName);
-        }else if(outputMode==="print"){
-          printPdf(pdfBlob);
-        }else if(needsNativeWindow){
-          openPdfInWindow(pdfBlob,outputWindow);
-        }else if(outputMode==="share"){
-          await sharePdf(pdfBlob,fileName);
-        }
+        if(!(pdfBlob instanceof Blob)||pdfBlob.type!=="application/pdf"||!pdfBlob.size)throw new Error("Il generatore non ha prodotto un PDF valido.");
+        return {pdfBlob,previewRoot};
       }finally{
         if(exportFitPages.length)restorePdfPages(exportFitPages);
         renderHost.remove();
         if(originalRootStyle===null)exportRoot.removeAttribute("style");
         else exportRoot.setAttribute("style",originalRootStyle);
+      }
+    }
+
+    async function exportCombined(modes,outputMode="download",outputWindow=null){
+      const {pdfBlob,previewRoot}=await generatePdfBlob(modes);
+      if(outputMode==="download"){
+        downloadPdf(pdfBlob,"Preventivo-Clean-House.pdf");
+      }else if(outputMode==="print"){
+        printPdf(pdfBlob);
+      }else if(outputMode==="view"){
+        if(outputWindow)openPdfInWindow(pdfBlob,outputWindow);
+        else createPreview(previewRoot,modes);
+      }else if(outputMode==="share"){
+        await sharePdf(pdfBlob,"Preventivo.pdf");
       }
     }
 
@@ -3238,7 +3267,8 @@ f("div",{children:"• Ceratura scale se presente marmo"})
           }catch(error){
             outputWindow?.close();
             console.error("PDF generation failed",error);
-            alert(outputMode==="view"?"Impossibile caricare o visualizzare il PDF. Verifica la connessione e riprova.":outputMode==="share"?(error.message||"Impossibile condividere il PDF. Riprova."):outputMode==="print"?"Impossibile preparare la stampa PDF. Riprova.":"Errore durante la generazione PDF. Riprova.");
+            const fallback=outputMode==="view"?"Impossibile caricare o visualizzare il PDF. Verifica la connessione e riprova.":outputMode==="share"?"Impossibile condividere il PDF. Riprova.":outputMode==="print"?"Impossibile preparare la stampa PDF. Riprova.":"Errore durante la generazione PDF. Riprova.";
+            alert(error instanceof Error?`${fallback} ${error.message}`:fallback);
           }finally{
             unified.disabled=false;
             const currentModes=selectedModes(originalButtons());
