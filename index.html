@@ -2977,8 +2977,8 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         const pageStyle=getComputedStyle(page);
         const naturalWidth=page.scrollWidth;
         const naturalHeight=page.scrollHeight;
-        const availableWidth=210*96/25.4-2;
-        const availableHeight=pageHeightMm*96/25.4-2;
+        const availableWidth=210*96/25.4;
+        const availableHeight=pageHeightMm*96/25.4;
         const scale=Math.min(availableWidth/naturalWidth,availableHeight/naturalHeight,1);
         const content=document.createElement("div");
         content.style.cssText=`position:absolute;top:0;left:${(availableWidth-naturalWidth*scale)/2}px;width:${naturalWidth}px;height:${naturalHeight}px;box-sizing:border-box;padding:${pageStyle.padding};background:${pageStyle.backgroundColor};color:${pageStyle.color};font-family:${pageStyle.fontFamily};font-size:${pageStyle.fontSize};line-height:${pageStyle.lineHeight};display:flex;flex-direction:column;justify-content:${pageStyle.justifyContent};gap:${pageStyle.gap};transform:scale(${scale});transform-origin:top left;overflow:hidden`;
@@ -3045,7 +3045,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       const pdfUrl=URL.createObjectURL(pdfBlob);
       const iframe=document.createElement("iframe");
       iframe.title="Stampa preventivo CLEAN HOUSE";
-      iframe.style.cssText="position:fixed;top:0;left:-10000px;width:100vw;height:100vh;border:0;z-index:-1";
+      iframe.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;opacity:0;pointer-events:none;border:0;z-index:-1";
       let cleanupTimer;
       let printStarted=false;
       const cleanup=()=>{
@@ -3080,7 +3080,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       };
       document.body.append(iframe);
       cleanupTimer=window.setTimeout(cleanup,60000);
-      iframe.src=pdfUrl;
+      iframe.src=`${pdfUrl}#view=Fit`;
     }
 
     function openPdfInWindow(pdfBlob,outputWindow){
@@ -3205,7 +3205,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       let exportFitPages=[];
       let pdfBlob;
       try{
-        exportFitPages=fitPagesToPrintableArea(Array.from(exportRoot.children),296);
+        exportFitPages=fitPagesToPrintableArea(Array.from(exportRoot.children),296.7);
         exportRoot.style.cssText="width:210mm;max-width:100%;margin:0;padding:0;background:#fff";
         const pdfWorker=window.html2pdf().set(options).from(exportRoot);
         pdfBlob=await pdfWorker.outputPdf("blob");
