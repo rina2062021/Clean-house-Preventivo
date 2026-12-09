@@ -456,6 +456,8 @@ label:has(> input#operator-names) { display:none !important; }
 }
 @media (max-width:760px) {
   .garden-print-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .garden-print-buttons > .garden-download-button,
+  .garden-print-buttons > .garden-print-button { display:none !important; }
   .configurator-sticky-total { bottom:calc(124px + env(safe-area-inset-bottom)); }
   #root { padding-bottom:220px !important; }
 }
