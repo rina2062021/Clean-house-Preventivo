@@ -524,7 +524,7 @@ label:has(> input#operator-names) { display:none !important; }
   body:not(.pdf-export-active) #root {
     width:100% !important;
     max-width:100% !important;
-    height:calc(100svh - 140px - env(safe-area-inset-bottom));
+    height:calc(100svh - 68px - env(safe-area-inset-bottom));
     min-height:0;
     zoom:1 !important;
     overflow-y:auto;
@@ -1257,6 +1257,11 @@ label:has(> input#operator-names) { display:none !important; }
   body:not(.pdf-export-active) .garden-print-buttons {
     grid-template-columns:repeat(3,minmax(0,1fr)) !important;
     align-items:center !important;
+    padding:0 12px calc(env(safe-area-inset-bottom) + 12px) !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
   }
   body:not(.pdf-export-active) .garden-print-buttons > .garden-view-button,
   body:not(.pdf-export-active) .garden-print-buttons > .garden-share-wrap > .garden-share-button {
