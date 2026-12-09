@@ -441,9 +441,6 @@ body.pdf-export-active .garden-whatsapp-fab { display:none !important; }
 .garden-print-buttons .garden-share-button { border:0; background:linear-gradient(110deg,#1E88E5,#1565C0); color:#fff; }
 .garden-print-buttons.is-disabled > button,.garden-print-buttons.is-disabled .garden-share-button { opacity:.5; filter:grayscale(1); }
 .garden-share-wrap { position:relative; min-width:0; }
-.garden-share-menu { position:absolute; right:0; bottom:calc(100% + 8px); z-index:61; display:flex; width:max-content; min-width:220px; flex-direction:column; gap:4px; padding:8px; border:1px solid #e5e7eb; border-radius:12px; background:#fff; box-shadow:0 8px 24px rgba(15,23,42,.2); }
-.garden-share-menu button { width:100%; border:0; border-radius:8px; background:#fff; padding:10px 12px; text-align:left; font-size:13px; font-weight:700; color:#111; }
-.garden-share-menu button:hover { background:#f3f4f6; }
 #pdf-preview-wrapper { padding-bottom:24px !important; }
 @media print { .garden-print-buttons,[data-combined-pdf-button="true"] { display:none !important; } }
 label:has(> input#operator-names) { display:none !important; }
@@ -2873,8 +2870,8 @@ f("div",{children:"• Ceratura scale se presente marmo"})
     function createPreview(root,modes){
       document.getElementById("combined-pdf-preview")?.remove();
       const mobilePreview=window.matchMedia("(max-width:760px)").matches;
-      const previewRoot=mobilePreview?root.cloneNode(true):root;
-      if(mobilePreview)previewRoot.id="combined-pdf-preview-pages";
+      const previewRoot=root.cloneNode(true);
+      previewRoot.id="combined-pdf-preview-pages";
       const overlay=document.createElement("div");
       overlay.id="combined-pdf-preview";
       overlay.style.cssText=mobilePreview
@@ -3007,19 +3004,65 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       });
     }
 
-    function printCombined(){
-      const printFitPages=fitPagesToPrintableArea(Array.from(document.querySelectorAll("#combined-pdf-preview [data-pdf-preview-page]")));
-      const printStyle=document.createElement("style");
-      printStyle.textContent="@page{size:A4;margin:0}@media print{button,.combined-pdf-action-bar,.combined-pdf-toolbar,.garden-print-buttons{display:none!important}body.pdf-export-active>*{display:none!important}body.pdf-export-active #combined-pdf-preview{display:block!important;position:static!important;inset:auto!important;padding:0!important;overflow:visible!important;background:#fff!important}body.pdf-export-active #combined-pdf-preview,body.pdf-export-active #combined-pdf-preview *{visibility:visible!important}body.pdf-export-active #combined-pdf-preview>div{width:auto!important;max-height:none!important;overflow:visible!important;padding:0!important;background:#fff!important}body.pdf-export-active #combined-pdf-preview [data-pdf-preview-page]{position:relative!important;display:block!important;width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;max-width:none!important;margin:0!important;padding:0!important;box-sizing:border-box!important;overflow:hidden!important;transform:none!important;break-before:auto!important;page-break-before:auto!important;break-inside:avoid!important;page-break-inside:avoid!important;break-after:page!important;page-break-after:always!important;box-shadow:none!important}body.pdf-export-active #combined-pdf-preview [data-pdf-preview-page]:last-child{break-after:auto!important;page-break-after:auto!important}}";
-      document.head.append(printStyle);
-      document.body.classList.add("pdf-export-active");
-      try{
-        window.print();
-      }finally{
-        document.body.classList.remove("pdf-export-active");
-        printStyle.remove();
-        restorePdfPages(printFitPages);
+    function downloadPdf(pdfBlob,fileName){
+      const downloadUrl=URL.createObjectURL(pdfBlob);
+      const downloadLink=document.createElement("a");
+      downloadLink.href=downloadUrl;
+      downloadLink.download=fileName;
+      downloadLink.style.display="none";
+      document.body.append(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      window.setTimeout(()=>URL.revokeObjectURL(downloadUrl),60000);
+    }
+
+    function openPdfInWindow(pdfBlob,outputWindow,printAfterLoad=false){
+      const previewUrl=URL.createObjectURL(pdfBlob);
+      if(printAfterLoad){
+        outputWindow.addEventListener("load",()=>{
+          window.setTimeout(()=>{
+            if(!outputWindow.closed){
+              try{
+                outputWindow.focus();
+                outputWindow.print();
+              }catch(error){
+                console.error("PDF print failed",error);
+                alert("PDF aperto nel visualizzatore. Avvia la stampa dal comando Stampa del visualizzatore.");
+              }
+            }
+          },250);
+        },{once:true});
       }
+      try{
+        outputWindow.location.replace(`${previewUrl}#view=FitH`);
+      }catch(error){
+        URL.revokeObjectURL(previewUrl);
+        throw error;
+      }
+      const cleanupPreviewUrl=window.setInterval(()=>{
+        if(outputWindow.closed){
+          window.clearInterval(cleanupPreviewUrl);
+          URL.revokeObjectURL(previewUrl);
+        }
+      },1000);
+    }
+
+    async function sharePdf(pdfBlob,fileName){
+      const file=new File([pdfBlob],fileName,{type:"application/pdf"});
+      if(typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]})){
+        try{
+          await navigator.share({files:[file],title:"Preventivo CLEAN HOUSE"});
+        }catch(error){
+          if(error.name==="AbortError")return;
+          if(error.name==="NotAllowedError"||error.name==="NotSupportedError"){
+            downloadPdf(pdfBlob,fileName);
+            return;
+          }
+          throw error;
+        }
+        return;
+      }
+      downloadPdf(pdfBlob,fileName);
     }
 
     async function ensureHtml2PdfLoaded(){
@@ -3044,7 +3087,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       if(typeof window.html2pdf!=="function")throw new Error("Il generatore PDF non è disponibile.");
     }
 
-    async function exportCombined(modes,outputMode="download",nativePreviewWindow=null){
+    async function exportCombined(modes,outputMode="download",outputWindow=null){
       if(!modes.length)return;
       const source=document.getElementById("pdf-template");
       if(!source)throw new Error("Modello PDF non trovato.");
@@ -3064,17 +3107,14 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       await prepareImages(exportRoot);
       await ensureHtml2PdfLoaded();
       if(typeof window.html2pdf!=="function")throw new Error("Il generatore PDF non è disponibile.");
-      const mobileRender=window.matchMedia("(max-width:760px)").matches;
-      if(!(outputMode==="view"&&nativePreviewWindow))createPreview(exportRoot,modes);
-      let renderHost=null;
-      if(mobileRender){
-        renderHost=document.createElement("div");
-        renderHost.id="pdf-render-host";
-        renderHost.setAttribute("aria-hidden","true");
-        renderHost.style.cssText="position:fixed;top:0;left:0;z-index:-1;width:210mm;max-width:none;pointer-events:none";
-        renderHost.append(exportRoot);
-        document.body.append(renderHost);
-      }
+      const needsNativeWindow=outputMode==="print"||(outputMode==="view"&&outputWindow);
+      if(outputMode==="view"&&!needsNativeWindow)createPreview(exportRoot,modes);
+      const renderHost=document.createElement("div");
+      renderHost.id="pdf-render-host";
+      renderHost.setAttribute("aria-hidden","true");
+      renderHost.style.cssText="position:fixed;top:0;left:0;z-index:-1;width:210mm;max-width:none;pointer-events:none";
+      renderHost.append(exportRoot);
+      document.body.append(renderHost);
       const fileServices=modes.map(mode=>serviceLabels[mode].toUpperCase().replace(/\s+/g,"_")).join("_");
       const fileName=`CLEAN_HOUSE_${fileServices}.pdf`;
       const options={
@@ -3093,32 +3133,15 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         const pdfWorker=window.html2pdf().set({...options,filename:fileName}).from(exportRoot);
         pdfBlob=await pdfWorker.outputPdf("blob");
         if(outputMode==="download"){
-          const downloadUrl=URL.createObjectURL(pdfBlob);
-          const downloadLink=document.createElement("a");
-          downloadLink.href=downloadUrl;
-          downloadLink.download=fileName;
-          document.body.append(downloadLink);
-          downloadLink.click();
-          downloadLink.remove();
-          window.setTimeout(()=>URL.revokeObjectURL(downloadUrl),10000);
-        }else if(outputMode==="view"&&nativePreviewWindow){
-          const previewUrl=URL.createObjectURL(pdfBlob);
-          try{
-            nativePreviewWindow.location.replace(`${previewUrl}#view=FitH`);
-          }catch(error){
-            URL.revokeObjectURL(previewUrl);
-            throw error;
-          }
-          const cleanupPreviewUrl=window.setInterval(()=>{
-            if(nativePreviewWindow.closed){
-              window.clearInterval(cleanupPreviewUrl);
-              URL.revokeObjectURL(previewUrl);
-            }
-          },1000);
+          downloadPdf(pdfBlob,fileName);
+        }else if(needsNativeWindow){
+          openPdfInWindow(pdfBlob,outputWindow,outputMode==="print");
+        }else if(outputMode==="share"){
+          await sharePdf(pdfBlob,fileName);
         }
       }finally{
         if(exportFitPages.length)restorePdfPages(exportFitPages);
-        renderHost?.remove();
+        renderHost.remove();
         if(originalRootStyle===null)exportRoot.removeAttribute("style");
         else exportRoot.setAttribute("style",originalRootStyle);
       }
@@ -3143,22 +3166,22 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         unified.addEventListener("click",async()=>{
           const currentModes=selectedModes(originalButtons());
           const outputMode=unified._pdfOutputMode||"download";
-          const nativePreviewWindow=unified._pdfPreviewWindow||null;
+          const outputWindow=unified._pdfOutputWindow||null;
           unified._pdfOutputMode=null;
-          unified._pdfPreviewWindow=null;
+          unified._pdfOutputWindow=null;
           if(!currentModes.length){
-            nativePreviewWindow?.close();
+            outputWindow?.close();
             alert("Seleziona un servizio");
             return;
           }
           unified.disabled=true;
           unified.textContent="Preparazione PDF...";
           try{
-            await exportCombined(currentModes,outputMode,nativePreviewWindow);
+            await exportCombined(currentModes,outputMode,outputWindow);
           }catch(error){
-            nativePreviewWindow?.close();
+            outputWindow?.close();
             console.error("PDF generation failed",error);
-            alert(outputMode==="view"?"Impossibile caricare o visualizzare il PDF. Verifica la connessione e riprova.":"Errore durante la generazione del PDF. Riprova.");
+            alert(outputMode==="view"?"Impossibile caricare o visualizzare il PDF. Verifica la connessione e riprova.":outputMode==="share"?"Impossibile condividere il PDF. Riprova o scarica il file.":"Errore durante la generazione PDF. Riprova.");
           }finally{
             unified.disabled=false;
             const currentModes=selectedModes(originalButtons());
@@ -3213,22 +3236,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
   share.type="button";
   share.className="garden-share-button";
   share.textContent="🔗 Condividi Preventivo";
-  share.setAttribute("aria-haspopup","menu");
-  share.setAttribute("aria-expanded","false");
-  const menu=document.createElement("div");
-  menu.className="garden-share-menu";
-  menu.setAttribute("role","menu");
-  menu.style.display="none";
-  const whatsapp=document.createElement("button");
-  whatsapp.type="button";
-  whatsapp.setAttribute("role","menuitem");
-  whatsapp.innerHTML='<span style="color:#25D366">● </span>Condividi su WhatsApp';
-  const gmail=document.createElement("button");
-  gmail.type="button";
-  gmail.setAttribute("role","menuitem");
-  gmail.innerHTML='<span style="color:#D93025">✉ </span>Condividi via Gmail';
-  menu.append(whatsapp,gmail);
-  shareWrap.append(share,menu);
+  shareWrap.append(share);
   bar.append(view,download,print,shareWrap);
   document.body.append(bar);
   const whatsappFab=document.createElement("a");
@@ -3256,62 +3264,32 @@ f("div",{children:"• Ceratura scale se presente marmo"})
     }
     return true;
   }
-  function currentProtocol(){
-    const source=serviceButtons()[0]?.textContent||"";
-    return source.match(/Protocollo (CH-[\w-]+)/)?.[1]||"CH-2026-728";
-  }
-  view.addEventListener("click",()=>{
+  function runPdfAction(outputMode){
     if(!requireService())return;
     const combinedPdfButton=document.querySelector('[data-combined-pdf-button="true"]');
     if(!combinedPdfButton){
       alert("Impossibile preparare il PDF selezionato.");
       return;
     }
-    let nativePreviewWindow=null;
-    if(window.matchMedia("(max-width:760px)").matches){
-      nativePreviewWindow=window.open("about:blank","_blank");
-      if(!nativePreviewWindow){
+    if(combinedPdfButton.disabled)return;
+    let outputWindow=null;
+    if(outputMode==="print"||(outputMode==="view"&&window.matchMedia("(max-width:760px)").matches)){
+      outputWindow=window.open("about:blank","_blank");
+      if(!outputWindow){
         alert("Il browser ha bloccato l'apertura del PDF. Consenti l'apertura in una nuova scheda e riprova.");
         return;
       }
-      nativePreviewWindow.document.title="Preparazione PDF";
-      nativePreviewWindow.document.body.textContent="Preparazione PDF...";
+      outputWindow.document.title="Preparazione PDF";
+      outputWindow.document.body.textContent="Preparazione PDF...";
     }
-    combinedPdfButton._pdfOutputMode="view";
-    combinedPdfButton._pdfPreviewWindow=nativePreviewWindow;
+    combinedPdfButton._pdfOutputMode=outputMode;
+    combinedPdfButton._pdfOutputWindow=outputWindow;
     combinedPdfButton.click();
-  });
-  download.addEventListener("click",()=>{
-    if(!requireService())return;
-    document.querySelector('[data-combined-pdf-button="true"]')?.click();
-  });
-  print.addEventListener("click",()=>{
-    if(requireService())window.print();
-  });
-  share.addEventListener("click",()=>{
-    if(!requireService())return;
-    menu.style.display=menu.style.display==="none"?"flex":"none";
-    share.setAttribute("aria-expanded",String(menu.style.display!=="none"));
-  });
-  whatsapp.addEventListener("click",()=>{
-    const text=`Preventivo CLEAN HOUSE - ${currentProtocol()} - ${window.location.href}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,"_blank","noopener,noreferrer");
-    menu.style.display="none";
-    share.setAttribute("aria-expanded","false");
-  });
-  gmail.addEventListener("click",()=>{
-    const subject=encodeURIComponent(`Preventivo CLEAN HOUSE ${currentProtocol()}`);
-    const body=encodeURIComponent(window.location.href);
-    window.open(`https://mail.google.com/mail/?view=cm&fs=1&su=${subject}&body=${body}`,"_blank","noopener,noreferrer");
-    menu.style.display="none";
-    share.setAttribute("aria-expanded","false");
-  });
-  document.addEventListener("click",event=>{
-    if(!shareWrap.contains(event.target)){
-      menu.style.display="none";
-      share.setAttribute("aria-expanded","false");
-    }
-  });
+  }
+  view.addEventListener("click",()=>runPdfAction("view"));
+  download.addEventListener("click",()=>runPdfAction("download"));
+  print.addEventListener("click",()=>runPdfAction("print"));
+  share.addEventListener("click",()=>runPdfAction("share"));
   new MutationObserver(updateEnabled).observe(document.getElementById("root"),{childList:true,subtree:true});
   updateEnabled();
 })();
