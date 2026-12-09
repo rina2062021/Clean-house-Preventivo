@@ -1254,6 +1254,58 @@ label:has(> input#operator-names) { display:none !important; }
     line-height:1.5 !important;
     overflow-wrap:anywhere !important;
   }
+  body:not(.pdf-export-active) .garden-print-buttons {
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    align-items:center !important;
+  }
+  body:not(.pdf-export-active) .garden-print-buttons > .garden-view-button,
+  body:not(.pdf-export-active) .garden-print-buttons > .garden-share-wrap > .garden-share-button {
+    box-sizing:border-box !important;
+    width:56px !important;
+    min-width:56px !important;
+    height:56px !important;
+    min-height:56px !important;
+    padding:0 !important;
+    border-radius:50% !important;
+    font-size:0 !important;
+    line-height:0 !important;
+    justify-self:center !important;
+  }
+  body:not(.pdf-export-active) .garden-print-buttons > .garden-view-button {
+    background:#0A1931 !important;
+  }
+  body:not(.pdf-export-active) .garden-print-buttons > .garden-view-button::before,
+  body:not(.pdf-export-active) .garden-print-buttons > .garden-share-wrap > .garden-share-button::before {
+    content:"";
+    display:inline-block;
+    width:24px;
+    height:24px;
+    vertical-align:middle;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:contain;
+  }
+  body:not(.pdf-export-active) .garden-print-buttons > .garden-view-button::before {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%2024%2024' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2%2012s3.6-7%2010-7%2010%207%2010%207-3.6%207-10%207-10-7-10-7Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+  }
+  body:not(.pdf-export-active) .garden-print-buttons > .garden-share-wrap > .garden-share-button::before {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%2024%2024' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cpath d='m8.6%2010.5%206.8-4M8.6%2013.5l6.8%204'/%3E%3C/svg%3E");
+  }
+  body:not(.pdf-export-active) .garden-print-buttons > .garden-share-wrap {
+    display:flex !important;
+    justify-content:center !important;
+    width:100% !important;
+  }
+  body:not(.pdf-export-active) .garden-whatsapp-fab {
+    right:calc(16.6667vw - 22.67px) !important;
+    bottom:calc(12px + env(safe-area-inset-bottom)) !important;
+    width:56px !important;
+    height:56px !important;
+  }
+  body:not(.pdf-export-active) .garden-whatsapp-fab svg {
+    width:24px !important;
+    height:24px !important;
+  }
 }
 @media screen and (max-width:380px) {
   body:not(.pdf-export-active) #config-panel > .space-y-5:has([aria-label="Piani"]) {
@@ -3311,6 +3363,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
   view.type="button";
   view.className="garden-view-button";
   view.textContent="👁️ Visualizza PDF";
+  view.setAttribute("aria-label","Visualizza PDF");
   const download=document.createElement("button");
   download.type="button";
   download.className="garden-download-button";
@@ -3325,6 +3378,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
   share.type="button";
   share.className="garden-share-button";
   share.textContent="🔗 Condividi Preventivo";
+  share.setAttribute("aria-label","Condividi PDF");
   shareWrap.append(share);
   bar.append(view,download,print,shareWrap);
   document.body.append(bar);
