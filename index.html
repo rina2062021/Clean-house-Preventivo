@@ -1894,7 +1894,7 @@ function GardenPdfPage({protocol,date,validUntil,clientName,address,admin,email,
   const sectionStyle={border:"1px solid #e2e8f0",borderRadius:"9px",padding:"9px 11px",marginBottom:"8px",background:"#fff"};
   const paymentLabel=payment==="quarterly"?"Trimestrale - Ogni 3 mesi (4 rate) - CONSIGLIATO":payment==="semestrale"?"Semestrale - Ogni 6 mesi (2 rate)":"Mensile - Ogni mese (12 rate)";
   const formatEuro=(value)=>{const [integer,decimals]=Number(value).toFixed(2).split(".");return `${integer.replace(/\B(?=(\d{3})+(?!\d))/g,".")},${decimals}`};
-  const detailRow=(label,value)=>f("div",{className:"flex items-center gap-2",style:{display:"flex",alignItems:"center",gap:"6px",padding:"1px 0",borderBottom:"1px solid #f1f5f9"},children:[
+  const detailRow=(label,value,paymentRow=false)=>f("div",{"data-pdf-garden-payment-row":paymentRow?"true":undefined,className:"flex items-center gap-2",style:{display:"flex",alignItems:"center",gap:"6px",padding:"1px 0",borderBottom:"1px solid #f1f5f9"},children:[
     f("div",{className:"flex-1 text-[9px]",style:{flex:"1 1 0%",minWidth:0,fontSize:"8.5px",lineHeight:1.35},children:label}),
     value?f("div",{className:"shrink-0 min-w-[40px] text-center bg-white border rounded-full px-1.5 py-0.5 text-[9px] font-bold ml-2",style:{display:"block",flexShrink:0,minWidth:"40px",textAlign:"center",background:value==="incluso"?"#ecfdf5":"#fff",border:"1px solid "+(value==="incluso"?"#a7f3d0":"#e2e8f0"),borderRadius:"9999px",padding:"1px 5px",fontSize:"8.5px",lineHeight:1.15,fontWeight:700,color:value==="incluso"?"#047857":"#0A1931",marginLeft:"6px",boxSizing:"border-box"},children:value}):null
   ]});
@@ -1913,8 +1913,8 @@ function GardenPdfPage({protocol,date,validUntil,clientName,address,admin,email,
         extraItems.length>0&&detailRow("Totale extra",`${formatEuro(extrasTotal)}€`),
     ]}),qrCard:A(GardenOfficialQrCard,{siteUrl:siteUrl,qrRevision:qrRevision})}),
     f("div",{style:{...sectionStyle,width:"100%",marginBottom:"8px"},children:[
-        detailRow("Modalità di pagamento",paymentLabel),
-        detailRow("Importo rata",`${formatEuro(seasonTotal/(payment==="monthly"?12:payment==="semestrale"?2:4))}€`)
+        detailRow("Modalità di pagamento",paymentLabel,true),
+        detailRow("Importo rata",`${formatEuro(seasonTotal/(payment==="monthly"?12:payment==="semestrale"?2:4))}€`,true)
     ]}),
     !puliziaSelected&&f("div",{"data-pdf-total-bar":"true",style:{...PDF_TOTAL_BAR_STYLE},children:["TOTALE: ",formatEuro(packageTotal),"€ / MESE - ",formatEuro(finalTotal),"€ / ANNO IVA INCLUSA"]}),
     f("div",{"data-pdf-garden-bottom-row":"true",style:{display:"flex",flexDirection:"row",justifyContent:"space-between",alignItems:"stretch",gap:"10%",width:"100%",marginTop:"8px"},children:[
@@ -2810,6 +2810,12 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       page.querySelectorAll("div").forEach((box)=>{
         if(box.style.border&&box.style.borderRadius&&box.style.padding)box.style.padding="6px 12px";
         if(box.style.display==="grid"&&box.style.gap)box.style.gap="4px";
+      });
+      page.querySelectorAll('[data-pdf-garden-payment-row="true"]').forEach((row)=>{
+        const label=row.children[0];
+        const value=row.children[1];
+        if(label)Object.assign(label.style,{fontSize:"11px",lineHeight:"1.35"});
+        if(value)Object.assign(value.style,{fontSize:"11px",lineHeight:"1",padding:"5.4px 12px"});
       });
       const clientProtocolRow=page.querySelector("[data-pdf-client-protocol-row]");
       if(clientProtocolRow)Object.assign(clientProtocolRow.style,{display:"flex",flexDirection:"row",justifyContent:"space-between",alignItems:"stretch",width:"100%",gap:"10%",marginBottom:"8px"});
