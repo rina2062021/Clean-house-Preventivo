@@ -3106,6 +3106,73 @@ body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .se
     font-size:10px !important;
   }
 }
+body:not(.pdf-export-active) #root .number-stepper:has(> input[aria-label="Numero appartamenti per rotazione"]) {
+  position:relative !important;
+  display:block !important;
+  width:100% !important;
+  height:48px !important;
+  min-width:0 !important;
+}
+body:not(.pdf-export-active) #root .number-stepper:has(> input[aria-label="Numero appartamenti per rotazione"]) > .number-stepper-input {
+  box-sizing:border-box !important;
+  width:100% !important;
+  height:48px !important;
+  padding:0 48px !important;
+  border:1px solid #d8e0ea !important;
+  border-radius:12px !important;
+  background:#fff !important;
+  text-align:center !important;
+  font-size:18px !important;
+  font-weight:750 !important;
+}
+body:not(.pdf-export-active) #root .number-stepper:has(> input[aria-label="Numero appartamenti per rotazione"]) > .number-stepper-buttons {
+  display:contents !important;
+}
+body:not(.pdf-export-active) #root .number-stepper:has(> input[aria-label="Numero appartamenti per rotazione"]) .number-stepper-buttons button {
+  position:absolute !important;
+  top:0 !important;
+  z-index:1 !important;
+  width:44px !important;
+  min-width:44px !important;
+  height:48px !important;
+  min-height:48px !important;
+  flex:0 0 44px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:12px !important;
+  background:#eef2f7 !important;
+  color:transparent !important;
+  font-size:0 !important;
+  box-shadow:none !important;
+}
+body:not(.pdf-export-active) #root .number-stepper:has(> input[aria-label="Numero appartamenti per rotazione"]) button[aria-label^="Decrease "] {
+  left:0 !important;
+}
+body:not(.pdf-export-active) #root .number-stepper:has(> input[aria-label="Numero appartamenti per rotazione"]) button[aria-label^="Increase "] {
+  right:0 !important;
+}
+body:not(.pdf-export-active) #root .number-stepper:has(> input[aria-label="Numero appartamenti per rotazione"]) button[aria-label^="Decrease "]::before {
+  content:"−" !important;
+}
+body:not(.pdf-export-active) #root .number-stepper:has(> input[aria-label="Numero appartamenti per rotazione"]) button[aria-label^="Increase "]::before {
+  content:"+" !important;
+}
+body:not(.pdf-export-active) #root .number-stepper:has(> input[aria-label="Numero appartamenti per rotazione"]) .number-stepper-buttons button::before {
+  color:#15243e !important;
+  font-size:22px !important;
+  font-weight:800 !important;
+}
+@media (max-width:480px) {
+  body:not(.pdf-export-active) #root .number-stepper:has(> input[aria-label="Numero appartamenti per rotazione"]) > .number-stepper-input {
+    padding:0 38px !important;
+    font-size:16px !important;
+  }
+  body:not(.pdf-export-active) #root .number-stepper:has(> input[aria-label="Numero appartamenti per rotazione"]) .number-stepper-buttons button {
+    width:40px !important;
+    min-width:40px !important;
+    flex-basis:40px !important;
+  }
+}
 </style>
 </head>
 <body>
