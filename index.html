@@ -2509,6 +2509,603 @@ body:not(.pdf-export-active) #root .service-row:has(> .service-card-action > but
   }
   body:not(.pdf-export-active) #root .service-card-title { font-size:14px !important; }
 }
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) {
+  border:2px solid #17964f !important;
+  border-radius:20px !important;
+  background:#fff !important;
+  padding:0 !important;
+  overflow:hidden !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) > .service-card-header {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  min-height:0 !important;
+  gap:0 !important;
+  padding:18px 20px 16px !important;
+  border-bottom:1px dashed #d7dee8 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) > .service-card-header > .service-row {
+  order:1 !important;
+  display:flex !important;
+  align-items:center !important;
+  width:100% !important;
+  min-height:48px !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  cursor:default !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .service-logo.broom-icon {
+  width:56px !important;
+  height:56px !important;
+  min-width:56px !important;
+  min-height:56px !important;
+  flex:0 0 56px !important;
+  margin:0 !important;
+  border-radius:15px !important;
+  background:#17964f !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .service-logo.broom-icon::before {
+  content:"" !important;
+  display:block !important;
+  width:30px !important;
+  height:30px !important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 10 9-7 9 7'/%3E%3Cpath d='M5 9v12h14V9M9 21v-7h6v7'/%3E%3C/svg%3E") center/contain no-repeat !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .service-card-title {
+  color:#14233d !important;
+  font-size:20px !important;
+  line-height:1.2 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .service-card-subtitle {
+  margin-top:5px !important;
+  color:#64748b !important;
+  font-size:14px !important;
+  line-height:1.4 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) > .service-card-header > .service-card-action {
+  order:2 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  width:100% !important;
+  min-height:36px !important;
+  margin-top:14px !important;
+  gap:16px !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) > .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"] {
+  position:relative !important;
+  width:68px !important;
+  height:36px !important;
+  min-width:68px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:999px !important;
+  background:#cbd5e1 !important;
+  color:transparent !important;
+  font-size:0 !important;
+  box-shadow:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) > .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"][aria-pressed="true"] {
+  background:#17964f !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) > .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]::after {
+  content:"" !important;
+  position:absolute !important;
+  top:4px !important;
+  left:4px !important;
+  width:28px !important;
+  height:28px !important;
+  border-radius:50% !important;
+  background:#fff !important;
+  box-shadow:0 1px 3px rgba(15,23,42,.22) !important;
+  transition:transform .18s ease !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) > .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"][aria-pressed="true"]::after {
+  transform:translateX(32px) !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) > .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"] svg {
+  display:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .service-card-price {
+  margin-left:auto !important;
+  color:#102b56 !important;
+  font-size:24px !important;
+  font-weight:800 !important;
+  line-height:1.1 !important;
+  white-space:nowrap !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) > .cleaning-config-body {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  gap:16px !important;
+  min-width:0 !important;
+  padding:18px 20px 20px !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) > .cleaning-config-body > .space-y-5 {
+  display:contents !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-count {
+  order:2 !important;
+  display:block !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:58px !important;
+  height:58px !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-count > label {
+  display:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-count .number-stepper-scale {
+  width:100% !important;
+  min-height:58px !important;
+  height:58px !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-count .number-stepper-scale > input {
+  display:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-count .number-stepper-scale > .number-stepper-buttons {
+  display:block !important;
+  width:100% !important;
+  height:58px !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-count .number-stepper-scale .cleaning-remove-scale-count {
+  display:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-count .cleaning-add-scale-button {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  height:58px !important;
+  padding:8px !important;
+  border:2px dashed #d5dee9 !important;
+  border-radius:16px !important;
+  background:#fff !important;
+  color:transparent !important;
+  font-size:0 !important;
+  box-shadow:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-add-scale-button::before {
+  content:"+ Aggiungi un'altra scala" !important;
+  color:#1b467b !important;
+  font-size:17px !important;
+  font-weight:750 !important;
+  line-height:1.25 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-add-scale-button:disabled {
+  opacity:.55 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields,
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item {
+  order:1 !important;
+  box-sizing:border-box !important;
+  min-width:0 !important;
+  padding:16px !important;
+  border:1px solid #d6dee8 !important;
+  border-radius:18px !important;
+  background:#fff !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-template-rows:auto auto !important;
+  gap:16px 14px !important;
+  margin-bottom:-16px !important;
+  border-bottom:0 !important;
+  border-radius:18px 18px 0 0 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields::before {
+  content:"Scala A" !important;
+  grid-column:1 / -1 !important;
+  color:#17243d !important;
+  font-size:19px !important;
+  font-weight:750 !important;
+  line-height:1.3 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields > div:first-child {
+  grid-column:2 !important;
+  grid-row:2 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields > div:last-child {
+  grid-column:1 !important;
+  grid-row:2 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:16px !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item > div:first-child {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  min-height:28px !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item > div:first-child > span:first-child {
+  color:#17243d !important;
+  font-size:19px !important;
+  font-weight:750 !important;
+  text-transform:capitalize !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-remove {
+  position:relative !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  min-width:72px !important;
+  min-height:32px !important;
+  margin-left:auto !important;
+  color:transparent !important;
+  font-size:0 !important;
+  cursor:pointer !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-remove::after {
+  content:"Rimuovi" !important;
+  color:#d94236 !important;
+  font-size:15px !important;
+  font-weight:700 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item > .grid.grid-cols-2 {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:14px !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields > div,
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item > .grid.grid-cols-2 > div {
+  box-sizing:border-box !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields > div > div:first-child,
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item .grid.grid-cols-2 > div > div:first-child {
+  margin-bottom:8px !important;
+  color:#5f6e82 !important;
+  font-size:14px !important;
+  font-weight:700 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields .number-stepper:not(.number-stepper-scale),
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item .number-stepper:not(.number-stepper-scale) {
+  position:relative !important;
+  display:block !important;
+  width:100% !important;
+  height:48px !important;
+  min-width:0 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields .number-stepper-input,
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item .number-stepper-input {
+  box-sizing:border-box !important;
+  width:100% !important;
+  height:48px !important;
+  padding:0 48px !important;
+  border:1px solid #d8e0ea !important;
+  border-radius:12px !important;
+  background:#fff !important;
+  text-align:center !important;
+  font-size:18px !important;
+  font-weight:750 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields .number-stepper-buttons,
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item .number-stepper-buttons {
+  display:contents !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields .number-stepper-buttons button,
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item .number-stepper-buttons button {
+  position:absolute !important;
+  top:0 !important;
+  z-index:1 !important;
+  width:44px !important;
+  height:48px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:12px !important;
+  background:#eef2f7 !important;
+  color:transparent !important;
+  font-size:0 !important;
+  box-shadow:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields button[aria-label^="Decrease "],
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item button[aria-label^="Decrease "] {
+  left:0 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields button[aria-label^="Increase "],
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item button[aria-label^="Increase "] {
+  right:0 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields button[aria-label^="Decrease "]::before,
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item button[aria-label^="Decrease "]::before {
+  content:"−" !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields button[aria-label^="Increase "]::before,
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item button[aria-label^="Increase "]::before {
+  content:"+" !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields .number-stepper-buttons button::before,
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item .number-stepper-buttons button::before {
+  color:#15243e !important;
+  font-size:22px !important;
+  font-weight:800 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-elevator {
+  order:1 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  min-height:70px !important;
+  margin-top:0 !important;
+  padding:8px 16px 14px !important;
+  border:1px solid #d6dee8 !important;
+  border-top:0 !important;
+  border-radius:0 0 18px 18px !important;
+  background:#fff !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-elevator {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  min-height:54px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-elevator > div:first-child {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  width:100% !important;
+  gap:12px !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-elevator > div:first-child > span {
+  position:relative !important;
+  display:block !important;
+  margin:0 !important;
+  color:#17243d !important;
+  font-size:0 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-elevator > div:first-child > span::before {
+  content:"Ascensore" !important;
+  display:block !important;
+  color:#17243d !important;
+  font-size:16px !important;
+  font-weight:700 !important;
+  line-height:1.3 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-elevator > div:first-child > span::after {
+  content:"+20 € / mese per questa scala" !important;
+  display:block !important;
+  margin-top:3px !important;
+  color:#64748b !important;
+  font-size:13px !important;
+  font-weight:400 !important;
+  line-height:1.3 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-elevator > span:last-child {
+  display:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-elevator button[aria-pressed] {
+  position:relative !important;
+  display:block !important;
+  flex:0 0 70px !important;
+  width:70px !important;
+  height:36px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:999px !important;
+  background:#cbd5e1 !important;
+  box-shadow:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-elevator button[aria-pressed="true"] {
+  background:#17964f !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-elevator button[aria-pressed] > span {
+  display:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-elevator button[aria-pressed]::after {
+  content:"" !important;
+  position:absolute !important;
+  top:4px !important;
+  left:4px !important;
+  width:28px !important;
+  height:28px !important;
+  border-radius:50% !important;
+  background:#fff !important;
+  box-shadow:0 1px 3px rgba(15,23,42,.22) !important;
+  transition:transform .18s ease !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-elevator button[aria-pressed="true"]::after {
+  transform:translateX(34px) !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-elevator > div:first-child {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  width:100% !important;
+  gap:12px !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-elevator > div:first-child > span {
+  position:relative !important;
+  display:block !important;
+  margin:0 !important;
+  color:#17243d !important;
+  font-size:0 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-elevator > div:first-child > span::before {
+  content:"Ascensore" !important;
+  display:block !important;
+  color:#17243d !important;
+  font-size:16px !important;
+  font-weight:700 !important;
+  line-height:1.3 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-elevator > div:first-child > span::after {
+  content:"+20 € / mese per questa scala" !important;
+  display:block !important;
+  margin-top:3px !important;
+  color:#64748b !important;
+  font-size:13px !important;
+  font-weight:400 !important;
+  line-height:1.3 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-elevator > span:last-child {
+  display:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-elevator button[aria-pressed] {
+  position:relative !important;
+  display:block !important;
+  flex:0 0 70px !important;
+  width:70px !important;
+  height:36px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:999px !important;
+  background:#cbd5e1 !important;
+  box-shadow:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-elevator button[aria-pressed="true"] {
+  background:#17964f !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-elevator button[aria-pressed] > span {
+  display:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-elevator button[aria-pressed]::after {
+  content:"" !important;
+  position:absolute !important;
+  top:4px !important;
+  left:4px !important;
+  width:28px !important;
+  height:28px !important;
+  border-radius:50% !important;
+  background:#fff !important;
+  box-shadow:0 1px 3px rgba(15,23,42,.22) !important;
+  transition:transform .18s ease !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-elevator button[aria-pressed="true"]::after {
+  transform:translateX(34px) !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-frequency {
+  order:3 !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-frequency > div:first-child {
+  margin-bottom:10px !important;
+  color:#5f6e82 !important;
+  font-size:15px !important;
+  font-weight:800 !important;
+  letter-spacing:.04em !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-frequency > .grid.grid-cols-3 {
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:10px !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-frequency > .grid.grid-cols-3 > button {
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-width:0 !important;
+  min-height:112px !important;
+  padding:10px 6px !important;
+  border:1px solid #d6dee8 !important;
+  border-radius:16px !important;
+  background:#fff !important;
+  color:#192944 !important;
+  text-align:center !important;
+  box-shadow:none !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-frequency > .grid.grid-cols-3 > button[aria-pressed="true"] {
+  border:2px solid #17964f !important;
+  background:#e8f5ed !important;
+  color:#17683a !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-frequency > .grid.grid-cols-3 > button > div:first-of-type {
+  color:inherit !important;
+  font-size:15px !important;
+  font-weight:800 !important;
+  line-height:1.35 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-frequency > .grid.grid-cols-3 > button > div:last-child {
+  margin-top:5px !important;
+  color:#64748b !important;
+  font-size:12px !important;
+  font-weight:650 !important;
+  line-height:1.35 !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-frequency > .grid.grid-cols-3 > button[aria-pressed="true"] > div:last-child {
+  color:#17683a !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-extras {
+  order:4 !important;
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:10px !important;
+}
+body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-extras > button {
+  min-width:0 !important;
+  padding:12px !important;
+  border-radius:14px !important;
+  font-size:13px !important;
+}
+@media (max-width:480px) {
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) > .service-card-header {
+    padding:16px 16px 14px !important;
+  }
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) > .cleaning-config-body {
+    padding:16px !important;
+    gap:14px !important;
+  }
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields,
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item {
+    padding:14px !important;
+  }
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields {
+    gap:14px 10px !important;
+    margin-bottom:-14px !important;
+  }
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item > .grid.grid-cols-2 {
+    gap:10px !important;
+  }
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields .number-stepper-input,
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item .number-stepper-input {
+    padding:0 38px !important;
+    font-size:16px !important;
+  }
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-single-scale-fields .number-stepper-buttons button,
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-scale-item .number-stepper-buttons button {
+    width:36px !important;
+  }
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-frequency > .grid.grid-cols-3 {
+    gap:7px !important;
+  }
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-frequency > .grid.grid-cols-3 > button {
+    min-height:108px !important;
+    padding:8px 4px !important;
+  }
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-frequency > .grid.grid-cols-3 > button > div:first-of-type {
+    font-size:13px !important;
+  }
+  body:not(.pdf-export-active) #root .service-card.service-card-selected:has(> .service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]) .cleaning-frequency > .grid.grid-cols-3 > button > div:last-child {
+    font-size:10px !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -5066,6 +5663,169 @@ f("div",{children:"• Ceratura scale se presente marmo"})
   };
   mountServicesSection();
   new MutationObserver(mountServicesSection).observe(root,{childList:true,subtree:true});
+})();
+</script>
+<script>
+(function(){
+  var root=document.getElementById("root");
+  if(!root)return;
+  var removingScale=false;
+  var frequencyLabels=[
+    ["1× a settimana","15 € / app. / mese"],
+    ["2× a settimana","22 € / app. / mese"],
+    ["3× a settimana","28 € / app. / mese"]
+  ];
+  function getCleaningCard(){
+    return Array.from(root.querySelectorAll(".service-card")).find(function(card){
+      return card.querySelector('.service-card-header > .service-card-action > button[aria-label="Seleziona Pulizia Condominiale"]');
+    })||null;
+  }
+  function getConfig(card){
+    return card&&Array.from(card.children).find(function(child){
+      return child.querySelector(".number-stepper-scale");
+    })||null;
+  }
+  function getScaleGroup(config){
+    return config&&config.querySelector(".space-y-5")||null;
+  }
+  function enhanceCleaningCard(){
+    if(document.body.classList.contains("pdf-export-active"))return;
+    var card=getCleaningCard();
+    var config=getConfig(card);
+    var group=getScaleGroup(config);
+    if(!card||!config||!group)return;
+    config.classList.add("cleaning-config-body");
+    Array.from(group.children).forEach(function(child){
+      child.classList.remove("cleaning-scale-count","cleaning-single-scale-fields","cleaning-single-scale-elevator","cleaning-scale-item","cleaning-scale-elevator","cleaning-extras");
+    });
+    var countInput=group.querySelector('.number-stepper-scale input[aria-label="Scale"]');
+    var count=countInput?Number(countInput.value):0;
+    group.setAttribute("data-cleaning-scale-count",String(count));
+    var countRow=Array.from(group.children).find(function(child){return child.querySelector(".number-stepper-scale");});
+    if(countRow){
+      countRow.classList.add("cleaning-scale-count");
+      var addButton=countRow.querySelector('button[aria-label="Increase Scale"]');
+      var removeCountButton=countRow.querySelector('button[aria-label="Decrease Scale"]');
+      if(addButton){
+        addButton.classList.add("cleaning-add-scale-button");
+        addButton.setAttribute("aria-label","Aggiungi un'altra scala");
+      }
+      if(removeCountButton)removeCountButton.classList.add("cleaning-remove-scale-count");
+    }
+    var oneScaleFields=Array.from(group.children).find(function(child){
+      return child.querySelector('input[aria-label="Piani"]')&&child.querySelector('input[aria-label="Numero Appartamenti"]');
+    });
+    if(oneScaleFields){
+      oneScaleFields.classList.add("cleaning-single-scale-fields");
+      var apartmentLabel=oneScaleFields.querySelector('input[aria-label="Numero Appartamenti"]');
+      var apartmentLabelText=apartmentLabel&&apartmentLabel.parentElement&&apartmentLabel.parentElement.parentElement.querySelector("span");
+      if(apartmentLabelText&&apartmentLabelText.textContent!=="Appartamenti")apartmentLabelText.textContent="Appartamenti";
+    }
+    var scaleCards=Array.from(group.children).filter(function(child){
+      return child.querySelector('input[aria-label^="Scala "][aria-label$=" Appartamenti"]');
+    });
+    scaleCards.forEach(function(scaleCard,index){
+      scaleCard.classList.add("cleaning-scale-item");
+      var header=scaleCard.firstElementChild;
+      if(header&&header.children.length>1){
+        var title=header.children[0];
+        var removeButton=header.children[1];
+        var titleText="Scala "+String.fromCharCode(65+index);
+        if(title.textContent!==titleText)title.textContent=titleText;
+        removeButton.classList.add("cleaning-scale-remove");
+        removeButton.setAttribute("role","button");
+        removeButton.setAttribute("tabindex","0");
+        removeButton.setAttribute("aria-label","Rimuovi Scala "+String.fromCharCode(65+index));
+      }
+      var elevator=Array.from(scaleCard.children).find(function(child){
+        return child.querySelector('button[aria-pressed]')&&Array.from(child.querySelectorAll("span")).some(function(span){return span.textContent.trim().indexOf("Ascensore")===0;});
+      });
+      if(elevator)elevator.classList.add("cleaning-scale-elevator");
+    });
+    var singleElevator=count===1&&Array.from(group.children).find(function(child){
+      return child!==countRow&&child.querySelector('button[aria-pressed]')&&Array.from(child.querySelectorAll("span")).some(function(span){return span.textContent.trim().indexOf("Ascensore")===0;});
+    });
+    if(singleElevator)singleElevator.classList.add("cleaning-single-scale-elevator");
+    var extras=Array.from(group.children).find(function(child){
+      return child.querySelector("button")&&child.textContent.indexOf("Garage")!==-1&&child.textContent.indexOf("Cortile")!==-1;
+    });
+    if(extras)extras.classList.add("cleaning-extras");
+    var frequency=config.querySelector("[data-cleaning-frequency-selected]");
+    if(frequency){
+      frequency.classList.add("cleaning-frequency");
+      var frequencyHeading=frequency.firstElementChild;
+      if(frequencyHeading&&frequencyHeading.textContent!=="FREQUENZA DI PULIZIA")frequencyHeading.textContent="FREQUENZA DI PULIZIA";
+      var buttons=frequency.querySelectorAll(".grid.grid-cols-3 > button");
+      Array.from(buttons).forEach(function(button,index){
+        var divs=Array.from(button.children).filter(function(child){return child.tagName==="DIV";});
+        if(frequencyLabels[index]&&divs[0]&&divs[0].textContent!==frequencyLabels[index][0])divs[0].textContent=frequencyLabels[index][0];
+        if(frequencyLabels[index]&&divs[1]&&divs[1].textContent!==frequencyLabels[index][1])divs[1].textContent=frequencyLabels[index][1];
+      });
+    }
+  }
+  function getScaleCards(){
+    var card=getCleaningCard();
+    var group=getScaleGroup(getConfig(card));
+    return group?Array.from(group.children).filter(function(child){return child.classList.contains("cleaning-scale-item");}):[];
+  }
+  function dispatchNumberValue(label,value){
+    var card=getCleaningCard();
+    var input=card&&Array.from(card.querySelectorAll("input[aria-label]")).find(function(item){return item.getAttribute("aria-label")===label;});
+    if(!input)throw new Error("Campo numerico non disponibile: "+label);
+    if(Number(input.value)===value)return;
+    var setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set;
+    setter.call(input,String(value));
+    input.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+  function removeScaleAt(index){
+    if(removingScale)return;
+    var cards=getScaleCards();
+    if(cards.length<2||index<0||index>=cards.length)return;
+    removingScale=true;
+    try{
+      var values=cards.map(function(scaleCard){
+        var apartmentInput=scaleCard.querySelector('input[aria-label$=" Appartamenti"]');
+        var floorInput=scaleCard.querySelector('input[aria-label$=" Piani"]');
+        var elevatorButton=scaleCard.querySelector("button[aria-pressed]");
+        if(!apartmentInput||!floorInput||!elevatorButton)throw new Error("Dati della scala non disponibili.");
+        return {apartments:Number(apartmentInput.value),floors:Number(floorInput.value),elevator:elevatorButton.getAttribute("aria-pressed")==="true"};
+      });
+      for(var i=index;i<values.length-1;i++){
+        var label="Scala "+String.fromCharCode(65+i);
+        dispatchNumberValue(label+" Appartamenti",values[i+1].apartments);
+        dispatchNumberValue(label+" Piani",values[i+1].floors);
+        var currentCard=getScaleCards()[i];
+        var currentElevator=currentCard&&currentCard.querySelector("button[aria-pressed]");
+        if(!currentElevator)throw new Error("Interruttore ascensore non disponibile.");
+        if((currentElevator.getAttribute("aria-pressed")==="true")!==values[i+1].elevator)currentElevator.click();
+      }
+      var card=getCleaningCard();
+      var decreaseButton=card&&card.querySelector('button[aria-label="Decrease Scale"]');
+      if(!decreaseButton)throw new Error("Controllo per ridurre il numero di scale non disponibile.");
+      decreaseButton.click();
+    }catch(error){
+      console.error("Impossibile rimuovere la scala selezionata.",error);
+    }finally{
+      removingScale=false;
+    }
+  }
+  root.addEventListener("click",function(event){
+    var removeButton=event.target&&event.target.closest&&event.target.closest(".cleaning-scale-remove");
+    if(!removeButton)return;
+    event.preventDefault();
+    event.stopPropagation();
+    var index=getScaleCards().indexOf(removeButton.closest(".cleaning-scale-item"));
+    removeScaleAt(index);
+  });
+  root.addEventListener("keydown",function(event){
+    var removeButton=event.target&&event.target.closest&&event.target.closest(".cleaning-scale-remove");
+    if(!removeButton||(event.key!=="Enter"&&event.key!==" "))return;
+    event.preventDefault();
+    var index=getScaleCards().indexOf(removeButton.closest(".cleaning-scale-item"));
+    removeScaleAt(index);
+  });
+  enhanceCleaningCard();
+  new MutationObserver(enhanceCleaningCard).observe(root,{childList:true,subtree:true,characterData:true});
 })();
 </script>
 </body>
