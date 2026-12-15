@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><style>
+<head><meta charset="UTF-8"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>
 @media (min-width:1024px), (max-width:760px) {
   header.no-print.sticky.top-0 > div.mx-auto {
     display:grid !important;
@@ -246,15 +246,22 @@
 #giardiniCard > div:only-child > .flex-1 > .min-w-0 { flex:1 !important; min-width:0 !important; }
 #giardiniCard > div:first-child > div:first-child,
 div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > button,
-div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > button > span { width:36px !important; height:36px !important; min-width:36px !important; min-height:36px !important; }
+#removed-service > div > button,
+div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > button > span,
+#removed-service > div > button > span { width:36px !important; height:36px !important; min-width:36px !important; min-height:36px !important; }
 #giardiniCard svg.lucide-check,
-div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) svg.lucide-check { font-size:14px !important; width:16px !important; height:16px !important; }
+div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) svg.lucide-check,
+#removed-service svg.lucide-check { font-size:14px !important; width:16px !important; height:16px !important; }
 #giardiniCard > div:first-child { gap:12px !important; }
-div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) { gap:12px !important; }
+div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]),
+#removed-service > div { gap:12px !important; }
 #giardiniCard > div:first-child > div:nth-child(2) > div:first-child,
-div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > .flex-1 > div:first-child { width:36px !important; height:36px !important; min-width:36px !important; min-height:36px !important; border-radius:8px !important; display:flex !important; align-items:center !important; justify-content:center !important; font-size:16px !important; flex:0 0 36px !important; }
+div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > .flex-1 > div:first-child,
+#removed-service > div > .flex-1 > div:first-child { width:36px !important; height:36px !important; min-width:36px !important; min-height:36px !important; border-radius:8px !important; display:flex !important; align-items:center !important; justify-content:center !important; font-size:16px !important; flex:0 0 36px !important; }
 #giardiniCard > div:first-child > div:nth-child(2) > div:first-child > svg,
-div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > .flex-1 > div:first-child > svg { font-size:16px !important; width:16px !important; height:16px !important; }
+div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > .flex-1 > div:first-child > svg,
+#removed-service > div > .flex-1 > div:first-child > svg,
+#removed-service > div > .flex-1 > .min-w-0 > div:first-child > span { font-size:16px !important; width:16px !important; height:16px !important; }
 #giardiniCard .garden-service-icon { display:flex !important; align-items:center !important; justify-content:center !important; font-size:16px !important; width:16px !important; height:16px !important; }
 .number-stepper { position:relative; width:100%; min-width:0; }
 .number-stepper-scale { width:128px; flex:0 0 128px; }
@@ -274,6 +281,7 @@ div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > .flex-1 > div:first
 .service-check-box svg { width:20px !important; height:20px !important; }
 .service-logo { box-sizing:border-box !important; width:48px !important; height:48px !important; min-width:48px !important; min-height:48px !important; flex:0 0 48px !important; border-radius:12px !important; margin-left:8px !important; display:flex !important; align-items:center !important; justify-content:center !important; font-size:22px !important; }
 .service-logo.garden-icon { background:#DCFCE7 !important; color:#15803d !important; }
+.service-logo.rat-icon { background:#DBEAFE !important; color:#2563eb !important; }
 .service-logo.trash-icon { background:#fef3c7 !important; color:transparent !important; }
 .service-logo.broom-icon { background:#dbeafe !important; color:transparent !important; }
 .service-logo.broom-icon {
@@ -352,9 +360,13 @@ html body #root #giardiniCard > div:first-child > .flex-1 > .service-logo.garden
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M28 34h8v21h-8z' fill='%23a16207' stroke='%2378350f' stroke-width='2'/%3E%3Ccircle cx='32' cy='24' r='15' fill='%2322c55e' stroke='%2315803d' stroke-width='2.5'/%3E%3Ccircle cx='21' cy='29' r='9' fill='%234ade80'/%3E%3Ccircle cx='43' cy='29' r='9' fill='%234ade80'/%3E%3Ccircle cx='32' cy='15' r='10' fill='%2386efac'/%3E%3Cpath d='M8 53c4-5 9-5 13-1 4-5 10-5 14 0 5-6 12-6 17 1H8z' fill='%2322c55e'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 .service-check-control,.service-check-box { overflow:hidden; }
-div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > button.service-check-control { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; flex:0 0 40px !important; }
-div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > button.service-check-control > span.service-check-box { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; border-radius:12px !important; }
+div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > button.service-check-control,
+#removed-service > div > button.service-check-control { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; flex:0 0 40px !important; }
+div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > button.service-check-control > span.service-check-box,
+#removed-service > div > button.service-check-control > span.service-check-box { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; border-radius:12px !important; }
 .mb-6:has(> h2) > div:first-child::after { content:"\1F9F9"; font-size:16px; line-height:1; }
+#removed-service > div > .flex-1 > div:first-child { background:#eff6ff !important; color:#2563eb !important; }
+#removed-service > div > .flex-1 > div:first-child > svg.lucide-shield-check { display:none !important; }
 .service-row { display:flex !important; align-items:center !important; gap:8px !important; }
 .service-row > .flex-1 { min-width:0 !important; }
 .service-check-control,.service-check-box { box-sizing:border-box !important; width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; flex:0 0 40px !important; border-radius:12px !important; }
@@ -364,12 +376,16 @@ div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > button.service-chec
 .service-check-box svg { width:20px !important; height:20px !important; }
 .service-logo { box-sizing:border-box !important; width:48px !important; height:48px !important; min-width:48px !important; min-height:48px !important; flex:0 0 48px !important; border-radius:12px !important; margin-left:8px !important; display:flex !important; align-items:center !important; justify-content:center !important; font-size:22px !important; }
 .service-logo.garden-icon { background:#DCFCE7 !important; color:#15803d !important; }
+.service-logo.rat-icon { background:#DBEAFE !important; color:#2563eb !important; }
 .service-logo.trash-icon { background:#fef3c7 !important; color:transparent !important; }
 .service-logo.broom-icon { background:#dbeafe !important; color:transparent !important; }
 div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > .flex-1 > .service-logo,
+#removed-service > div > .flex-1 > .service-logo,
 #giardiniCard > div:first-child > .flex-1 > .service-logo { width:48px !important; height:48px !important; min-width:48px !important; min-height:48px !important; flex:0 0 48px !important; border-radius:12px !important; font-size:22px !important; }
-div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > button.service-check-control { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; flex:0 0 40px !important; }
-div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > button.service-check-control > span.service-check-box { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; border-radius:12px !important; }
+div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > button.service-check-control,
+#removed-service > div > button.service-check-control { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; flex:0 0 40px !important; }
+div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > button.service-check-control > span.service-check-box,
+#removed-service > div > button.service-check-control > span.service-check-box { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; border-radius:12px !important; }
 #giardiniCard > div:first-child > div:first-child.service-check-box { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; flex:0 0 40px !important; border-radius:12px !important; }
 #giardiniCard .garden-service-icon { width:auto !important; height:auto !important; font-size:22px !important; }
 .service-card { box-sizing:border-box !important; border:1px solid #e5e7eb !important; border-radius:16px !important; background:#fff !important; }
@@ -3273,7 +3289,7 @@ function pr({text:e,size:o=120,id:n}){
   const qrText=e;
   const outputSize=Math.max(o,512);
   const src=qrText?`https://api.qrserver.com/v1/create-qr-code/?size=${outputSize}x${outputSize}&data=${encodeURIComponent(qrText)}`:"";
-  return A("img",{id:n,src:src,crossOrigin:src?"anonymous":undefined,loading:"lazy",fetchPriority:"low",width:o,height:o,style:{width:o,height:o,objectFit:"contain"},className:"bg-white rounded-lg shrink-0 border border-slate-100",alt:"QR "+qrText})
+  return A("img",{id:n,src:src,crossOrigin:src?"anonymous":undefined,width:o,height:o,style:{width:o,height:o,objectFit:"contain"},className:"bg-white rounded-lg shrink-0 border border-slate-100",alt:"QR "+qrText})
 }function NumberStepper({value,onChange,min,max,ariaLabel,className="",containerClassName=""}){
   const setValue=(next)=>onChange(Math.max(min,Math.min(max===undefined?Number.MAX_SAFE_INTEGER:max,next)));
   return f("div",{className:"number-stepper "+containerClassName,children:[
@@ -3353,6 +3369,9 @@ document.addEventListener("input",(event)=>{
 },true);
 function ServicePaymentOptions({title,name,value,onChange}){
   return null;
+}
+function paymentOptionLabel(value){
+  return value==="monthly"?"Mensile - Ogni mese (12 rate)":value==="semestrale"?"Semestrale - Ogni 6 mesi (2 rate)":"Trimestrale - Ogni 3 mesi (4 rate) - CONSIGLIATO";
 }
 function formatWasteCalendarByDay(daysByType){
   const categories=[
@@ -3464,9 +3483,11 @@ function WasteCommercialSelector({value,onChange,customName,onCustomNameChange,c
     ]})
   ]});
 }
-function WasteRotationPriceSummary({pricing,formatMoney}){
+function WasteRotationPriceSummary({pricing,packageType,apartments,formatMoney}){
   const money=(value)=>`${formatMoney(value)}€`;
   return f("div",{className:"rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1",children:[
+    A("div",{className:"text-[11px] font-semibold text-slate-700",children:pricing.customQuote?["Prezzo base ",pricing.band," ",packageType.toUpperCase(),": Preventivo su misura"]:["Prezzo base ",pricing.band," ",packageType.toUpperCase(),": ",apartments," app × ",money(pricing.pricePerApartment)," / app / mese = ",money(pricing.basePrice)," / mese"]}),
+    A("div",{className:"text-[11px] text-slate-700",children:["Extra giorni calendario comunale (",pricing.distinctDays," giorni): + ",money(pricing.extraDaysPrice)]}),
     pricing.commercialSupplement>0&&A("div",{className:"text-[11px] text-slate-700",children:["Supplemento ",pricing.commercialLabel,": + ",money(pricing.commercialSupplement)," / mese pagato dall'attività"]}),
     pricing.supplySupplement>0&&A("div",{className:"text-[11px] text-slate-700",children:["Supplemento sacchi forniti da CLEAN HOUSE: + ",money(pricing.supplySupplement)]}),
     pricing.greenSupplement>0&&A("div",{className:"text-[11px] text-slate-700",children:["Supplemento raccolta verde: + ",money(pricing.greenSupplement)]}),
@@ -3507,7 +3528,7 @@ function WasteCalendar({daysByType,onToggleDay,selectedCategory,setSelectedCateg
 function PdfBusinessHeader({date}){
   return f("div",{style:{display:"flex",flexDirection:"row",flexWrap:"nowrap",justifyContent:"space-between",alignItems:"center",gap:"16px",borderBottom:"3px solid #0A1931",paddingBottom:"10px",marginBottom:"2px"},children:[
     f("div",{style:{display:"flex",alignItems:"center",transform:"translateY(3px)"},children:[
-      A("img",{src:"./logo_hq_256.jpg",alt:"Clean House Logo",style:{height:"100px",width:"100px",borderRadius:0,objectFit:"contain",backgroundColor:"transparent",border:"none"}})
+      A("img",{src:"./logo_hq_1024.png",alt:"Clean House Logo",style:{height:"100px",width:"100px",borderRadius:0,objectFit:"contain",backgroundColor:"transparent",border:"none"}})
     ]}),
     f("div",{style:{fontSize:"8.5px",lineHeight:1.35,color:"#475569",textAlign:"right",whiteSpace:"nowrap",marginLeft:"auto",marginTop:"0",marginBottom:"0",alignSelf:"flex-end",transform:"translateY(3px)"},children:[
       A("div",{children:"Tel +39 331 430 7291"}),
@@ -3582,6 +3603,51 @@ function PdfRisoluzioneBox(){
   return f("div",{"data-pdf-resolution-box":"true",style:{display:"block",width:"100%",maxWidth:"100%",boxSizing:"border-box",border:"1px solid #e2e8f0",borderRadius:"9px",padding:"10px",marginTop:"8px",marginBottom:"8px",height:"auto",background:"#fff"},children:[
     A("h3",{style:{fontSize:"11px",fontWeight:800,letterSpacing:"0",color:"#64748b",whiteSpace:"nowrap",margin:"0 0 4px"},children:"RISOLUZIONE ANTICIPATA DEL CONTRATTO E/O SOSPENSIONE DEL SERVIZIO"}),
     A("p",{style:{fontSize:"10.5px",lineHeight:1.4,color:"#475569",margin:"0"},children:"In caso di risoluzione anticipata del contratto, prima della sua naturale scadenza, o di sospensione del servizio richiesta dal committente o per qualsiasi altra causa estranea alla volontà dell'appaltatore, il committente dovrà corrispondere, a titolo di penale art. 1382 c.c., la quota pari al 50% delle quote residue a scadere fino alla scadenza del contratto, in un'unica soluzione, in quanto il corrispettivo mensile è stato determinato in considerazione della durata del contratto, alla cui osservanza totale l'appaltatore ha interesse."})
+  ]});
+}
+function CleaningPdfPage({protocol,date,validUntil,clientName,address,admin,email,phone,apartments,frequency,apartmentPrice,cleaningTotal,elevatorTotal,floorsTotal,garageTotal,courtyardTotal,wasteTotal,pestTotal,gardenTotal,monthlyTotal,annualTotal,formula,payment,siteUrl,qrRevision,gardenPackageName,gardenPackagePrice,gardenSelected}){
+  const info={fontSize:"8.5px",lineHeight:1.45,color:"#475569"};
+  const panel={border:"1px solid #e2e8f0",borderRadius:"9px",padding:"9px 11px",marginBottom:"8px"};
+  return f("div",{style:{width:"100%",maxWidth:"100%",minHeight:"297mm",height:"297mm",background:"#fff",color:"#0A1931",padding:"4mm",boxSizing:"border-box",fontFamily:"'Inter', Arial, sans-serif",lineHeight:1.4,display:"flex",flexDirection:"column",justifyContent:"space-between"},children:[
+    A(PdfBusinessHeader,{date:date}),
+    A("div",{"data-pdf-date-only":"true",style:{fontSize:"13px",lineHeight:1.2,color:"#64748b",fontWeight:400,textAlign:"left",marginTop:"2px",marginBottom:"0",padding:"0",whiteSpace:"nowrap"},children:formatPdfDate(date)}),
+    A(PdfTitleAddressBlock,{title:"PREVENTIVO SERVIZIO DI PULIZIA E ROTAZIONE SACCHI RIFIUTI",clientName:clientName,address:address}),
+    PdfBusinessQrRow({business:f("div",{style:{...panel,marginBottom:"8px",width:"70%",maxWidth:"70%",boxSizing:"border-box",flex:"0 0 70%"},children:[
+      A("div",{style:{fontSize:"11px",fontWeight:800,marginBottom:"4px"},children:"OGGETTO: Dettaglio Servizi"}),
+      f("div",{style:info,children:[
+        A("b",{children:"Pulizia scale: "}),"spazzamento e lavaggio scale, pianerottoli e androne; pulizia corrimano, interruttori, zerbini e raccolta posta a terra.",
+        A("br",{}),A("b",{children:"OGNI 2 SETTIMANE: "}),"lavaggio vetri androne, cassette postali e ascensore.",
+        A("br",{}),A("b",{children:"Mensile: "}),"rimozione ragnatele e pulizia targhe, battiscopa e davanzali comuni.",
+A("br",{}),f("span",{style:{whiteSpace:"nowrap"},children:[A("b",{children:"A NOSTRO CARICO: "}), "Prodotti, attrezzature, DPI, divise."]}),
+A("br",{}),f("span",{style:{whiteSpace:"nowrap"},children:[A("b",{children:"A NOSTRO CARICO: "}), "Prodotti, attrezzature, DPI, divise."]}),
+        
+        gardenSelected?f("span",{children:[A("br",{}),A("b",{children:"Giardini: "}),"pacchetto ",gardenPackageName," incluso nella proposta."]}):null
+      ]})
+    ]}),qrCard:A(PuliziaOfficialQrCard,{siteUrl:siteUrl,whatsappUrl:"https://wa.me/393346248590",qrRevision:qrRevision})}),
+    f("div",{"data-pdf-garden-bottom-row":"true",style:{display:"flex",flexDirection:"row",justifyContent:"space-between",alignItems:"flex-start",gap:"8px",marginBottom:"8px"},children:[
+       f("div",{"data-pdf-documents-box":"true",style:{...panel,padding:"8px",marginBottom:0,width:"45%",maxWidth:"45%",alignSelf:"stretch"},children:[
+        A("div",{style:{fontSize:"11px",fontWeight:800,letterSpacing:"0.08em",color:"#64748b",marginBottom:"3px"},children:"DOCUMENTI & NOTE LEGALI"}),
+        f("div",{"data-pdf-documents-lines":"true",style:{...info,fontSize:"10px",lineHeight:1.5,display:"flex",flexDirection:"column",gap:"2px"},children:[
+          A("div",{children:"• Visura Camerale MI-2812992"}),
+          A("div",{children:"• DURC prot. INPS fino a 02/2027"}),
+          A("div",{children:"• Polizza RCTO attiva"}),
+          A("div",{children:"• Iscrizione Albo Artigiani"}),
+          A("div",{children:"• Alla naturale scadenza copia dell'autoliquidazione INAIL"})
+        ]})
+      ]}),
+      f("div",{"data-pdf-conditions-box":"true",style:{...panel,padding:"8px",marginBottom:0,width:"45%",maxWidth:"45%",alignSelf:"stretch"},children:[
+        A("h3",{style:{fontSize:"11px",fontWeight:800,letterSpacing:"0.08em",color:"#64748b",margin:"0 0 4px"},children:"CONDIZIONI"}),
+        f("div",{"data-pdf-condition-lines":"true",style:{...info,display:"flex",flexDirection:"column",gap:"2px"},children:[
+          A("div",{children:"• Durata: 12 mesi"}),
+          A("div",{children:"• Disdetta: 30 giorni prima della scadenza"}),
+          A("div",{children:"• Preventivo valido 30 giorni"}),
+          A("div",{children:"• Sopralluogo gratuito"}),
+          A("div",{children:"• A NOSTRO CARICO: Prodotti, attrezzature, DPI, divise"})
+        ]})
+      ]})
+    ]}),
+    A(PdfRisoluzioneBox,{}),
+    A(PdfUnifiedFooter,{protocol:protocol,date:date,page:gardenSelected?"1/2":"1/1"})
   ]});
 }
 function getGardenPackageCutCount(packageType,extraCutCount=0){
@@ -3670,6 +3736,7 @@ function GardenPdfPage({protocol,date,validUntil,clientName,address,admin,email,
     A(PdfUnifiedFooter,{protocol:protocol,date:date,page:pageBreakBefore?"2/2":"1/1"})
   ]});
 }
+function GardenCounter({label,value,onChange}){return f("div",{className:"flex items-center justify-between gap-2",children:[A("span",{className:"flex-1 text-[10px] leading-tight text-slate-600",children:label}),f("div",{className:"flex shrink-0 items-center gap-1",children:[A("button",{type:"button",onClick:(e)=>{e.stopPropagation();onChange(Math.max(0,value-1))},className:"h-7 w-7 rounded-lg border border-slate-200 bg-white text-[13px] font-bold text-slate-700",children:"-"}),A("input",{type:"number",min:0,value:value,onClick:(event)=>event.stopPropagation(),onChange:(event)=>onChange(Math.max(0,parseInt(event.target.value)||0)),className:"w-12 rounded-lg border border-slate-200 bg-white px-1 py-1 text-center text-[11px] outline-none"}),A("button",{type:"button",onClick:(e)=>{e.stopPropagation();onChange(value+1)},className:"h-7 w-7 rounded-lg border border-slate-200 bg-white text-[13px] font-bold text-slate-700",children:"+"})]})]})}
 const gardenExtraQuantityConfig={
   semina:{unit:"mq",question:"Quanti mq?",divisor:100,step:10,frequency:1,defaultQuantity:0},
   arieggiatura:{unit:"mq",question:"Quanti mq?",divisor:100,step:10,frequency:2,defaultQuantity:0},
@@ -3996,7 +4063,7 @@ Formula: ${ko}
 Dettagli: Rifiuti ${rotationTotalDisplay}, Giardini ${ne?gardenPdfDetail:"non inclusi"}
 Validità: fino al ${Rr}
 Link verifica: ${Dt}
-`;await navigator.clipboard.writeText(S),alert("Testo preventivo copiato negli appunti!")},$a=async(mode)=>{let available={pulizia:puliziaChecked,rotazione:m,giardini:ne};if(!available[mode]){alert("Seleziona questo servizio prima di generare il PDF.");return}let source;if(mode==="giardini"){let title=Array.from(document.querySelectorAll("h1")).find(element=>element.textContent.trim()==="PREVENTIVO MANUTENZIONE GIARDINI");source=title;while(source&&source.style.width!=="210mm")source=source.parentElement}else source=document.getElementById("pdf-template")?.firstElementChild;if(!source){alert("Impossibile trovare il documento PDF selezionato.");return}Ur(!0);let exportNode=source.cloneNode(true);exportNode.id="pdf-export-template";exportNode.className="";exportNode.style.display="block";exportNode.style.position="static";exportNode.style.left="auto";exportNode.style.top="auto";exportNode.style.zIndex="auto";exportNode.style.breakBefore="auto";exportNode.style.pageBreakBefore="auto";let branding=exportNode.children[0]?.children[0]?.children[1];if(branding&&!branding.querySelector("[data-pdf-company-contact]")){let contact=document.createElement("div");contact.dataset.pdfCompanyContact="true";contact.style.cssText="font-size:7px;line-height:1.3;color:#475569;margin-top:3px";contact.textContent="P.IVA 14884440968 • VIA FRANCESCO CORDONI 24, MELEGNANO (MI) • PEC clean_house@legalmail.it";branding.appendChild(contact)}let logo=exportNode.querySelector("img[alt=\"Clean House Logo\"]");if(logo){logo.src="./logo_hq_256.jpg";logo.style.cssText="display:block;width:100px;height:100px;max-width:none;object-fit:contain;border:0;border-radius:0;background:transparent"}let brandTitle=Array.from(exportNode.querySelectorAll("*")).find(element=>element.children.length===0&&element.textContent.trim()==="CLEAN HOUSE"),brand=brandTitle?.parentElement,brandGroup=brand?.parentElement,header=brandGroup?.parentElement;if(brandTitle)brandTitle.style.cssText="font-family:Instrument Serif, serif;font-size:31px;line-height:1;letter-spacing:-0.02em";if(brand){let serviceLabel=Array.from(brand.children).find(element=>element.dataset.pdfServiceLabel==="true"||element.textContent.trim().startsWith("SERVIZI DI"));if(serviceLabel){serviceLabel.textContent="SERVIZI DI PULIZIA";serviceLabel.dataset.pdfServiceLabel="true";serviceLabel.style.cssText="font-size:8px;color:#64748b;margin-top:0"}}if(brandGroup)brandGroup.style.gap="12px";if(header)header.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:3px solid #0A1931;padding-bottom:10px;margin-bottom:12px";let protocol=protocolForService(mode);if(mode!=="giardini"){let pageNode=exportNode;let titles={pulizia:"PREVENTIVO SERVIZIO DI PULIZIA CONDOMINIALE",rotazione:"PREVENTIVO SERVIZIO DI ROTAZIONE SACCHI RIFIUTI"};let heading=pageNode.querySelector("h1");if(heading)heading.textContent=titles[mode];let workbox=pageNode.children[3]?.children[0]?.children[0];let totals=pageNode.children[3]?.children[1];if(workbox){if(mode==="rotazione"){const existingCalendarTitle=Array.from(workbox.children).find(element=>element.textContent.trim()==="CALENDARIO RACCOLTA");let existingCalendarDetails=existingCalendarTitle?.nextElementSibling;let packageLine=Array.from(workbox.querySelectorAll("div")).find(element=>element.textContent.trim().startsWith("• Pacchetto "));if(!packageLine&&existingCalendarDetails)packageLine=Array.from(existingCalendarDetails.children).find(element=>element.textContent.trim().startsWith("• Pacchetto "));const detailTitle=document.createElement("div");detailTitle.textContent="DETTAGLIO SERVIZIO RACCOLTA";detailTitle.style.cssText="font-size:12px;font-weight:800;text-align:left;margin:0 0 4px";const detailDetails=document.createElement("div");detailDetails.style.cssText="font-size:8.5px;line-height:1.3;display:flex;flex-direction:column;gap:1px;margin-bottom:6px";["Ritiro sacchi secondo calendario comunale","Esposizione bidoni la sera prima","Rientro bidoni dopo il ritiro","Controllo sacchi non conformi e segnalazione"].forEach(text=>{const line=document.createElement("div");line.textContent=`• ${text}`;detailDetails.appendChild(line)});if(existingCalendarTitle&&existingCalendarDetails){const orario=Array.from(existingCalendarDetails.children).find(element=>element.textContent.trim()==="• Orario di esposizione secondo il calendario comunale vigente.");if(orario)orario.remove();if(!packageLine){const line=document.createElement("div");const rotationButton=document.querySelector("[data-rotation-pricing=\"true\"]");const packageName=rotationButton?.dataset.rotationPackage||"STANDARD";line.textContent=`• Pacchetto ${packageName}`;packageLine=line}packageLine.style.cssText="font-size:14px;font-weight:800;text-align:left;margin:0 0 6px";Array.from(existingCalendarDetails.children).forEach(element=>{const conditionText=element.textContent.trim();if(conditionText.startsWith("• Rientro giorno dopo -")||conditionText.startsWith("• Durata: 12 mesi")||conditionText=== "• A NOSTRO CARICO: Prodotti, attrezzature, DPI, divise"||conditionText.startsWith("• Pacchetto ")||conditionText=== "• Orario di esposizione secondo il calendario comunale vigente.")element.remove()});workbox.replaceChildren(packageLine,detailTitle,detailDetails,existingCalendarTitle,existingCalendarDetails)}else{const noCalendarTitle=document.createElement("div");noCalendarTitle.textContent="CALENDARIO RACCOLTA";noCalendarTitle.style.cssText="font-size:12px;font-weight:800;text-align:left;margin:0 0 4px";workbox.replaceChildren(detailTitle,detailDetails,noCalendarTitle)}}else{let children=Array.from(workbox.children);for(let index=0;index<children.length;){let headingNode=children[index],details=children[index+1],label=headingNode.textContent.trim(),keep=mode==="pulizia"?label!=="CALENDARIO RACCOLTA":label==="CALENDARIO RACCOLTA";if(!keep){headingNode.remove();if(details)details.remove()}index+=2}}}if(mode==="rotazione"&&pageNode){const clientTitle=Array.from(exportNode.querySelectorAll("*")).find(element=>element.children.length===0&&element.textContent.trim()==="SPETT.LE CLIENTE / CONDOMINIO");const clientRow=clientTitle?.parentElement?.parentElement;if(clientRow&&!clientRow.querySelector("[data-rotation-verification-qr]")){const card=document.createElement("div");card.dataset.rotationVerificationQr="true";card.style.cssText="width:150px;min-width:150px;max-width:150px;box-sizing:border-box;margin:0;border-radius:10px;padding:6px;background:#000;color:#fff;text-align:center";const title=document.createElement("div");title.textContent="QR UFFICIALE VERIFICA";title.style.cssText="font:800 8px/1.1 Arial,sans-serif;letter-spacing:.08em;margin-bottom:4px";card.append(title);const white=document.createElement("div");white.style.cssText="background:#fff;border-radius:6px;padding:6px;display:flex;flex-direction:row;align-items:center;gap:8px;box-sizing:border-box";const add=(url,label)=>{const section=document.createElement("div");section.style.cssText="flex:1 1 0%;min-width:0;text-align:center";const img=document.createElement("img");img.src=`https://api.qrserver.com/v1/create-qr-code/?size=512x512&data=${encodeURIComponent(url)}`;img.alt=label;img.style.cssText="display:block;width:60px;height:60px;margin:auto";const caption=document.createElement("div");caption.textContent=label;caption.style.cssText="font:800 6px/1.1 Arial,sans-serif;color:#0A1931;margin-top:2px";section.append(img,caption);return section};const sep=document.createElement("div");sep.style.cssText="width:1px;height:64px;background:#e2e8f0";white.append(add("https://www.chcleanhouse.it","Sito Ufficiale - Scansiona per verifica"),sep,add("https://wa.me/393346248590","WHATSAPP DIRETTO +39 334 624 8590"));card.append(white);const foot=document.createElement("div");foot.textContent="Scansione per verificare validita preventivo, DURC, polizza, visura.";foot.style.cssText="font:600 5px/1.2 Arial,sans-serif;color:#fff;margin-top:4px";card.append(foot);clientRow.append(card)}const signatureTitle=Array.from(exportNode.querySelectorAll("*")).find(element=>element.children.length===0&&element.textContent.trim()==="Firma Amministratore");const signatureBlock=signatureTitle?.parentElement?.parentElement;if(signatureBlock&&!exportNode.querySelector("[data-rotation-conditions]")){const conditions=document.createElement("div");conditions.dataset.rotationConditions="true";conditions.style.cssText="border:1px solid #e2e8f0;border-radius:9px;padding:8px 11px;margin-bottom:8px;font-size:8.5px;line-height:1.35;color:#475569";const heading=document.createElement("div");heading.textContent="CONDIZIONI";heading.style.cssText="font-size:9px;font-weight:800;color:#64748b;margin-bottom:4px";conditions.append(heading);["Durata: 12 mesi","Disdetta: 30 giorni prima della scadenza","Preventivo valido 30 giorni","Sopralluogo gratuito","A NOSTRO CARICO: Prodotti, attrezzature, DPI, divise"].forEach(text=>{const line=document.createElement("div");line.textContent=`• ${text}`;line.style.cssText="text-align:left;margin:0 0 2px";conditions.append(line)});signatureBlock.parentElement.insertBefore(conditions,signatureBlock)}}}if(totals){totals.replaceChildren();if(mode==="rotazione"){let rotationButton=document.querySelector("[data-rotation-pricing=\"true\"]");if(!rotationButton)throw new Error("Dati Rotazione mancanti.");totals.appendChild(buildRotationPdfBreakdown(rotationButton.dataset))}else{let panel=document.createElement("div");panel.dataset.pdfTotalBar="true";applyPdfTotalBarStyle(panel);panel.textContent=`TOTALE: ${fmtEuro(It)}€ / MESE - ${fmtEuro(It*12)}€ / ANNO IVA INCLUSA`;totals.appendChild(panel)}}{let heading=exportNode.querySelector("h1");if(heading)heading.textContent="PREVENTIVO MANUTENZIONE GIARDINI"}for(let element of exportNode.querySelectorAll("*")){if(element.children.length===0){if(element.textContent.includes($))element.textContent=element.textContent.split($).join(protocol);if(element.textContent.includes("Pag."))element.textContent=element.textContent.replace(/Pag\.\s*\d+\/\d+/g,"Pag. 1/1")}}try{await Promise.all(Array.from(exportNode.querySelectorAll("img"),async image=>{if(!image.complete||!image.naturalWidth)await image.decode();if(!image.naturalWidth)throw new Error(`PDF image failed to load: ${image.alt||image.src}`);if(!image.src.startsWith("data:")){let canvas=document.createElement("canvas");canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;canvas.getContext("2d").drawImage(image,0,0);image.src=canvas.toDataURL("image/png")}image.style.display="block"}));document.body.appendChild(exportNode);window.fitSinglePdfPage(exportNode);if(typeof window.html2pdf==="function"){let options={margin:0,image:{type:"jpeg",quality:0.98},html2canvas:{scale:2,useCORS:true,logging:false,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["avoid-all","css","legacy"]}};let labels={pulizia:"PULIZIA",rotazione:"ROTAZIONE_SACCHI",giardini:"GIARDINI"};await window.html2pdf().set({...options,filename:`CLEAN_HOUSE_${labels[mode]}_${protocol}.pdf`}).from(exportNode).save()}else{let printStyle=document.createElement("style");printStyle.textContent="@page{size:A4;margin:0}@media print{body.pdf-export-active>*:not(#pdf-export-template){display:none!important}#pdf-export-template{display:block!important;position:static!important;width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;box-sizing:border-box!important;margin:0!important;padding:0!important;overflow:hidden!important;box-shadow:none!important;border:0!important;visibility:visible!important}#pdf-export-template *{visibility:visible!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}#pdf-export-template img{display:block!important;visibility:visible!important;opacity:1!important;object-fit:contain!important}}";document.head.appendChild(printStyle);document.body.classList.add("pdf-export-active");window.print();document.body.classList.remove("pdf-export-active");printStyle.remove()}}catch(error){console.error("PDF generation failed",error);alert("Errore durante la generazione del PDF. Riprova.")}finally{exportNode.remove();Ur(!1)}};return f("div",{className:"min-h-screen bg-[#F5F6FA] text-[#0A1931]",style:{paddingTop:"var(--safe-area-inset-top)",boxSizing:"border-box"},children:[A(ConfiguratorStickyTotal,{formattedTotal:fmtEuro(TotPulizia+TotRotazione+TotGiardini),animationKey:[F,p,It,U,TotPulizia,TotRotazione,TotGiardini].join(":"),serviceCount:selectedServiceCount,hasCustomQuote:m&&rotationCustomQuote}),A("style",{children:`
+`;await navigator.clipboard.writeText(S),alert("Testo preventivo copiato negli appunti!")},$a=async(mode)=>{let available={pulizia:puliziaChecked,rotazione:m,giardini:ne};if(!available[mode]){alert("Seleziona questo servizio prima di generare il PDF.");return}let source;if(mode==="giardini"){let title=Array.from(document.querySelectorAll("h1")).find(element=>element.textContent.trim()==="PREVENTIVO MANUTENZIONE GIARDINI");source=title;while(source&&source.style.width!=="210mm")source=source.parentElement}else source=document.getElementById("pdf-template")?.firstElementChild;if(!source){alert("Impossibile trovare il documento PDF selezionato.");return}Ur(!0);let exportNode=source.cloneNode(true);exportNode.id="pdf-export-template";exportNode.className="";exportNode.style.display="block";exportNode.style.position="static";exportNode.style.left="auto";exportNode.style.top="auto";exportNode.style.zIndex="auto";exportNode.style.breakBefore="auto";exportNode.style.pageBreakBefore="auto";let branding=exportNode.children[0]?.children[0]?.children[1];if(branding&&!branding.querySelector("[data-pdf-company-contact]")){let contact=document.createElement("div");contact.dataset.pdfCompanyContact="true";contact.style.cssText="font-size:7px;line-height:1.3;color:#475569;margin-top:3px";contact.textContent="P.IVA 14884440968 • VIA FRANCESCO CORDONI 24, MELEGNANO (MI) • PEC clean_house@legalmail.it";branding.appendChild(contact)}let logo=exportNode.querySelector("img[alt=\"Clean House Logo\"]");if(logo){logo.src="./logo_hq_1024.png";logo.style.cssText="display:block;width:100px;height:100px;max-width:none;object-fit:contain;border:0;border-radius:0;background:transparent"}let brandTitle=Array.from(exportNode.querySelectorAll("*")).find(element=>element.children.length===0&&element.textContent.trim()==="CLEAN HOUSE"),brand=brandTitle?.parentElement,brandGroup=brand?.parentElement,header=brandGroup?.parentElement;if(brandTitle)brandTitle.style.cssText="font-family:Instrument Serif, serif;font-size:31px;line-height:1;letter-spacing:-0.02em";if(brand){let serviceLabel=Array.from(brand.children).find(element=>element.dataset.pdfServiceLabel==="true"||element.textContent.trim().startsWith("SERVIZI DI"));if(serviceLabel){serviceLabel.textContent="SERVIZI DI PULIZIA";serviceLabel.dataset.pdfServiceLabel="true";serviceLabel.style.cssText="font-size:8px;color:#64748b;margin-top:0"}}if(brandGroup)brandGroup.style.gap="12px";if(header)header.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:3px solid #0A1931;padding-bottom:10px;margin-bottom:12px";let protocol=protocolForService(mode);if(mode!=="giardini"){let pageNode=exportNode;let titles={pulizia:"PREVENTIVO SERVIZIO DI PULIZIA CONDOMINIALE",rotazione:"PREVENTIVO SERVIZIO DI ROTAZIONE SACCHI RIFIUTI"};let heading=pageNode.querySelector("h1");if(heading)heading.textContent=titles[mode];let workbox=pageNode.children[3]?.children[0]?.children[0];let totals=pageNode.children[3]?.children[1];if(workbox){if(mode==="rotazione"){const existingCalendarTitle=Array.from(workbox.children).find(element=>element.textContent.trim()==="CALENDARIO RACCOLTA");let existingCalendarDetails=existingCalendarTitle?.nextElementSibling;let packageLine=Array.from(workbox.querySelectorAll("div")).find(element=>element.textContent.trim().startsWith("• Pacchetto "));if(!packageLine&&existingCalendarDetails)packageLine=Array.from(existingCalendarDetails.children).find(element=>element.textContent.trim().startsWith("• Pacchetto "));const detailTitle=document.createElement("div");detailTitle.textContent="DETTAGLIO SERVIZIO RACCOLTA";detailTitle.style.cssText="font-size:12px;font-weight:800;text-align:left;margin:0 0 4px";const detailDetails=document.createElement("div");detailDetails.style.cssText="font-size:8.5px;line-height:1.3;display:flex;flex-direction:column;gap:1px;margin-bottom:6px";["Ritiro sacchi secondo calendario comunale","Esposizione bidoni la sera prima","Rientro bidoni dopo il ritiro","Controllo sacchi non conformi e segnalazione"].forEach(text=>{const line=document.createElement("div");line.textContent=`• ${text}`;detailDetails.appendChild(line)});if(existingCalendarTitle&&existingCalendarDetails){const orario=Array.from(existingCalendarDetails.children).find(element=>element.textContent.trim()==="• Orario di esposizione secondo il calendario comunale vigente.");if(orario)orario.remove();if(!packageLine){const line=document.createElement("div");const rotationButton=document.querySelector("[data-rotation-pricing=\"true\"]");const packageName=rotationButton?.dataset.rotationPackage||"STANDARD";line.textContent=`• Pacchetto ${packageName}`;packageLine=line}packageLine.style.cssText="font-size:14px;font-weight:800;text-align:left;margin:0 0 6px";Array.from(existingCalendarDetails.children).forEach(element=>{const conditionText=element.textContent.trim();if(conditionText.startsWith("• Rientro giorno dopo -")||conditionText.startsWith("• Durata: 12 mesi")||conditionText=== "• A NOSTRO CARICO: Prodotti, attrezzature, DPI, divise"||conditionText.startsWith("• Pacchetto ")||conditionText=== "• Orario di esposizione secondo il calendario comunale vigente.")element.remove()});workbox.replaceChildren(packageLine,detailTitle,detailDetails,existingCalendarTitle,existingCalendarDetails)}else{const noCalendarTitle=document.createElement("div");noCalendarTitle.textContent="CALENDARIO RACCOLTA";noCalendarTitle.style.cssText="font-size:12px;font-weight:800;text-align:left;margin:0 0 4px";workbox.replaceChildren(detailTitle,detailDetails,noCalendarTitle)}}else{let children=Array.from(workbox.children);for(let index=0;index<children.length;){let headingNode=children[index],details=children[index+1],label=headingNode.textContent.trim(),keep=mode==="pulizia"?label!=="CALENDARIO RACCOLTA":label==="CALENDARIO RACCOLTA";if(!keep){headingNode.remove();if(details)details.remove()}index+=2}}}if(mode==="rotazione"&&pageNode){const clientTitle=Array.from(exportNode.querySelectorAll("*")).find(element=>element.children.length===0&&element.textContent.trim()==="SPETT.LE CLIENTE / CONDOMINIO");const clientRow=clientTitle?.parentElement?.parentElement;if(clientRow&&!clientRow.querySelector("[data-rotation-verification-qr]")){const card=document.createElement("div");card.dataset.rotationVerificationQr="true";card.style.cssText="width:150px;min-width:150px;max-width:150px;box-sizing:border-box;margin:0;border-radius:10px;padding:6px;background:#000;color:#fff;text-align:center";const title=document.createElement("div");title.textContent="QR UFFICIALE VERIFICA";title.style.cssText="font:800 8px/1.1 Arial,sans-serif;letter-spacing:.08em;margin-bottom:4px";card.append(title);const white=document.createElement("div");white.style.cssText="background:#fff;border-radius:6px;padding:6px;display:flex;flex-direction:row;align-items:center;gap:8px;box-sizing:border-box";const add=(url,label)=>{const section=document.createElement("div");section.style.cssText="flex:1 1 0%;min-width:0;text-align:center";const img=document.createElement("img");img.src=`https://api.qrserver.com/v1/create-qr-code/?size=512x512&data=${encodeURIComponent(url)}`;img.alt=label;img.style.cssText="display:block;width:60px;height:60px;margin:auto";const caption=document.createElement("div");caption.textContent=label;caption.style.cssText="font:800 6px/1.1 Arial,sans-serif;color:#0A1931;margin-top:2px";section.append(img,caption);return section};const sep=document.createElement("div");sep.style.cssText="width:1px;height:64px;background:#e2e8f0";white.append(add("https://www.chcleanhouse.it","Sito Ufficiale - Scansiona per verifica"),sep,add("https://wa.me/393346248590","WHATSAPP DIRETTO +39 334 624 8590"));card.append(white);const foot=document.createElement("div");foot.textContent="Scansione per verificare validita preventivo, DURC, polizza, visura.";foot.style.cssText="font:600 5px/1.2 Arial,sans-serif;color:#fff;margin-top:4px";card.append(foot);clientRow.append(card)}const signatureTitle=Array.from(exportNode.querySelectorAll("*")).find(element=>element.children.length===0&&element.textContent.trim()==="Firma Amministratore");const signatureBlock=signatureTitle?.parentElement?.parentElement;if(signatureBlock&&!exportNode.querySelector("[data-rotation-conditions]")){const conditions=document.createElement("div");conditions.dataset.rotationConditions="true";conditions.style.cssText="border:1px solid #e2e8f0;border-radius:9px;padding:8px 11px;margin-bottom:8px;font-size:8.5px;line-height:1.35;color:#475569";const heading=document.createElement("div");heading.textContent="CONDIZIONI";heading.style.cssText="font-size:9px;font-weight:800;color:#64748b;margin-bottom:4px";conditions.append(heading);["Durata: 12 mesi","Disdetta: 30 giorni prima della scadenza","Preventivo valido 30 giorni","Sopralluogo gratuito","A NOSTRO CARICO: Prodotti, attrezzature, DPI, divise"].forEach(text=>{const line=document.createElement("div");line.textContent=`• ${text}`;line.style.cssText="text-align:left;margin:0 0 2px";conditions.append(line)});signatureBlock.parentElement.insertBefore(conditions,signatureBlock)}}}if(totals){totals.replaceChildren();if(mode==="rotazione"){let rotationButton=document.querySelector("[data-rotation-pricing=\"true\"]");if(!rotationButton)throw new Error("Dati Rotazione mancanti.");totals.appendChild(buildRotationPdfBreakdown(rotationButton.dataset))}else{let panel=document.createElement("div");panel.dataset.pdfTotalBar="true";applyPdfTotalBarStyle(panel);panel.textContent=`TOTALE: ${fmtEuro(It)}€ / MESE - ${fmtEuro(It*12)}€ / ANNO IVA INCLUSA`;totals.appendChild(panel)}}{let heading=exportNode.querySelector("h1");if(heading)heading.textContent="PREVENTIVO MANUTENZIONE GIARDINI"}for(let element of exportNode.querySelectorAll("*")){if(element.children.length===0){if(element.textContent.includes($))element.textContent=element.textContent.split($).join(protocol);if(element.textContent.includes("Pag."))element.textContent=element.textContent.replace(/Pag\.\s*\d+\/\d+/g,"Pag. 1/1")}}try{await Promise.all(Array.from(exportNode.querySelectorAll("img"),async image=>{if(!image.complete||!image.naturalWidth)await image.decode();if(!image.naturalWidth)throw new Error(`PDF image failed to load: ${image.alt||image.src}`);if(!image.src.startsWith("data:")){let canvas=document.createElement("canvas");canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;canvas.getContext("2d").drawImage(image,0,0);image.src=canvas.toDataURL("image/png")}image.style.display="block"}));document.body.appendChild(exportNode);window.fitSinglePdfPage(exportNode);if(typeof window.html2pdf==="function"){let options={margin:0,image:{type:"jpeg",quality:0.98},html2canvas:{scale:2,useCORS:true,logging:false,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["avoid-all","css","legacy"]}};let labels={pulizia:"PULIZIA",rotazione:"ROTAZIONE_SACCHI",giardini:"GIARDINI"};await window.html2pdf().set({...options,filename:`CLEAN_HOUSE_${labels[mode]}_${protocol}.pdf`}).from(exportNode).save()}else{let printStyle=document.createElement("style");printStyle.textContent="@page{size:A4;margin:0}@media print{body.pdf-export-active>*:not(#pdf-export-template){display:none!important}#pdf-export-template{display:block!important;position:static!important;width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;box-sizing:border-box!important;margin:0!important;padding:0!important;overflow:hidden!important;box-shadow:none!important;border:0!important;visibility:visible!important}#pdf-export-template *{visibility:visible!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}#pdf-export-template img{display:block!important;visibility:visible!important;opacity:1!important;object-fit:contain!important}}";document.head.appendChild(printStyle);document.body.classList.add("pdf-export-active");window.print();document.body.classList.remove("pdf-export-active");printStyle.remove()}}catch(error){console.error("PDF generation failed",error);alert("Errore durante la generazione del PDF. Riprova.")}finally{exportNode.remove();Ur(!1)}};return f("div",{className:"min-h-screen bg-[#F5F6FA] text-[#0A1931]",style:{paddingTop:"var(--safe-area-inset-top)",boxSizing:"border-box"},children:[A(ConfiguratorStickyTotal,{formattedTotal:fmtEuro(TotPulizia+TotRotazione+TotGiardini),animationKey:[F,p,It,U,TotPulizia,TotRotazione,TotGiardini].join(":"),serviceCount:selectedServiceCount,hasCustomQuote:m&&rotationCustomQuote}),A("style",{children:`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap');
         :root { --navy:#0A1931; --green:#1E8E3E; --red:#C41E3A; }
         * { font-family: 'Inter', system-ui, sans-serif; }
@@ -4041,34 +4108,6 @@ Link verifica: ${Dt}
             break-inside:avoid !important;
             page-break-inside:avoid !important;
           }
-          #pdf-export-template {
-            display:block !important;
-            width:210mm !important;
-            max-width:210mm !important;
-            height:auto !important;
-            min-height:0 !important;
-            max-height:none !important;
-            margin:0 !important;
-            padding:0 !important;
-          }
-          #pdf-export-template > div {
-            display:flex !important;
-            width:210mm !important;
-            height:296.7mm !important;
-            min-height:0 !important;
-            max-height:296.7mm !important;
-            box-sizing:border-box !important;
-            margin:0 !important;
-            overflow:hidden !important;
-            break-inside:avoid !important;
-            page-break-inside:avoid !important;
-            break-after:avoid !important;
-            page-break-after:avoid !important;
-          }
-          #pdf-export-template > div + div {
-            break-before:page !important;
-            page-break-before:always !important;
-          }
           body > div > header,
           body > div > main,
           body > div > footer,
@@ -4077,8 +4116,10 @@ Link verifica: ${Dt}
           * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
         div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]).service-row,
+#removed-service > div.service-row,
 #giardiniCard > div:first-child.service-row { gap:8px !important; }
-div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > .flex-1 > div:first-child.service-logo { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; flex:0 0 40px !important; border-radius:12px !important; font-size:22px !important; }
+div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > .flex-1 > div:first-child.service-logo,
+#removed-service > div > .flex-1 > div:first-child.service-logo { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; flex:0 0 40px !important; border-radius:12px !important; font-size:22px !important; }
 #giardiniCard > div:first-child > div:nth-child(2) > div:first-child.service-logo { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; flex:0 0 40px !important; border-radius:12px !important; font-size:22px !important; }
 #giardiniCard .service-check-box { width:40px !important; height:40px !important; min-width:40px !important; min-height:40px !important; flex:0 0 40px !important; }
 /* hide pdf-template in screen by default */
@@ -4109,8 +4150,10 @@ div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > .flex-1 > div:first
           body:not(.pdf-export-active) #giardiniCard .garden-quote-summary,
           body:not(.pdf-export-active) #giardiniCard .garden-print-extras-panel { break-inside:avoid; }
                 div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > .flex-1 > .service-logo.trash-icon,
+                #removed-service > div > .flex-1 > .service-logo.trash-icon,
                 #giardiniCard > div:first-child > .flex-1 > .service-logo.garden-icon,
                 div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > .flex-1 > .service-logo.broom-icon,
+                #removed-service > div > .flex-1 > .service-logo.broom-icon,
                 .service-logo.broom-icon,
                 .service-logo.trash-icon,
                 .service-logo.garden-icon {
@@ -4152,7 +4195,7 @@ div.rounded-2xl:has(> button[aria-label="Toggle rifiuti"]) > .flex-1 > div:first
                   font-size:0 !important;
                 }
                 }
-      `}),A("header",{className:"no-print sticky top-0 z-40 bg-white border-b border-slate-200/70 backdrop-blur-xl",style:{top:"var(--safe-area-inset-top)"},children:f("div",{className:"mx-auto max-w-[1440px] px-4 lg:px-8 py-2 flex items-start justify-between gap-6",children:[f("div",{className:"flex items-center gap-4 min-w-0",children:[A("div",{className:"header-logo-box h-[56px] w-[56px] rounded-2xl overflow-hidden bg-white shadow-sm border border-slate-100 shrink-0",children:A("img",{src:"./logo_hq_256.jpg",alt:"Clean House Logo",className:"h-full w-full object-contain bg-white"})}),f("div",{className:"leading-[1.05]",children:[A("div",{className:"serif text-[20px] lg:text-[24px] font-[400] tracking-tight",children:"CLEAN HOUSE"}),A("div",{className:"text-[10px] lg:text-[11px] font-bold tracking-[0.18em] text-slate-500",children:"DI ANIS SHADY SAFWAT ISAAC"}),f("div",{className:"mt-1 hidden lg:flex flex-wrap gap-3",style:{flexWrap:"wrap",gap:"12px"},children:[A("span",{className:"inline-flex items-center whitespace-nowrap rounded-full bg-[#0A1931] px-3 py-1.5 text-[11px] font-bold text-white",style:{whiteSpace:"nowrap"},children:"IMPRESA ARTIGIANA"}),A("span",{className:"inline-flex items-center whitespace-nowrap rounded-full bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-700 border border-emerald-200",style:{whiteSpace:"nowrap"},children:"DURC REGOLARE FINO 12/02/2027"}),A("span",{className:"inline-flex items-center whitespace-nowrap rounded-full bg-blue-50 px-3 py-1.5 text-[11px] font-bold text-blue-700 border border-blue-200",style:{whiteSpace:"nowrap"},children:"RCTO ATTIVA"})]})]})]}),f("div",{className:"hidden lg:block text-right text-[12px] leading-[1.4] text-slate-600 max-w-[460px]",children:[A("div",{className:"font-semibold text-[13px] text-[#0A1931]",children:"P.IVA 14884440968 • CF NSASDY88R28Z336M • REA MI-2812992"}),A("div",{className:"font-bold text-[13px] text-[#0A1931]",children:"+39 334 624 8590"}),A("div",{children:"VIA FRANCESCO CORDONI 24, 20077 MELEGNANO (MI) • PEC: clean_house@legalmail.it"}),A("div",{children:"• SERVIZI DI PULIZIA GENERALE E DISINFEZIONE"}),f("div",{className:"text-[12px] text-slate-400 mt-1",children:["Iscrizione Artigiana 15/09/2026 • Protocollo ",$]})]}),f("div",{className:"lg:hidden text-right text-[12px] leading-tight text-slate-600",children:[A("div",{className:"font-bold text-[#0A1931]",children:"+39 334 624 8590"}),A("div",{children:"Melegnano (MI)"}),A("div",{className:"mt-1 inline-flex rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700",children:"DURC OK"})]})]})}),A("div",{className:"no-print hero-strip bg-[#0A1931] text-white",children:f("div",{className:"mx-auto max-w-[1440px] px-4 lg:px-8 py-3 lg:py-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3",children:[f("div",{className:"flex items-center gap-3",children:[A("div",{className:"h-10 w-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/10",children:A(Po,{className:"h-5 w-5"})}),f("div",{children:[A("h1",{className:"serif text-[22px] lg:text-[30px] leading-none tracking-tight",children:"Preventivo Builder PRO V18 Enterprise"}),A("p",{className:"text-[12px] lg:text-[13px] text-white/70 mt-1",children:"Configuratore Live • Formula trasparente • PDF Ufficiale A4 + QR Reale"})]})]}),f("div",{className:"flex items-center gap-2 text-[11px]",children:[A("div",{className:"h-2 w-2 rounded-full bg-emerald-400 animate-pulse"}),A("span",{className:"text-white/80 tracking-wide font-semibold",children:ne?(puliziaChecked||m?"CALCOLO LIVE ATTIVO • ALTRI SERVIZI IVA INCLUSA / GIARDINI IVA INCLUSA • QR VERIFICATO":"CALCOLO LIVE ATTIVO • GIARDINI IVA INCLUSA • QR VERIFICATO"):"CALCOLO LIVE ATTIVO • IVA INCLUSA • QR VERIFICATO"})]})]})}),f("main",{className:"no-print mx-auto max-w-[1440px] px-4 lg:px-8 py-6 lg:py-8 grid grid-cols-1 gap-6",children:[f("div",{className:"space-y-6",children:[f("section",{className:"rounded-[20px] bg-white shadow-[0_8px_30px_rgba(10,25,49,0.06)] border border-slate-200/60 p-5 lg:p-7",children:[f("div",{className:"flex items-center gap-2 mb-5",children:[A("div",{className:"h-8 w-8 rounded-xl bg-[#0A1931] text-white flex items-center justify-center",children:A(St,{className:"h-4 w-4"})}),A("h2",{className:"font-bold text-[14px] tracking-[0.08em]",children:"DATI CLIENTE / CONDOMINIO"}),A("span",{className:"ml-auto text-[11px] text-slate-400",children:"Campi per PDF ufficiale"})]}),f("div",{className:"grid grid-cols-1 md:grid-cols-2 gap-4",children:[f("label",{className:"space-y-1.5",children:[A("span",{className:"text-[11px] font-semibold tracking-wide text-slate-600",children:"NOME CONDOMINIO / RAGIONE SOCIALE *"}),A("input",{value:e,onChange:(S)=>o(S.target.value),className:"w-full rounded-xl border border-slate-200 bg-[#FBFCFD] px-4 py-3 text-[14px] font-medium outline-none focus:border-[#0A1931] focus:ring-2 focus:ring-[#0A1931]/10"})]}),f("label",{className:"space-y-1.5",children:[A("span",{className:"text-[11px] font-semibold tracking-wide text-slate-600",children:"VIA / INDIRIZZO COMPLETO *"}),A("input",{value:n,onChange:(S)=>t(S.target.value),className:"w-full rounded-xl border border-slate-200 bg-[#FBFCFD] px-4 py-3 text-[14px] font-medium outline-none focus:border-[#0A1931]"})]}),f("label",{className:"space-y-1.5 col-span-2",children:[A("span",{className:"text-[11px] font-semibold tracking-wide text-slate-600",children:"Nominativi operatori"}),A("input",{id:"operator-names",value:operatorNames,onChange:(S)=>setOperatorNames(S.target.value),className:"w-full rounded-xl border border-slate-200 bg-[#FBFCFD] px-4 py-3 text-[14px] font-medium outline-none focus:border-[#0A1931]"})]})]})]}),f("section",{className:"rounded-[20px] bg-white shadow-[0_8px_30px_rgba(10,25,49,0.06)] border border-slate-200/60 p-5 lg:p-7",children:[f("div",{className:"flex items-center gap-2 mb-5",children:[A("div",{className:"h-8 w-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center",children:A(Qt,{className:"h-4 w-4"})}),A("h2",{className:"font-bold text-[14px] tracking-[0.08em]",children:"SERVIZI"})]}),f("div",{className:"space-y-3",children:[f("div",{className:`rounded-2xl border p-2 pr-4 transition service-card ${puliziaChecked?"service-card-selected":"service-card-unselected"}`,children:[f("div",{className:"service-card-header",children:[f("div",{className:"service-card-action",children:[f("button",{type:"button",className:`service-check-box h-10 w-10 rounded-xl border-2 ${puliziaChecked?"service-check-checked":"bg-white border-slate-300"}`, "aria-label":"Seleziona Pulizia Condominiale","aria-pressed":puliziaChecked,onClick:()=>{let selected=!puliziaChecked;setPuliziaChecked(selected);setIsConfigOpen(selected)},children:puliziaChecked?A(Se,{className:"h-5 w-5 text-white",strokeWidth:3}):null}),A("span",{className:"service-card-price",children:puliziaChecked?`${fmtEuro(It)}€ / mese`:"— € / mese"})]}),f("div",{className:`service-row min-w-0 flex-1 text-left flex items-center gap-2 rounded-xl p-0 cursor-pointer transition ${isConfigOpen?"border-[#0A1931] bg-[#F8FAFF]":"border-slate-200 bg-white hover:border-slate-300"}`,onClick:()=>{if(!puliziaChecked)setPuliziaChecked(true);setIsConfigOpen(!isConfigOpen)},children:[f("div",{className:"service-logo broom-icon h-10 w-10 rounded-xl flex items-center justify-center shrink-0 bg-black text-white text-[22px]",children:"🧹"}),f("div",{className:"flex-1 min-w-0 ml-3",children:[A("div",{className:"service-card-title text-[13px] font-bold leading-tight",children:"Pulizia scale e parti comuni"}),A("div",{className:"service-card-subtitle text-[11px] text-slate-500 leading-tight mt-0.5",children:"Scale, pianerottoli, androne, ascensore"})]})]})]}),isConfigOpen&&f("div",{id:"config-panel",className:"grid grid-cols-1 md:grid-cols-2 gap-6",children:[f("div",{className:"space-y-5",children:[f("div",{className:"flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-3",children:[A("label",{htmlFor:"scale-count",className:"text-[12px] font-semibold",children:"Scale"}),NumberStepper({value:p,onChange:C,min:0,max:10,ariaLabel:"Scale",containerClassName:"number-stepper-scale"})]}),p===1?f("div",{className:"grid grid-cols-2 gap-4",children:[f("div",{className:"min-w-0",children:[f("div",{className:"mb-2",children:A("span",{className:"text-[11px] font-semibold",children:"Piani"})}),NumberStepper({value:scaleData[0].floors,onChange:(value)=>h(Math.min(10,value)),min:0,max:10,ariaLabel:"Piani"})]}),f("div",{className:"min-w-0",children:[f("div",{className:"mb-2",children:A("span",{className:"text-[11px] font-semibold",children:"Numero Appartamenti"})}),NumberStepper({value:F,onChange:g,min:0,max:100,ariaLabel:"Numero Appartamenti"})]})]}):scaleData.map((scale,index)=>f("div",{key:index,className:"rounded-2xl border border-slate-200 bg-white p-4 space-y-4",children:[f("div",{className:"flex items-center justify-between",children:[A("span",{className:"text-[12px] font-bold tracking-wide",children:`SCALA ${String.fromCharCode(65+index)}`}),A("span",{className:"text-[12px] font-bold",children:[scale.apartments*Wt+(scale.elevator?20:0)+scale.floors*10,"€"]})]}),f("div",{className:"grid grid-cols-2 gap-4",children:[f("div",{className:"min-w-0",children:[f("div",{className:"mb-2",children:A("span",{className:"text-[11px] font-semibold",children:"Appartamenti"})}),NumberStepper({value:scale.apartments,onChange:(value)=>updateScale(index,"apartments",value),min:0,max:100,ariaLabel:`Scala ${String.fromCharCode(65+index)} Appartamenti`})]}),f("div",{className:"min-w-0",children:[f("div",{className:"mb-2",children:A("span",{className:"text-[11px] font-semibold",children:"Piani"})}),NumberStepper({value:scale.floors,onChange:(value)=>updateScale(index,"floors",Math.min(10,value)),min:0,max:10,ariaLabel:`Scala ${String.fromCharCode(65+index)} Piani`})]})]}),f("div",{className:`rounded-xl border p-1.5 pr-3 flex items-center justify-between cursor-pointer transition ${scale.elevator?"border-[#0A1931] bg-[#F8FAFF]":"border-slate-200 bg-white hover:border-slate-300"}`,onClick:()=>updateScale(index,"elevator",!scale.elevator),children:[f("div",{className:"flex items-center",children:[A("button",{type:"button","aria-pressed":scale.elevator,className:"h-11 w-11 shrink-0 flex items-center justify-center rounded-xl focus:outline-none",children:A("span",{className:`h-6 w-6 rounded-[6px] border-2 flex items-center justify-center transition-all ${scale.elevator?"bg-[#0A1931] border-[#0A1931]":"bg-white border-slate-300"}`,children:scale.elevator&&A(Se,{className:"h-4 w-4 text-white",strokeWidth:3})})}),A("span",{className:"text-[12px] font-semibold",children:"Ascensore (+20€)"})]}),A("span",{className:`text-[11px] font-bold px-2 py-1 rounded-full ${scale.elevator?"bg-[#0A1931] text-white":"bg-slate-100 text-slate-500"}`,children:scale.elevator?"SI":"NO"})]})]})),p===1&&f("div",{className:`rounded-xl border p-1.5 pr-3 flex items-center justify-between cursor-pointer transition ${X?"border-[#0A1931] bg-[#F8FAFF]":"border-slate-200 bg-white hover:border-slate-300"}`,onClick:()=>s(!X),children:[f("div",{className:"flex items-center",children:[A("button",{type:"button","aria-pressed":X,className:"h-11 w-11 shrink-0 flex items-center justify-center rounded-xl focus:outline-none",children:A("span",{className:`h-6 w-6 rounded-[6px] border-2 flex items-center justify-center transition-all ${X?"bg-[#0A1931] border-[#0A1931]":"bg-white border-slate-300"}`,children:X&&A(Se,{className:"h-4 w-4 text-white",strokeWidth:3})})}),A("span",{className:"text-[12px] font-semibold",children:"Ascensore (+20€)"})]}),A("span",{className:`text-[11px] font-bold px-2 py-1 rounded-full ${X?"bg-[#0A1931] text-white":"bg-slate-100 text-slate-500"}`,children:X?"SI":"NO"})]}),f("div",{className:"grid grid-cols-2 gap-4",children:[f("button",{type:"button",onClick:()=>setGaragePrice(garageEnabled?0:40),className:"flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3 text-left",children:[A("span",{className:"text-[12px] font-semibold",children:[garageEnabled?"☑":"☐"," Garage (+40€)"]}),A("span",{className:`text-[11px] font-bold px-2 py-1 rounded-full ${garageEnabled?"bg-[#0A1931] text-white":"bg-slate-100 text-slate-500"}`,children:garageEnabled?"SI":"NO"})]}),f("button",{type:"button",onClick:()=>setCourtyardPrice(courtyardEnabled?0:30),className:"flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3 text-left",children:[A("span",{className:"text-[12px] font-semibold",children:[courtyardEnabled?"☑":"☐"," Cortile (+30€)"]}),A("span",{className:`text-[11px] font-bold px-2 py-1 rounded-full ${courtyardEnabled?"bg-[#0A1931] text-white":"bg-slate-100 text-slate-500"}`,children:courtyardEnabled?"SI":"NO"})]})]})]}),f("div",{className:"rounded-2xl bg-[#F7F8FB] border border-slate-200 p-4 space-y-4","data-cleaning-frequency-selected":U?"true":"false",children:[A("div",{className:"text-[11px] font-bold tracking-[0.12em] text-slate-500",children:"FREQUENZA PULIZIE SCALE"}),f("div",{className:"grid grid-cols-3 gap-3",children:[f("button",{"aria-pressed":U==="1x",onClick:()=>w("1x"),className:`rounded-xl border px-3 py-3 text-left transition ${U==="1x"?"bg-[#0A1931] text-white border-[#0A1931] shadow":"bg-white border-slate-200 hover:border-slate-300"}`,children:[A("div",{className:"text-[13px] font-bold",children:"1x settimana"}),A("div",{className:"text-[11px] opacity-80",children:"15€ / app / mese"})]}),f("button",{"aria-pressed":U==="2x",onClick:()=>w("2x"),className:`rounded-xl border px-3 py-3 text-left relative transition ${U==="2x"?"bg-[#0A1931] text-white border-[#0A1931] shadow":"bg-white border-slate-200"}`,children:[A("span",{className:"absolute -top-2 -right-2 bg-emerald-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full",children:"CONSIGLIATO"}),A("div",{className:"text-[13px] font-bold",children:"2x settimana"}),A("div",{className:"text-[11px] opacity-80",children:"22€ / app / mese"})]}),f("button",{"aria-pressed":U==="3x",onClick:()=>w("3x"),className:`rounded-xl border px-3 py-3 text-left transition ${U==="3x"?"bg-[#0A1931] text-white border-[#0A1931] shadow":"bg-white border-slate-200 hover:border-slate-300"}`,children:[A("div",{className:"text-[13px] font-bold",children:"3x settimana"}),A("div",{className:"text-[11px] opacity-80",children:"28€ / app / mese"})]})]}),puliziaChecked&&ServicePaymentOptions({title:"MODALITA DI PAGAMENTO - PULIZIA",name:"pulizia-payment",value:puliziaPayment,onChange:setPuliziaPayment}),f("div",{className:"rounded-xl bg-white border border-slate-200 p-3",children:[A("div",{className:"text-[10px] font-bold tracking-wide text-slate-500 mb-1",children:"FORMULA TRASPARENTE VISIBILE IN PDF"}),A("div",{className:"text-[13px] font-mono font-semibold bg-slate-50 rounded-lg px-3 py-2 border border-dashed border-slate-300",children:["Pulizia ",new Intl.NumberFormat("it-IT",{useGrouping:true,minimumFractionDigits:2,maximumFractionDigits:2}).format(It),"€ / mese - ",new Intl.NumberFormat("it-IT",{useGrouping:true,minimumFractionDigits:2,maximumFractionDigits:2}).format(It*12),"€ / anno - ",A("span",{style:{color:"#15803d"},children:"IVA INCLUSA"})]}),f("div",{className:"mt-2 text-[11px] text-slate-500",children:[garageEnabled?"Garage: +40€ - Pulizia 1x mese":"Garage: Non presente - 0€"," • ",courtyardEnabled?"Cortile: +30€ - Pulizia 1x settimana":"Cortile: Non presente - 0€"," • Base: ",Cr,"\u20AC + Ascensore ",kn,"\u20AC + Piani ",hr,"\u20AC",garageEnabled&&` + Garage + ${garageAmount}\u20AC`,courtyardEnabled&&` + Cortile + ${courtyardAmount}\u20AC`," = ",f("b",{className:"text-[#0A1931]",children:[It,"\u20AC"]})]})]})]})]})]}),f("div",{className:`service-row flex items-center gap-2 rounded-2xl border p-2 pr-4 cursor-pointer transition service-card ${m?"service-card-selected":"service-card-unselected"}`,onClick:()=>k(!m),children:[f("div",{className:"service-card-action",children:[A("button",{type:"button","aria-label":"Toggle rifiuti","aria-pressed":m,className:"service-check-control h-10 w-10 shrink-0 flex items-center justify-center rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1931]/20",children:A("span",{className:`service-check-box h-10 w-10 rounded-xl border-2 flex items-center justify-center transition-all ${m?"bg-[#0A1931] border-[#0A1931] shadow-sm":"bg-white border-slate-300"}`,children:m&&A(Se,{className:"h-4 w-4 text-white",strokeWidth:3})})}),A("span",{className:"service-card-price",children:m?`${fmtEuro(Yo)}€ / mese`:"— € / mese"})]}),f("div",{className:"flex-1 flex items-center gap-3 min-w-0",children:[A("div",{className:"service-logo trash-icon h-10 w-10 rounded-xl flex items-center justify-center shrink-0 bg-black text-white text-[22px]",children:"🗑️"}),f("div",{className:"min-w-0",children:[A("div",{className:"service-card-title text-[13px] font-bold leading-tight",children:"Rotazione sacchi rifiuti"}),A("div",{className:"service-card-subtitle text-[11px] text-slate-500 leading-tight mt-0.5",children:"Esposizione e rientro bidoni secondo calendario comunale"})]})]}),]}),m&&f("div",{className:"-mt-2 rounded-b-2xl border border-t-0 border-slate-200 bg-white p-4 text-[12px] text-slate-700 space-y-4",children:[f("div",{className:"rounded-lg border border-slate-200 bg-white p-3",children:[A("div",{className:"text-[11px] font-extrabold tracking-wide text-slate-600",children:"N° APPARTAMENTI PER ROTAZIONE"}),A("div",{className:"mt-1 mb-2 text-[10px] text-slate-500",children:"Indipendente da Pulizia - Puoi avere numero diverso"}),NumberStepper({value:rotazioneApp,onChange:setRotazioneApp,min:0,max:200,ariaLabel:"Numero appartamenti per rotazione"})]}),A(WasteCommercialSelector,{value:wasteCommercial,onChange:setWasteCommercial,customName:wasteCustomCommercialName,onCustomNameChange:setWasteCustomCommercialName,customAmount:wasteCustomCommercialAmount,onCustomAmountChange:setWasteCustomCommercialAmount}),f("div",{children:[A("div",{className:"mb-2 text-[11px] font-extrabold tracking-wide text-slate-600",children:"GIORNI DI RACCOLTA"}),WasteCalendar({daysByType:wasteCalendarDays,openCategory:wasteCalendarOpen,setOpenCategory:setWasteCalendarOpen,selectedCategory:wasteCalendarTab,setSelectedCategory:setWasteCalendarTab,onToggleDay:(category,day)=>setWasteCalendarDays(current=>{const selected=new Set(current[category]||[]);if(selected.has(day))selected.delete(day);else selected.add(day);return {...current,[category]:["Lun","Mar","Mer","Gio","Ven","Sa","Do"].filter(value=>selected.has(value))}})})]}),f("div",{children:[A("div",{className:"mb-2 text-[11px] font-extrabold tracking-wide text-slate-600",children:"PACCHETTO"}),f("div",{className:"grid grid-cols-1 gap-2",children:["base","standard","premium"].map(value=>{let basePrice=rotationPricing.prices?.[value];let label=value.toUpperCase();let details=value==="base"?"Esposizione + Ritiro bidoni":value==="standard"?"Esposizione + Ritiro + Pulizia bidoni + Sostituzione sacchi":"Tutto STANDARD + Sanificazione + Controllo differenziata";return A("button",{type:"button",onClick:()=>setWastePackage(value),className:`rounded-lg border p-2 text-left ${wastePackage===value?"border-[#0A1931] bg-[#F8FAFF]":"border-slate-200 bg-white"}`,children:[f("div",{className:"flex items-center justify-between",children:[A("span",{className:"text-[11px] font-extrabold",children:label+(value==="standard"?" • CONSIGLIATO":"")}),A("span",{className:"text-[11px] font-bold",children:rotationCustomQuote?"Preventivo su misura":`${formatRotationEuro(basePrice)}€ / mese`})]}),A("div",{className:"mt-1 text-[10px] text-slate-600",children:details})]})})})]}),f("div",{children:[A("div",{className:"mb-2 text-[11px] font-extrabold tracking-wide text-slate-600",children:"SACCHI FORNITI DA"}),f("div",{className:"grid grid-cols-3 gap-2",children:[["comune","Comune"],["condominio","Condominio"],["noi","Noi (+15€ / mese)"]].map(([value,label])=>A("button",{type:"button",onClick:()=>setWasteBagSupply(value),className:`rounded-lg border px-2 py-2 text-[10px] font-bold ${wasteBagSupply===value?"border-[#0A1931] bg-[#0A1931] text-white":"border-slate-200 bg-white text-slate-700"}`,children:label}))})]}),A(WasteRotationPriceSummary,{pricing:rotationPricing,packageType:wastePackage,apartments:rotazioneApp,formatMoney:formatRotationEuro})]}),m&&ServicePaymentOptions({title:"MODALITA DI PAGAMENTO - ROTAZIONE",name:"rotazione-payment",value:rotazionePayment,onChange:setRotazionePayment}),f("div",{id:"giardiniCard",className:`transition service-card ${ne?"service-card-selected":"service-card-unselected"}`,children:[f("div",{className:"service-row flex items-center gap-2 cursor-pointer",onClick:()=>Ga(!ne),children:[f("div",{className:"service-card-action",children:[A("div",{className:`service-check-box h-10 w-10 rounded-xl border-2 flex items-center justify-center shrink-0 transition ${ne?"service-check-checked bg-black border-black":"service-check-empty bg-white border-slate-300"}`,children:ne&&A(Se,{className:"h-5 w-5 text-white",strokeWidth:3})}),A("span",{className:"service-card-price",children:ne?`${fmtEuro(gardenTotalMonthly)}€ / mese`:"— € / mese"})]}),f("div",{className:"flex-1 flex items-center gap-3 min-w-0",children:[A("div",{className:"service-logo garden-icon h-10 w-10 rounded-xl flex items-center justify-center shrink-0 bg-green-100 text-green-700 text-[22px]",children:A("span",{className:"garden-service-icon",children:"🌿"})}),f("div",{className:"min-w-0",children:[f("div",{className:"service-card-title text-[13px] font-bold leading-tight",children:"Manutenzione giardini"}),A("div",{className:"service-card-subtitle text-[11px] text-slate-500 leading-tight mt-0.5",children:"Prato, siepi e aree verdi condominiali — canone annuale"})]})]}),]}),ne&&A(GardenPackageConfigurator,{area:superficiePrato,setArea:setSuperficiePrato,areaCategory:gardenAreaCategory,basePrice:gardenBasePrice,intervention:tipoIntervento,setIntervention:setTipoIntervento,packageType:pacchettoManutenzione,setPackageType:setPacchettoManutenzione,packagePrice:gardenPackagePrice,costPerCut:gardenCostPerCut,seasonTotal:gardenTotalSeason,extras:gardenExtras,extraCounts:extraCounts,setExtraCounts:setExtraCounts,extraQuantities:extraQuantities,setExtraQuantities:setExtraQuantities,extraCutsByPackage:gardenExtraCuts,setExtraCutsByPackage:setGardenExtraCuts,extrasTotal:gardenExtrasTotal,finalTotal:gardenFinalTotal,fmtEuro:fmtEuro,payment:gardenPayment,setPayment:setGardenPayment,clientName:e,address:n})]}),f("div",{className:"hidden",children:[f("div",{className:"rounded-[24px] bg-[#0A1931] text-white p-6 lg:p-7 shadow-[0_20px_60px_rgba(10,25,49,0.35)] relative overflow-hidden",children:[A("div",{className:"absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10 blur-[1px]"}),f("div",{className:"relative",children:[f("div",{className:"flex items-center justify-between",children:[A("span",{className:"text-[11px] tracking-[0.18em] font-bold text-white/60",children:ne?(puliziaChecked||m?"RIEPILOGO LIVE • ALTRI SERVIZI IVA INCLUSA / GIARDINI IVA INCLUSA":"RIEPILOGO LIVE • GIARDINI IVA INCLUSA"):"RIEPILOGO LIVE • IVA INCLUSA"}),f("span",{className:"text-[10px] bg-white/10 border border-white/20 px-2.5 py-1 rounded-full",children:["PROTOCOLLO ",$]})]}),f("div",{className:"mt-5 text-[19px] font-extrabold tracking-wide",children:"RIEPILOGHI SEPARATI PER SERVIZIO"}),f("div",{className:"mt-1 text-[13px] text-white/60",children:"Ogni servizio ha totale, durata e PDF indipendenti."}),f("div",{className:"mt-6 rounded-2xl bg-white/10 border border-white/15 p-4 space-y-2.5",children:[
+      `}),A("header",{className:"no-print sticky top-0 z-40 bg-white border-b border-slate-200/70 backdrop-blur-xl",style:{top:"var(--safe-area-inset-top)"},children:f("div",{className:"mx-auto max-w-[1440px] px-4 lg:px-8 py-2 flex items-start justify-between gap-6",children:[f("div",{className:"flex items-center gap-4 min-w-0",children:[A("div",{className:"header-logo-box h-[56px] w-[56px] rounded-2xl overflow-hidden bg-white shadow-sm border border-slate-100 shrink-0",children:A("img",{src:"./logo_hq_1024.png",alt:"Clean House Logo",className:"h-full w-full object-contain bg-white"})}),f("div",{className:"leading-[1.05]",children:[A("div",{className:"serif text-[20px] lg:text-[24px] font-[400] tracking-tight",children:"CLEAN HOUSE"}),A("div",{className:"text-[10px] lg:text-[11px] font-bold tracking-[0.18em] text-slate-500",children:"DI ANIS SHADY SAFWAT ISAAC"}),f("div",{className:"mt-1 hidden lg:flex flex-wrap gap-3",style:{flexWrap:"wrap",gap:"12px"},children:[A("span",{className:"inline-flex items-center whitespace-nowrap rounded-full bg-[#0A1931] px-3 py-1.5 text-[11px] font-bold text-white",style:{whiteSpace:"nowrap"},children:"IMPRESA ARTIGIANA"}),A("span",{className:"inline-flex items-center whitespace-nowrap rounded-full bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-700 border border-emerald-200",style:{whiteSpace:"nowrap"},children:"DURC REGOLARE FINO 12/02/2027"}),A("span",{className:"inline-flex items-center whitespace-nowrap rounded-full bg-blue-50 px-3 py-1.5 text-[11px] font-bold text-blue-700 border border-blue-200",style:{whiteSpace:"nowrap"},children:"RCTO ATTIVA"})]})]})]}),f("div",{className:"hidden lg:block text-right text-[12px] leading-[1.4] text-slate-600 max-w-[460px]",children:[A("div",{className:"font-semibold text-[13px] text-[#0A1931]",children:"P.IVA 14884440968 • CF NSASDY88R28Z336M • REA MI-2812992"}),A("div",{className:"font-bold text-[13px] text-[#0A1931]",children:"+39 334 624 8590"}),A("div",{children:"VIA FRANCESCO CORDONI 24, 20077 MELEGNANO (MI) • PEC: clean_house@legalmail.it"}),A("div",{children:"• SERVIZI DI PULIZIA GENERALE E DISINFEZIONE"}),f("div",{className:"text-[12px] text-slate-400 mt-1",children:["Iscrizione Artigiana 15/09/2026 • Protocollo ",$]})]}),f("div",{className:"lg:hidden text-right text-[12px] leading-tight text-slate-600",children:[A("div",{className:"font-bold text-[#0A1931]",children:"+39 334 624 8590"}),A("div",{children:"Melegnano (MI)"}),A("div",{className:"mt-1 inline-flex rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold text-emerald-700",children:"DURC OK"})]})]})}),A("div",{className:"no-print hero-strip bg-[#0A1931] text-white",children:f("div",{className:"mx-auto max-w-[1440px] px-4 lg:px-8 py-3 lg:py-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3",children:[f("div",{className:"flex items-center gap-3",children:[A("div",{className:"h-10 w-10 rounded-xl bg-white/10 flex items-center justify-center border border-white/10",children:A(Po,{className:"h-5 w-5"})}),f("div",{children:[A("h1",{className:"serif text-[22px] lg:text-[30px] leading-none tracking-tight",children:"Preventivo Builder PRO V18 Enterprise"}),A("p",{className:"text-[12px] lg:text-[13px] text-white/70 mt-1",children:"Configuratore Live • Formula trasparente • PDF Ufficiale A4 + QR Reale"})]})]}),f("div",{className:"flex items-center gap-2 text-[11px]",children:[A("div",{className:"h-2 w-2 rounded-full bg-emerald-400 animate-pulse"}),A("span",{className:"text-white/80 tracking-wide font-semibold",children:ne?(puliziaChecked||m?"CALCOLO LIVE ATTIVO • ALTRI SERVIZI IVA INCLUSA / GIARDINI IVA INCLUSA • QR VERIFICATO":"CALCOLO LIVE ATTIVO • GIARDINI IVA INCLUSA • QR VERIFICATO"):"CALCOLO LIVE ATTIVO • IVA INCLUSA • QR VERIFICATO"})]})]})}),f("main",{className:"no-print mx-auto max-w-[1440px] px-4 lg:px-8 py-6 lg:py-8 grid grid-cols-1 gap-6",children:[f("div",{className:"space-y-6",children:[f("section",{className:"rounded-[20px] bg-white shadow-[0_8px_30px_rgba(10,25,49,0.06)] border border-slate-200/60 p-5 lg:p-7",children:[f("div",{className:"flex items-center gap-2 mb-5",children:[A("div",{className:"h-8 w-8 rounded-xl bg-[#0A1931] text-white flex items-center justify-center",children:A(St,{className:"h-4 w-4"})}),A("h2",{className:"font-bold text-[14px] tracking-[0.08em]",children:"DATI CLIENTE / CONDOMINIO"}),A("span",{className:"ml-auto text-[11px] text-slate-400",children:"Campi per PDF ufficiale"})]}),f("div",{className:"grid grid-cols-1 md:grid-cols-2 gap-4",children:[f("label",{className:"space-y-1.5",children:[A("span",{className:"text-[11px] font-semibold tracking-wide text-slate-600",children:"NOME CONDOMINIO / RAGIONE SOCIALE *"}),A("input",{value:e,onChange:(S)=>o(S.target.value),className:"w-full rounded-xl border border-slate-200 bg-[#FBFCFD] px-4 py-3 text-[14px] font-medium outline-none focus:border-[#0A1931] focus:ring-2 focus:ring-[#0A1931]/10"})]}),f("label",{className:"space-y-1.5",children:[A("span",{className:"text-[11px] font-semibold tracking-wide text-slate-600",children:"VIA / INDIRIZZO COMPLETO *"}),A("input",{value:n,onChange:(S)=>t(S.target.value),className:"w-full rounded-xl border border-slate-200 bg-[#FBFCFD] px-4 py-3 text-[14px] font-medium outline-none focus:border-[#0A1931]"})]}),f("label",{className:"space-y-1.5 col-span-2",children:[A("span",{className:"text-[11px] font-semibold tracking-wide text-slate-600",children:"Nominativi operatori"}),A("input",{id:"operator-names",value:operatorNames,onChange:(S)=>setOperatorNames(S.target.value),className:"w-full rounded-xl border border-slate-200 bg-[#FBFCFD] px-4 py-3 text-[14px] font-medium outline-none focus:border-[#0A1931]"})]})]})]}),f("section",{className:"rounded-[20px] bg-white shadow-[0_8px_30px_rgba(10,25,49,0.06)] border border-slate-200/60 p-5 lg:p-7",children:[f("div",{className:"flex items-center gap-2 mb-5",children:[A("div",{className:"h-8 w-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center",children:A(Qt,{className:"h-4 w-4"})}),A("h2",{className:"font-bold text-[14px] tracking-[0.08em]",children:"SERVIZI"})]}),f("div",{className:"space-y-3",children:[f("div",{className:`rounded-2xl border p-2 pr-4 transition service-card ${puliziaChecked?"service-card-selected":"service-card-unselected"}`,children:[f("div",{className:"service-card-header",children:[f("div",{className:"service-card-action",children:[f("button",{type:"button",className:`service-check-box h-10 w-10 rounded-xl border-2 ${puliziaChecked?"service-check-checked":"bg-white border-slate-300"}`, "aria-label":"Seleziona Pulizia Condominiale","aria-pressed":puliziaChecked,onClick:()=>{let selected=!puliziaChecked;setPuliziaChecked(selected);setIsConfigOpen(selected)},children:puliziaChecked?A(Se,{className:"h-5 w-5 text-white",strokeWidth:3}):null}),A("span",{className:"service-card-price",children:puliziaChecked?`${fmtEuro(It)}€ / mese`:"— € / mese"})]}),f("div",{className:`service-row min-w-0 flex-1 text-left flex items-center gap-2 rounded-xl p-0 cursor-pointer transition ${isConfigOpen?"border-[#0A1931] bg-[#F8FAFF]":"border-slate-200 bg-white hover:border-slate-300"}`,onClick:()=>{if(!puliziaChecked)setPuliziaChecked(true);setIsConfigOpen(!isConfigOpen)},children:[f("div",{className:"service-logo broom-icon h-10 w-10 rounded-xl flex items-center justify-center shrink-0 bg-black text-white text-[22px]",children:"🧹"}),f("div",{className:"flex-1 min-w-0 ml-3",children:[A("div",{className:"service-card-title text-[13px] font-bold leading-tight",children:"Pulizia scale e parti comuni"}),A("div",{className:"service-card-subtitle text-[11px] text-slate-500 leading-tight mt-0.5",children:"Scale, pianerottoli, androne, ascensore"})]})]})]}),isConfigOpen&&f("div",{id:"config-panel",className:"grid grid-cols-1 md:grid-cols-2 gap-6",children:[f("div",{className:"space-y-5",children:[f("div",{className:"flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-3",children:[A("label",{htmlFor:"scale-count",className:"text-[12px] font-semibold",children:"Scale"}),NumberStepper({value:p,onChange:C,min:0,max:10,ariaLabel:"Scale",containerClassName:"number-stepper-scale"})]}),p===1?f("div",{className:"grid grid-cols-2 gap-4",children:[f("div",{className:"min-w-0",children:[f("div",{className:"mb-2",children:A("span",{className:"text-[11px] font-semibold",children:"Piani"})}),NumberStepper({value:scaleData[0].floors,onChange:(value)=>h(Math.min(10,value)),min:0,max:10,ariaLabel:"Piani"})]}),f("div",{className:"min-w-0",children:[f("div",{className:"mb-2",children:A("span",{className:"text-[11px] font-semibold",children:"Numero Appartamenti"})}),NumberStepper({value:F,onChange:g,min:0,max:100,ariaLabel:"Numero Appartamenti"})]})]}):scaleData.map((scale,index)=>f("div",{key:index,className:"rounded-2xl border border-slate-200 bg-white p-4 space-y-4",children:[f("div",{className:"flex items-center justify-between",children:[A("span",{className:"text-[12px] font-bold tracking-wide",children:`SCALA ${String.fromCharCode(65+index)}`}),A("span",{className:"text-[12px] font-bold",children:[scale.apartments*Wt+(scale.elevator?20:0)+scale.floors*10,"€"]})]}),f("div",{className:"grid grid-cols-2 gap-4",children:[f("div",{className:"min-w-0",children:[f("div",{className:"mb-2",children:A("span",{className:"text-[11px] font-semibold",children:"Appartamenti"})}),NumberStepper({value:scale.apartments,onChange:(value)=>updateScale(index,"apartments",value),min:0,max:100,ariaLabel:`Scala ${String.fromCharCode(65+index)} Appartamenti`})]}),f("div",{className:"min-w-0",children:[f("div",{className:"mb-2",children:A("span",{className:"text-[11px] font-semibold",children:"Piani"})}),NumberStepper({value:scale.floors,onChange:(value)=>updateScale(index,"floors",Math.min(10,value)),min:0,max:10,ariaLabel:`Scala ${String.fromCharCode(65+index)} Piani`})]})]}),f("div",{className:`rounded-xl border p-1.5 pr-3 flex items-center justify-between cursor-pointer transition ${scale.elevator?"border-[#0A1931] bg-[#F8FAFF]":"border-slate-200 bg-white hover:border-slate-300"}`,onClick:()=>updateScale(index,"elevator",!scale.elevator),children:[f("div",{className:"flex items-center",children:[A("button",{type:"button","aria-pressed":scale.elevator,className:"h-11 w-11 shrink-0 flex items-center justify-center rounded-xl focus:outline-none",children:A("span",{className:`h-6 w-6 rounded-[6px] border-2 flex items-center justify-center transition-all ${scale.elevator?"bg-[#0A1931] border-[#0A1931]":"bg-white border-slate-300"}`,children:scale.elevator&&A(Se,{className:"h-4 w-4 text-white",strokeWidth:3})})}),A("span",{className:"text-[12px] font-semibold",children:"Ascensore (+20€)"})]}),A("span",{className:`text-[11px] font-bold px-2 py-1 rounded-full ${scale.elevator?"bg-[#0A1931] text-white":"bg-slate-100 text-slate-500"}`,children:scale.elevator?"SI":"NO"})]})]})),p===1&&f("div",{className:`rounded-xl border p-1.5 pr-3 flex items-center justify-between cursor-pointer transition ${X?"border-[#0A1931] bg-[#F8FAFF]":"border-slate-200 bg-white hover:border-slate-300"}`,onClick:()=>s(!X),children:[f("div",{className:"flex items-center",children:[A("button",{type:"button","aria-pressed":X,className:"h-11 w-11 shrink-0 flex items-center justify-center rounded-xl focus:outline-none",children:A("span",{className:`h-6 w-6 rounded-[6px] border-2 flex items-center justify-center transition-all ${X?"bg-[#0A1931] border-[#0A1931]":"bg-white border-slate-300"}`,children:X&&A(Se,{className:"h-4 w-4 text-white",strokeWidth:3})})}),A("span",{className:"text-[12px] font-semibold",children:"Ascensore (+20€)"})]}),A("span",{className:`text-[11px] font-bold px-2 py-1 rounded-full ${X?"bg-[#0A1931] text-white":"bg-slate-100 text-slate-500"}`,children:X?"SI":"NO"})]}),f("div",{className:"grid grid-cols-2 gap-4",children:[f("button",{type:"button",onClick:()=>setGaragePrice(garageEnabled?0:40),className:"flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3 text-left",children:[A("span",{className:"text-[12px] font-semibold",children:[garageEnabled?"☑":"☐"," Garage (+40€)"]}),A("span",{className:`text-[11px] font-bold px-2 py-1 rounded-full ${garageEnabled?"bg-[#0A1931] text-white":"bg-slate-100 text-slate-500"}`,children:garageEnabled?"SI":"NO"})]}),f("button",{type:"button",onClick:()=>setCourtyardPrice(courtyardEnabled?0:30),className:"flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3 text-left",children:[A("span",{className:"text-[12px] font-semibold",children:[courtyardEnabled?"☑":"☐"," Cortile (+30€)"]}),A("span",{className:`text-[11px] font-bold px-2 py-1 rounded-full ${courtyardEnabled?"bg-[#0A1931] text-white":"bg-slate-100 text-slate-500"}`,children:courtyardEnabled?"SI":"NO"})]})]})]}),f("div",{className:"rounded-2xl bg-[#F7F8FB] border border-slate-200 p-4 space-y-4","data-cleaning-frequency-selected":U?"true":"false",children:[A("div",{className:"text-[11px] font-bold tracking-[0.12em] text-slate-500",children:"FREQUENZA PULIZIE SCALE"}),f("div",{className:"grid grid-cols-3 gap-3",children:[f("button",{"aria-pressed":U==="1x",onClick:()=>w("1x"),className:`rounded-xl border px-3 py-3 text-left transition ${U==="1x"?"bg-[#0A1931] text-white border-[#0A1931] shadow":"bg-white border-slate-200 hover:border-slate-300"}`,children:[A("div",{className:"text-[13px] font-bold",children:"1x settimana"}),A("div",{className:"text-[11px] opacity-80",children:"15€ / app / mese"})]}),f("button",{"aria-pressed":U==="2x",onClick:()=>w("2x"),className:`rounded-xl border px-3 py-3 text-left relative transition ${U==="2x"?"bg-[#0A1931] text-white border-[#0A1931] shadow":"bg-white border-slate-200"}`,children:[A("span",{className:"absolute -top-2 -right-2 bg-emerald-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full",children:"CONSIGLIATO"}),A("div",{className:"text-[13px] font-bold",children:"2x settimana"}),A("div",{className:"text-[11px] opacity-80",children:"22€ / app / mese"})]}),f("button",{"aria-pressed":U==="3x",onClick:()=>w("3x"),className:`rounded-xl border px-3 py-3 text-left transition ${U==="3x"?"bg-[#0A1931] text-white border-[#0A1931] shadow":"bg-white border-slate-200 hover:border-slate-300"}`,children:[A("div",{className:"text-[13px] font-bold",children:"3x settimana"}),A("div",{className:"text-[11px] opacity-80",children:"28€ / app / mese"})]})]}),puliziaChecked&&ServicePaymentOptions({title:"MODALITA DI PAGAMENTO - PULIZIA",name:"pulizia-payment",value:puliziaPayment,onChange:setPuliziaPayment}),f("div",{className:"rounded-xl bg-white border border-slate-200 p-3",children:[A("div",{className:"text-[10px] font-bold tracking-wide text-slate-500 mb-1",children:"FORMULA TRASPARENTE VISIBILE IN PDF"}),A("div",{className:"text-[13px] font-mono font-semibold bg-slate-50 rounded-lg px-3 py-2 border border-dashed border-slate-300",children:["Pulizia ",new Intl.NumberFormat("it-IT",{useGrouping:true,minimumFractionDigits:2,maximumFractionDigits:2}).format(It),"€ / mese - ",new Intl.NumberFormat("it-IT",{useGrouping:true,minimumFractionDigits:2,maximumFractionDigits:2}).format(It*12),"€ / anno - ",A("span",{style:{color:"#15803d"},children:"IVA INCLUSA"})]}),f("div",{className:"mt-2 text-[11px] text-slate-500",children:[garageEnabled?"Garage: +40€ - Pulizia 1x mese":"Garage: Non presente - 0€"," • ",courtyardEnabled?"Cortile: +30€ - Pulizia 1x settimana":"Cortile: Non presente - 0€"," • Base: ",Cr,"\u20AC + Ascensore ",kn,"\u20AC + Piani ",hr,"\u20AC",garageEnabled&&` + Garage + ${garageAmount}\u20AC`,courtyardEnabled&&` + Cortile + ${courtyardAmount}\u20AC`," = ",f("b",{className:"text-[#0A1931]",children:[It,"\u20AC"]})]})]})]})]})]}),f("div",{className:`service-row flex items-center gap-2 rounded-2xl border p-2 pr-4 cursor-pointer transition service-card ${m?"service-card-selected":"service-card-unselected"}`,onClick:()=>k(!m),children:[f("div",{className:"service-card-action",children:[A("button",{type:"button","aria-label":"Toggle rifiuti","aria-pressed":m,className:"service-check-control h-10 w-10 shrink-0 flex items-center justify-center rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1931]/20",children:A("span",{className:`service-check-box h-10 w-10 rounded-xl border-2 flex items-center justify-center transition-all ${m?"bg-[#0A1931] border-[#0A1931] shadow-sm":"bg-white border-slate-300"}`,children:m&&A(Se,{className:"h-4 w-4 text-white",strokeWidth:3})})}),A("span",{className:"service-card-price",children:m?`${fmtEuro(Yo)}€ / mese`:"— € / mese"})]}),f("div",{className:"flex-1 flex items-center gap-3 min-w-0",children:[A("div",{className:"service-logo trash-icon h-10 w-10 rounded-xl flex items-center justify-center shrink-0 bg-black text-white text-[22px]",children:"🗑️"}),f("div",{className:"min-w-0",children:[A("div",{className:"service-card-title text-[13px] font-bold leading-tight",children:"Rotazione sacchi rifiuti"}),A("div",{className:"service-card-subtitle text-[11px] text-slate-500 leading-tight mt-0.5",children:"Esposizione e rientro bidoni secondo calendario comunale"})]})]}),]}),m&&f("div",{className:"-mt-2 rounded-b-2xl border border-t-0 border-slate-200 bg-white p-4 text-[12px] text-slate-700 space-y-4",children:[f("div",{className:"rounded-lg border border-slate-200 bg-white p-3",children:[A("div",{className:"text-[11px] font-extrabold tracking-wide text-slate-600",children:"N° APPARTAMENTI PER ROTAZIONE"}),A("div",{className:"mt-1 mb-2 text-[10px] text-slate-500",children:"Indipendente da Pulizia - Puoi avere numero diverso"}),NumberStepper({value:rotazioneApp,onChange:setRotazioneApp,min:0,max:200,ariaLabel:"Numero appartamenti per rotazione"})]}),A(WasteCommercialSelector,{value:wasteCommercial,onChange:setWasteCommercial,customName:wasteCustomCommercialName,onCustomNameChange:setWasteCustomCommercialName,customAmount:wasteCustomCommercialAmount,onCustomAmountChange:setWasteCustomCommercialAmount}),f("div",{children:[A("div",{className:"mb-2 text-[11px] font-extrabold tracking-wide text-slate-600",children:"GIORNI DI RACCOLTA"}),WasteCalendar({daysByType:wasteCalendarDays,openCategory:wasteCalendarOpen,setOpenCategory:setWasteCalendarOpen,selectedCategory:wasteCalendarTab,setSelectedCategory:setWasteCalendarTab,onToggleDay:(category,day)=>setWasteCalendarDays(current=>{const selected=new Set(current[category]||[]);if(selected.has(day))selected.delete(day);else selected.add(day);return {...current,[category]:["Lun","Mar","Mer","Gio","Ven","Sa","Do"].filter(value=>selected.has(value))}})})]}),f("div",{children:[A("div",{className:"mb-2 text-[11px] font-extrabold tracking-wide text-slate-600",children:"PACCHETTO"}),f("div",{className:"grid grid-cols-1 gap-2",children:["base","standard","premium"].map(value=>{let basePrice=rotationPricing.prices?.[value];let label=value.toUpperCase();let details=value==="base"?"Esposizione + Ritiro bidoni":value==="standard"?"Esposizione + Ritiro + Pulizia bidoni + Sostituzione sacchi":"Tutto STANDARD + Sanificazione + Controllo differenziata";return A("button",{type:"button",onClick:()=>setWastePackage(value),className:`rounded-lg border p-2 text-left ${wastePackage===value?"border-[#0A1931] bg-[#F8FAFF]":"border-slate-200 bg-white"}`,children:[f("div",{className:"flex items-center justify-between",children:[A("span",{className:"text-[11px] font-extrabold",children:label+(value==="standard"?" • CONSIGLIATO":"")}),A("span",{className:"text-[11px] font-bold",children:rotationCustomQuote?"Preventivo su misura":`${formatRotationEuro(basePrice)}€ / mese`})]}),A("div",{className:"mt-1 text-[10px] text-slate-600",children:details})]})})})]}),f("div",{children:[A("div",{className:"mb-2 text-[11px] font-extrabold tracking-wide text-slate-600",children:"SACCHI FORNITI DA"}),f("div",{className:"grid grid-cols-3 gap-2",children:[["comune","Comune"],["condominio","Condominio"],["noi","Noi (+15€ / mese)"]].map(([value,label])=>A("button",{type:"button",onClick:()=>setWasteBagSupply(value),className:`rounded-lg border px-2 py-2 text-[10px] font-bold ${wasteBagSupply===value?"border-[#0A1931] bg-[#0A1931] text-white":"border-slate-200 bg-white text-slate-700"}`,children:label}))})]}),A(WasteRotationPriceSummary,{pricing:rotationPricing,packageType:wastePackage,apartments:rotazioneApp,formatMoney:formatRotationEuro})]}),m&&ServicePaymentOptions({title:"MODALITA DI PAGAMENTO - ROTAZIONE",name:"rotazione-payment",value:rotazionePayment,onChange:setRotazionePayment}),f("div",{id:"giardiniCard",className:`transition service-card ${ne?"service-card-selected":"service-card-unselected"}`,children:[f("div",{className:"service-row flex items-center gap-2 cursor-pointer",onClick:()=>Ga(!ne),children:[f("div",{className:"service-card-action",children:[A("div",{className:`service-check-box h-10 w-10 rounded-xl border-2 flex items-center justify-center shrink-0 transition ${ne?"service-check-checked bg-black border-black":"service-check-empty bg-white border-slate-300"}`,children:ne&&A(Se,{className:"h-5 w-5 text-white",strokeWidth:3})}),A("span",{className:"service-card-price",children:ne?`${fmtEuro(gardenTotalMonthly)}€ / mese`:"— € / mese"})]}),f("div",{className:"flex-1 flex items-center gap-3 min-w-0",children:[A("div",{className:"service-logo garden-icon h-10 w-10 rounded-xl flex items-center justify-center shrink-0 bg-green-100 text-green-700 text-[22px]",children:A("span",{className:"garden-service-icon",children:"🌿"})}),f("div",{className:"min-w-0",children:[f("div",{className:"service-card-title text-[13px] font-bold leading-tight",children:"Manutenzione giardini"}),A("div",{className:"service-card-subtitle text-[11px] text-slate-500 leading-tight mt-0.5",children:"Prato, siepi e aree verdi condominiali — canone annuale"})]})]}),]}),ne&&A(GardenPackageConfigurator,{area:superficiePrato,setArea:setSuperficiePrato,areaCategory:gardenAreaCategory,basePrice:gardenBasePrice,intervention:tipoIntervento,setIntervention:setTipoIntervento,packageType:pacchettoManutenzione,setPackageType:setPacchettoManutenzione,packagePrice:gardenPackagePrice,costPerCut:gardenCostPerCut,seasonTotal:gardenTotalSeason,extras:gardenExtras,extraCounts:extraCounts,setExtraCounts:setExtraCounts,extraQuantities:extraQuantities,setExtraQuantities:setExtraQuantities,extraCutsByPackage:gardenExtraCuts,setExtraCutsByPackage:setGardenExtraCuts,extrasTotal:gardenExtrasTotal,finalTotal:gardenFinalTotal,fmtEuro:fmtEuro,payment:gardenPayment,setPayment:setGardenPayment,clientName:e,address:n})]}),f("div",{className:"hidden",children:[f("div",{className:"rounded-[24px] bg-[#0A1931] text-white p-6 lg:p-7 shadow-[0_20px_60px_rgba(10,25,49,0.35)] relative overflow-hidden",children:[A("div",{className:"absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10 blur-[1px]"}),f("div",{className:"relative",children:[f("div",{className:"flex items-center justify-between",children:[A("span",{className:"text-[11px] tracking-[0.18em] font-bold text-white/60",children:ne?(puliziaChecked||m?"RIEPILOGO LIVE • ALTRI SERVIZI IVA INCLUSA / GIARDINI IVA INCLUSA":"RIEPILOGO LIVE • GIARDINI IVA INCLUSA"):"RIEPILOGO LIVE • IVA INCLUSA"}),f("span",{className:"text-[10px] bg-white/10 border border-white/20 px-2.5 py-1 rounded-full",children:["PROTOCOLLO ",$]})]}),f("div",{className:"mt-5 text-[19px] font-extrabold tracking-wide",children:"RIEPILOGHI SEPARATI PER SERVIZIO"}),f("div",{className:"mt-1 text-[13px] text-white/60",children:"Ogni servizio ha totale, durata e PDF indipendenti."}),f("div",{className:"mt-6 rounded-2xl bg-white/10 border border-white/15 p-4 space-y-2.5",children:[
 A("div",{className:"text-[10px] font-bold tracking-[0.14em] text-white/50",children:"RIEPILOGHI SEPARATI"}),puliziaChecked&&f("div",{className:"flex justify-between text-[12px]",children:[A("span",{className:"text-white/70",children:"RIEPILOGO PULIZIA"}),f("span",{className:"font-bold",children:["€",fmtEuro(It)," / mese"]})]}),m&&f("div",{className:"flex justify-between text-[12px]",children:[A("span",{className:"text-white/70",children:"RIEPILOGO ROTAZIONE SACCHI"}),f("span",{className:"font-bold",children:rotationTotalDisplay})]}),ne&&f("div",{className:"flex justify-between text-[12px]",children:[A("span",{className:"text-white/70",children:["RIEPILOGO GIARDINI • ",gardenPackageName," ",gardenPackageArea]}),f("span",{className:"font-bold",children:["€",fmtEuro(gardenTotalMonthly)," / mese • ",fmtEuro(gardenFinalTotal),"€ / anno"]})]})
 ]}),f("div",{className:"mt-4 grid grid-cols-3 gap-2 text-[10px]",children:[f("div",{className:"rounded-xl bg-white/10 border border-white/10 p-2.5 text-center",children:[A("div",{className:"font-bold",children:"DURC OK"}),A("div",{className:"text-white/60",children:"fino 12/02/27"})]}),f("div",{className:"rounded-xl bg-white/10 border border-white/10 p-2.5 text-center",children:[A("div",{className:"font-bold",children:"RCTO ATTIVA"}),A("div",{className:"text-white/60",children:"Polizza"})]}),f("div",{className:"rounded-xl bg-white/10 border border-white/10 p-2.5 text-center",children:[A("div",{className:"font-bold",children:"ARTIGIANA"}),A("div",{className:"text-white/60",children:"MI-2812992"})]})]}),f("div",{className:"mt-6 rounded-2xl bg-white text-[#0A1931] p-4 border border-white/20",children:[f("div",{className:"flex items-center justify-between mb-3",children:[A("span",{className:"text-[11px] font-bold tracking-wide",children:"QR REALI VERIFICABILI"}),A("span",{className:"text-[9px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-bold",children:"SCANSIONABILE"})]}),f("div",{className:"grid grid-cols-2 gap-4",children:[f("div",{className:"text-center space-y-2",children:[A(pr,{text:ju,size:108,id:"qrcode-site-ui"},`site-ui-${Lt}`),f("div",{className:"text-[10px] leading-tight",children:[A("b",{children:"Sito Ufficiale"}),A("br",{}),A("span",{className:"text-slate-500 break-all text-[9px]",children:Dt})]})]}),f("div",{className:"text-center space-y-2",children:[A(pr,{text:Zu,size:108,id:"qrcode-wa-ui"},`wa-ui-${Lt}`),f("div",{className:"text-[10px] leading-tight",children:[A("b",{children:"WhatsApp Diretto"}),A("br",{}),A("span",{className:"text-slate-500 text-[9px]",children:"+39 334 624 8590"})]})]})]}),A("div",{className:"mt-3 text-[9px] text-slate-500 text-center",children:"QR generati con libreria qrcodejs • Testati su camera iOS/Android"})]})]})]}),]})]}),f("div",{className:"rounded-[20px] bg-white border border-slate-200 p-5",children:[f("div",{className:"flex items-center gap-2 mb-3",children:[A(qo,{className:"h-4 w-4"}),A("span",{className:"text-[12px] font-bold tracking-wide",children:"ANTEPRIMA TESTO PDF UFFICIALE"})]}),f("div",{className:"text-[11px] leading-[1.5] text-slate-600 max-h-[280px] overflow-auto pr-2",children:!(puliziaChecked||m||ne)?"Seleziona un servizio per vedere l'anteprima del PDF":[
 f("b",{children:[selectedPdfTitle,selectedServiceCount===1?" - "+protocolForService(puliziaChecked?"pulizia":m?"rotazione":"giardini"):""]}),A("br",{}),"Data: ",Pn," - Validità 30gg",A("br",{}),"Cliente: ",e," - ",n,A("br",{}),"Amministratore: ",i,A("br",{}),A("br",{}),
@@ -4161,7 +4204,7 @@ m&&f("div",{children:[f("b",{children:"GESTIONE / ROTAZIONE SACCHI RIFIUTI"}),A(
 
 ne&&f("div",{children:[f("b",{children:"MANUTENZIONE GIARDINI / VERDE CONDOMINIALE"}),A("br",{}),"Pacchetto ",gardenPackageName," • ",superficiePrato," mq • ",tipoIntervento==="canone"?`${fmtEuro(gardenPackagePrice)}€ / mese`:`${fmtEuro(gardenCostPerCut)}€ una tantum`," • Totale annuale ",fmtEuro(gardenFinalTotal),"€",A("br",{}),A("br",{})]}),
 f("b",{style:{fontSize:"10px",color:"#0A1931"},children:"I PDF e i totali sono separati per servizio."})
-]}),f("div",{className:"mt-3 flex flex-col sm:flex-row gap-2",children:[puliziaChecked&&f("button",{onClick:()=> $a("pulizia"),className:"w-full rounded-xl bg-slate-900 text-white py-2.5 text-[11px] font-bold hover:bg-black",children:["Scarica PDF Pulizia - ",fmtEuro(It),"€ / mese - Protocollo ",protocolForService("pulizia")]}),m&&f("button",{onClick:()=> $a("rotazione"),"data-rotation-pricing":"true","data-rotation-custom-quote":rotationCustomQuote,"data-rotation-band":rotationPricing.band,"data-rotation-package":wastePackage.toUpperCase(),"data-rotation-apartments":rotazioneApp,"data-rotation-days":wasteFrequency,"data-rotation-base":rotationPricing.basePrice,"data-rotation-price-per-apartment":rotationPricing.pricePerApartment,"data-rotation-days-surcharge":rotationPricing.extraDaysPrice,"data-rotation-commercial-label":rotationPricing.commercialLabel,"data-rotation-commercial-supplement":rotationPricing.commercialSupplement,"data-rotation-custom-name":wasteCustomCommercialName,"data-rotation-custom-amount":wasteCustomCommercialAmount,"data-rotation-supply-supplement":rotationPricing.supplySupplement,"data-rotation-green-supplement":rotationPricing.greenSupplement,"data-rotation-total":rotationPricing.total??0,"data-rotation-per-apartment":rotationCustomQuote?0:rotationPricing.total/rotazioneApp,className:"w-full rounded-xl bg-slate-900 text-white py-2.5 text-[11px] font-bold hover:bg-black",children:["Scarica PDF Rotazione - ",rotationCustomQuote?"Preventivo su misura":`${formatRotationEuro(Yo)}€ / mese • ${formatRotationEuro(Yo*12)}€ / anno`," - Protocollo ",protocolForService("rotazione")]}),ne&&f("button",{onClick:()=> $a("giardini"),className:"w-full rounded-xl bg-slate-900 text-white py-2.5 text-[11px] font-bold hover:bg-black",children:["Scarica PDF Giardini - ",fmtEuro(gardenTotalMonthly),"€ / mese - Protocollo ",protocolForService("giardini")]}),selectedServiceCount===1&&!ne&&f("button",{onClick:()=>Fr(!j),className:"flex-1 rounded-xl border border-slate-200 py-2.5 text-[12px] font-bold hover:bg-slate-50",children:j?"Nascondi PDF completo":"Mostra layout PDF completo"})]})]}),f("div",{id:"pdf-template",className:j?"":"screen-hidden",style:{display:j?"block":"none",position:j?"relative":"fixed",left:j?"auto":"-9999px",top:j?"auto":"0",zIndex:j?1:-1},children:[(puliziaChecked||m)&&f("div",{style:{width:"100%",height:"297mm",minHeight:"297mm",maxHeight:"297mm",background:"#ffffff",color:"#0A1931",padding:"4mm",boxSizing:"border-box",fontFamily:"'Inter', Arial, sans-serif",lineHeight:1.45,margin:j?"0 auto":"0",display:"flex",flexDirection:"column",position:"relative",boxShadow:j?"0 20px 60px rgba(0,0,0,0.15)":"none",border:j?"1px solid #e2e8f0":"none"},children:[f("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",borderBottom:"3px solid #0A1931",paddingBottom:"12px",marginBottom:"14px"},children:[f("div",{style:{display:"flex",alignItems:"center",transform:"translateY(3px)"},children:[A("img",{src:"./logo_hq_256.jpg",alt:"Clean House Logo",style:{height:"100px",width:"100px",borderRadius:"0",objectFit:"contain",backgroundColor:"transparent",border:"0"}})]}),f("div",{style:{fontSize:"9px",lineHeight:1.4,color:"#475569",textAlign:"right",whiteSpace:"nowrap",marginLeft:"auto",alignSelf:"flex-end",transform:"translateY(3px)"},children:[f("div",{children:["Data: ",Pn," | Protocollo: ",$]})]}),]}),f("div",{style:{marginBottom:"8px"},children:[f("h1",{style:{fontFamily:"'Instrument Serif', serif",fontSize:"22px",fontWeight:900,lineHeight:1.15,margin:"16px 0 8px",color:"#0A1931",textAlign:"center",letterSpacing:"-0.02em",width:"100%"},children:selectedPdfTitle})]}),f("div",{style:{display:"flex",flexDirection:"row",justifyContent:"space-between",alignItems:"flex-start",gap:"16px",marginBottom:"12px",fontSize:"11px"},children:[f("div",{style:{flex:"1 1 0%",minWidth:0,display:"flex",flexDirection:"column"},children:[A("div",{style:{fontSize:"11px",fontWeight:800,marginBottom:"6px"},children:"SPETT.LE CLIENTE / CONDOMINIO"}),f("div",{style:{border:"1px solid #cbd5e1",borderRadius:"12px",padding:"12px",lineHeight:1.4,fontSize:"11px",background:"white"},children:[A("b",{children:e}),A("br",{}),n,A("br",{}),"c.a. ",i,A("br",{}),l," • ",K]})]}),f("div",{style:{width:"240px",flex:"0 0 240px",marginLeft:"auto",flexShrink:0},children:[A(PuliziaOfficialQrCard,{siteUrl:ju,whatsappUrl:Zu,qrRevision:Lt})]})]}),f("div",{style:{display:"grid",gridTemplateColumns:"1fr",gap:"14px"},children:[f("div",{children:[f("div",{style:{marginBottom:"10px",background:"#fff",border:"1px solid #e2e8f0",borderRadius:"10px",padding:"10px 12px"},children:[
+]}),f("div",{className:"mt-3 flex flex-col sm:flex-row gap-2",children:[puliziaChecked&&f("button",{onClick:()=> $a("pulizia"),className:"w-full rounded-xl bg-slate-900 text-white py-2.5 text-[11px] font-bold hover:bg-black",children:["Scarica PDF Pulizia - ",fmtEuro(It),"€ / mese - Protocollo ",protocolForService("pulizia")]}),m&&f("button",{onClick:()=> $a("rotazione"),"data-rotation-pricing":"true","data-rotation-custom-quote":rotationCustomQuote,"data-rotation-band":rotationPricing.band,"data-rotation-package":wastePackage.toUpperCase(),"data-rotation-apartments":rotazioneApp,"data-rotation-days":wasteFrequency,"data-rotation-base":rotationPricing.basePrice,"data-rotation-price-per-apartment":rotationPricing.pricePerApartment,"data-rotation-days-surcharge":rotationPricing.extraDaysPrice,"data-rotation-commercial-label":rotationPricing.commercialLabel,"data-rotation-commercial-supplement":rotationPricing.commercialSupplement,"data-rotation-custom-name":wasteCustomCommercialName,"data-rotation-custom-amount":wasteCustomCommercialAmount,"data-rotation-supply-supplement":rotationPricing.supplySupplement,"data-rotation-green-supplement":rotationPricing.greenSupplement,"data-rotation-total":rotationPricing.total??0,"data-rotation-per-apartment":rotationCustomQuote?0:rotationPricing.total/rotazioneApp,className:"w-full rounded-xl bg-slate-900 text-white py-2.5 text-[11px] font-bold hover:bg-black",children:["Scarica PDF Rotazione - ",rotationCustomQuote?"Preventivo su misura":`${formatRotationEuro(Yo)}€ / mese • ${formatRotationEuro(Yo*12)}€ / anno`," - Protocollo ",protocolForService("rotazione")]}),ne&&f("button",{onClick:()=> $a("giardini"),className:"w-full rounded-xl bg-slate-900 text-white py-2.5 text-[11px] font-bold hover:bg-black",children:["Scarica PDF Giardini - ",fmtEuro(gardenTotalMonthly),"€ / mese - Protocollo ",protocolForService("giardini")]}),selectedServiceCount===1&&!ne&&f("button",{onClick:()=>Fr(!j),className:"flex-1 rounded-xl border border-slate-200 py-2.5 text-[12px] font-bold hover:bg-slate-50",children:j?"Nascondi PDF completo":"Mostra layout PDF completo"})]})]}),f("div",{id:"pdf-template",className:j?"":"screen-hidden",style:{display:j?"block":"none",position:j?"relative":"fixed",left:j?"auto":"-9999px",top:j?"auto":"0",zIndex:j?1:-1},children:[(puliziaChecked||m)&&f("div",{style:{width:"100%",height:"297mm",minHeight:"297mm",maxHeight:"297mm",background:"#ffffff",color:"#0A1931",padding:"4mm",boxSizing:"border-box",fontFamily:"'Inter', Arial, sans-serif",lineHeight:1.45,margin:j?"0 auto":"0",display:"flex",flexDirection:"column",position:"relative",boxShadow:j?"0 20px 60px rgba(0,0,0,0.15)":"none",border:j?"1px solid #e2e8f0":"none"},children:[f("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",borderBottom:"3px solid #0A1931",paddingBottom:"12px",marginBottom:"14px"},children:[f("div",{style:{display:"flex",alignItems:"center",transform:"translateY(3px)"},children:[A("img",{src:"./logo_hq_1024.png",alt:"Clean House Logo",style:{height:"100px",width:"100px",borderRadius:"0",objectFit:"contain",backgroundColor:"transparent",border:"0"}})]}),f("div",{style:{fontSize:"9px",lineHeight:1.4,color:"#475569",textAlign:"right",whiteSpace:"nowrap",marginLeft:"auto",alignSelf:"flex-end",transform:"translateY(3px)"},children:[f("div",{children:["Data: ",Pn," | Protocollo: ",$]})]}),]}),f("div",{style:{marginBottom:"8px"},children:[f("h1",{style:{fontFamily:"'Instrument Serif', serif",fontSize:"22px",fontWeight:900,lineHeight:1.15,margin:"16px 0 8px",color:"#0A1931",textAlign:"center",letterSpacing:"-0.02em",width:"100%"},children:selectedPdfTitle})]}),f("div",{style:{display:"flex",flexDirection:"row",justifyContent:"space-between",alignItems:"flex-start",gap:"16px",marginBottom:"12px",fontSize:"11px"},children:[f("div",{style:{flex:"1 1 0%",minWidth:0,display:"flex",flexDirection:"column"},children:[A("div",{style:{fontSize:"11px",fontWeight:800,marginBottom:"6px"},children:"SPETT.LE CLIENTE / CONDOMINIO"}),f("div",{style:{border:"1px solid #cbd5e1",borderRadius:"12px",padding:"12px",lineHeight:1.4,fontSize:"11px",background:"white"},children:[A("b",{children:e}),A("br",{}),n,A("br",{}),"c.a. ",i,A("br",{}),l," • ",K]})]}),f("div",{style:{width:"240px",flex:"0 0 240px",marginLeft:"auto",flexShrink:0},children:[A(PuliziaOfficialQrCard,{siteUrl:ju,whatsappUrl:Zu,qrRevision:Lt})]})]}),f("div",{style:{display:"grid",gridTemplateColumns:"1fr",gap:"14px"},children:[f("div",{children:[f("div",{style:{marginBottom:"10px",background:"#fff",border:"1px solid #e2e8f0",borderRadius:"10px",padding:"10px 12px"},children:[
 puliziaChecked&&f("div",{style:{fontSize:U==="2x"?"13px":"12px",fontWeight:800,display:"flex",justifyContent:"flex-start",textAlign:"left",marginBottom:"6px"},children:U==="1x"?"LAVORI SETTIMANALI":U==="2x"?"DUE VOLTE LA SETTIMANA":"TRE VOLTE LA SETTIMANA"}),
 puliziaChecked&&f("div",{style:{fontSize:"10px",lineHeight:1.5,display:"flex",flexDirection:"column",gap:"6px"},children:[
 f("div",{children:"• Scopatura e lavaggio scale, pianerottoli e androne"}),
@@ -4486,94 +4529,34 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       applyPdfPrintLayout(page);
     }
 
-    async function prepareImages(root,{lightMode=false}={}){
+    async function prepareImages(root){
       if(document.fonts?.ready){
-        let fontTimer;
         try{
-          const fontsLoaded=await Promise.race([
-            document.fonts.ready.then(()=>true,error=>{
-              console.warn("PDF font loading failed; using available fallback fonts.",error);
-              return true;
-            }),
-            new Promise(resolve=>{fontTimer=window.setTimeout(()=>resolve(false),1500)})
-          ]);
-          if(!fontsLoaded)console.warn("PDF font loading timed out; using available fallback fonts.");
+          await document.fonts.ready;
         }catch(error){
           console.warn("PDF font loading failed; using available fallback fonts.",error);
-        }finally{
-          window.clearTimeout(fontTimer);
         }
       }
-      const maxImageBytes=100*1024;
-      const qrSize=lightMode?112:160;
-      root.querySelectorAll("img").forEach(image=>{image.loading="eager"});
-      root.querySelectorAll('img[src*="api.qrserver.com"]').forEach(image=>{
-        const qrUrl=new URL(image.src,document.baseURI);
-        qrUrl.searchParams.set("size",`${qrSize}x${qrSize}`);
-        image.src=qrUrl.href;
-      });
       await Promise.all(Array.from(root.querySelectorAll("img"),async image=>{
-        const isLogo=image.alt==="Clean House Logo"||image.alt==="Logo CH Clean House";
-        const isQr=/\bQR\b/i.test(image.alt)||image.src.includes("qrserver.com");
-        if(lightMode&&!isLogo&&!isQr){
-          image.remove();
-          return;
-        }
+        const isLogo=image.alt==="Clean House Logo";
         try{
           if(!image.complete||!image.naturalWidth){
-            const loaded=await new Promise(resolve=>{
-              let settled=false;
-              let loadTimer;
-              const finish=value=>{
-                if(settled)return;
-                settled=true;
-                window.clearTimeout(loadTimer);
-                image.removeEventListener("load",onLoad);
-                image.removeEventListener("error",onError);
-                resolve(value);
-              };
-              const onLoad=()=>finish(true);
-              const onError=()=>finish(false);
-              const imageLoadTimeoutMs=lightMode&&isQr?2000:pdfGenerationTimeoutMs;
-              loadTimer=window.setTimeout(()=>finish(false),imageLoadTimeoutMs);
-              if(typeof image.decode==="function"){
-                Promise.resolve().then(()=>image.decode()).then(()=>finish(true),()=>finish(false));
-              }else{
-                image.addEventListener("load",onLoad,{once:true});
-                image.addEventListener("error",onError,{once:true});
-              }
+            if(typeof image.decode==="function")await image.decode();
+            else await new Promise((resolve,reject)=>{
+              image.addEventListener("load",resolve,{once:true});
+              image.addEventListener("error",()=>reject(new Error("Immagine non caricata.")),{once:true});
             });
-            if(!loaded||!image.naturalWidth){
-              if(isQr&&lightMode)throw new Error("QR non disponibile nel PDF leggero.");
-              throw new Error("Immagine non caricata.");
-            }
           }
           if(!image.naturalWidth)throw new Error("Immagine non caricata.");
-          const maxEdge=isQr?qrSize:Math.max(image.naturalWidth,image.naturalHeight);
-          let scale=Math.min(1,maxEdge/Math.max(image.naturalWidth,image.naturalHeight));
-          let quality=lightMode?0.65:0.78;
-          let dataUrl="";
-          for(let attempt=0;attempt<10;attempt++){
+          if(!image.src.startsWith("data:")){
             const canvas=document.createElement("canvas");
-            canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
-            canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+            canvas.width=image.naturalWidth;
+            canvas.height=image.naturalHeight;
             const context=canvas.getContext("2d");
             if(!context)throw new Error("Impossibile elaborare l'immagine.");
-            context.fillStyle="#fff";
-            context.fillRect(0,0,canvas.width,canvas.height);
-            context.drawImage(image,0,0,canvas.width,canvas.height);
-            dataUrl=canvas.toDataURL(isQr?"image/png":"image/jpeg",quality);
-            const encoded=dataUrl.slice(dataUrl.indexOf(",")+1);
-            const padding=encoded.endsWith("==")?2:encoded.endsWith("=")?1:0;
-            const imageBytes=Math.floor(encoded.length*3/4)-padding;
-            if(imageBytes<=maxImageBytes)break;
-            if(!isQr&&quality>0.42)quality=Math.max(0.42,quality-0.12);
-            else scale*=0.75;
+            context.drawImage(image,0,0);
+            image.src=canvas.toDataURL("image/png");
           }
-          const encoded=dataUrl.slice(dataUrl.indexOf(",")+1);
-          const padding=encoded.endsWith("==")?2:encoded.endsWith("=")?1:0;
-          if(Math.floor(encoded.length*3/4)-padding>maxImageBytes)throw new Error("Immagine PDF oltre 100 KB anche dopo la compressione.");
-          image.src=dataUrl;
           image.style.display="block";
         }catch(error){
           if(isLogo){
@@ -4921,121 +4904,82 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       pages.forEach((page)=>ensurePdfVerificationQrs(page,mode));
     },true);
 
-    function createPdfBlobPreview(pdfBlob,modes,outputMode){
-      const previousPreview=document.getElementById("combined-pdf-blob-preview");
-      previousPreview?._cleanup?.();
-      const pdfUrl=URL.createObjectURL(pdfBlob);
-      const overlay=document.createElement("section");
-      overlay.id="combined-pdf-blob-preview";
-      overlay.setAttribute("role","dialog");
-      overlay.setAttribute("aria-modal","true");
-      overlay.setAttribute("aria-label","Anteprima PDF");
-      overlay.style.cssText="position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;background:#e2e8f0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)";
-
+    function createPreview(root,modes){
+      document.getElementById("combined-pdf-preview")?.remove();
+      const mobilePreview=window.matchMedia("(max-width:760px)").matches;
+      const previewRoot=root.cloneNode(true);
+      previewRoot.id="combined-pdf-preview-pages";
+      const overlay=document.createElement("div");
+      overlay.id="combined-pdf-preview";
+      overlay.style.cssText=mobilePreview
+        ?"position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.72);padding:8px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain"
+        :"position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.72);padding:16px;overflow:auto";
+      const panel=document.createElement("div");
+      panel.style.cssText=mobilePreview
+        ?"width:min(980px,100%);margin:0 auto;background:#e2e8f0;border-radius:16px;padding:8px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-x:hidden;overflow-y:auto"
+        :"width:min(980px,100%);margin:0 auto;background:#e2e8f0;border-radius:16px;padding:16px;max-height:calc(100vh - 32px);overflow:auto";
       const toolbar=document.createElement("div");
-      toolbar.style.cssText="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #cbd5e1;font:600 14px Arial,sans-serif";
-      const title=document.createElement("strong");
-      title.textContent=`Preventivo PDF • ${modes.length} ${modes.length===1?"pagina":"pagine"}`;
-      const actions=document.createElement("div");
-      actions.style.cssText="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px";
-      const status=document.createElement("div");
-      status.setAttribute("role","status");
-      status.setAttribute("aria-live","polite");
-      status.style.cssText="flex:0 0 auto;padding:7px 12px;background:#fff;color:#334155;font:600 12px/1.4 Arial,sans-serif";
-      status.textContent="Caricamento anteprima PDF...";
+      toolbar.className="combined-pdf-toolbar no-print";
+      toolbar.style.cssText=mobilePreview
+        ?"position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:white;border-radius:10px;padding:8px;margin-bottom:8px;font:600 12px Arial,sans-serif"
+        :"position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:white;border-radius:10px;padding:10px 12px;margin-bottom:12px;font:600 13px Arial,sans-serif";
+      const label=document.createElement("span");
+      label.textContent=`Anteprima PDF • ${modes.length} ${modes.length===1?"pagina":"pagine"}`;
       const close=document.createElement("button");
       close.type="button";
-      close.textContent="Chiudi";
-      close.style.cssText="min-height:40px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;padding:8px 14px;color:#0a1931;font:700 14px Arial,sans-serif;touch-action:manipulation";
-      const downloadButton=document.createElement("button");
-      downloadButton.type="button";
-      downloadButton.textContent="Scarica PDF";
-      downloadButton.style.cssText="min-height:40px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;padding:8px 14px;color:#0a1931;font:700 14px Arial,sans-serif;touch-action:manipulation";
-      downloadButton.addEventListener("click",()=>{
-        try{
-          downloadPdf(pdfBlob,"Preventivo-Clean-House.pdf");
-          status.textContent="Download PDF avviato.";
-        }catch(error){
-          console.error("PDF download failed",error);
-          status.textContent=`Download non riuscito. ${error.message||"Riprova."}`;
-        }
-      });
-
-      const frame=document.createElement("iframe");
-      frame.title="Anteprima preventivo PDF";
-      frame.setAttribute("allow","fullscreen");
-      frame.style.cssText="display:block;flex:1 1 auto;width:100%;height:100%;min-height:0;border:0;background:#fff";
-
-      const cleanup=()=>{
-        window.clearTimeout(previewLoadTimer);
-        overlay.remove();
-        URL.revokeObjectURL(pdfUrl);
-      };
-      overlay._cleanup=cleanup;
-      close.addEventListener("click",cleanup,{once:true});
-      actions.append(downloadButton,close);
-      if(outputMode==="print"){
-        const printButton=document.createElement("button");
-        printButton.type="button";
-        printButton.textContent="Stampa PDF";
-        printButton.disabled=true;
-        printButton.style.cssText="min-height:40px;border:0;border-radius:999px;background:#0a1931;padding:8px 14px;color:#fff;font:700 14px Arial,sans-serif;touch-action:manipulation";
-        printButton.addEventListener("click",()=>{
-          try{
-            printPdf(frame);
-            status.textContent="Anteprima PDF pronta per la stampa.";
-          }catch(error){
-            console.error("PDF print failed",error);
-            status.textContent=`Impossibile stampare il PDF. ${error.message||"Riprova."}`;
-            printButton.textContent="Riprova stampa";
-          }
-        });
-        frame.addEventListener("load",()=>{printButton.disabled=false},{once:true});
-        actions.insertBefore(printButton,close);
-      }
-      if(outputMode==="share"){
-        const shareButton=document.createElement("button");
-        shareButton.type="button";
-        shareButton.textContent="Condividi PDF";
-        shareButton.style.cssText="min-height:40px;border:0;border-radius:999px;background:#1565c0;padding:8px 14px;color:#fff;font:700 14px Arial,sans-serif;touch-action:manipulation";
-        shareButton.addEventListener("click",async()=>{
-          shareButton.disabled=true;
-          shareButton.textContent="Condivisione...";
-          try{
-            const result=await sharePdf(pdfBlob,"Preventivo-Clean-House.pdf");
-            if(result==="shared")status.textContent="PDF condiviso.";
-            else if(result==="fallback")status.textContent="Condivisione file non supportata: PDF scaricato e link copiato.";
-            else status.textContent="Condivisione annullata.";
-            shareButton.textContent="Condividi PDF";
-            shareButton.disabled=false;
-          }catch(error){
-            console.error("PDF sharing failed",error);
-            status.textContent=`Condivisione non riuscita. ${error.message||"Riprova."}`;
-            shareButton.textContent="Riprova condivisione";
-            shareButton.disabled=false;
-          }
-        });
-        actions.insertBefore(shareButton,close);
-      }
-      toolbar.append(title,actions);
-      overlay.append(toolbar,frame,status);
-      frame.src=`${pdfUrl}#toolbar=1&navpanes=0&view=FitH`;
-      frame.addEventListener("load",()=>{
-        window.clearTimeout(previewLoadTimer);
-        if(status.textContent==="Caricamento anteprima PDF...")status.textContent=`Anteprima PDF pronta • ${modes.length} ${modes.length===1?"pagina":"pagine"}.`;
-      });
-      frame.addEventListener("error",()=>{
-        window.clearTimeout(previewLoadTimer);
-        status.textContent="Anteprima non caricata. Puoi scaricare il PDF e aprirlo dal dispositivo.";
-      });
-      overlay.addEventListener("keydown",event=>{
-        if(event.key==="Escape")cleanup();
-      });
-      const previewLoadTimer=window.setTimeout(()=>{
-        if(status.textContent==="Caricamento anteprima PDF...")status.textContent="L'anteprima non è ancora pronta. Puoi scaricare il PDF e aprirlo dal dispositivo.";
-      },10000);
+      close.textContent="Chiudi anteprima";
+      close.style.cssText=mobilePreview
+        ?"border:1px solid #cbd5e1;border-radius:999px;background:white;padding:6px 10px;cursor:pointer;font:600 12px Arial,sans-serif"
+        :"border:1px solid #cbd5e1;border-radius:999px;background:white;padding:6px 12px;cursor:pointer";
+      close.addEventListener("click",()=>overlay.remove());
+      toolbar.append(label,close);
+      panel.append(toolbar,previewRoot);
+      overlay.append(panel);
       document.body.append(overlay);
-      close.focus();
+      const pages=Array.from(previewRoot.querySelectorAll(":scope > div"));
+      const printableWidth=210*96/25.4;
+      const printableHeight=297*96/25.4;
+      if(mobilePreview){
+        previewRoot.style.cssText=`width:${printableWidth}px;max-width:none;height:auto;margin:0 auto;padding:0;background:#fff`;
+        fitPagesToPrintableArea(pages,296);
+        const panelStyle=getComputedStyle(panel);
+        const horizontalPadding=parseFloat(panelStyle.paddingLeft)+parseFloat(panelStyle.paddingRight);
+        const availableWidth=Math.max(1,panel.clientWidth-horizontalPadding);
+        const fitScale=Math.min(availableWidth/printableWidth,1);
+        previewRoot.style.cssText=`width:${availableWidth}px;max-width:none;height:auto;margin:0 auto;padding:0;background:transparent`;
+        pages.forEach((page,index)=>{
+          page.dataset.pdfPreviewPage=String(index+1);
+          page.style.margin="0";
+          page.style.maxWidth="none";
+          page.style.transform=`scale(${fitScale})`;
+          page.style.transformOrigin="top left";
+          page.style.boxShadow="0 4px 18px rgba(0,0,0,.15)";
+          const frame=document.createElement("div");
+          frame.style.cssText=`position:relative;width:${availableWidth}px;height:${printableHeight*fitScale}px;margin:0 auto ${index===pages.length-1?"0":"12px"};overflow:hidden`;
+          previewRoot.insertBefore(frame,page);
+          frame.appendChild(page);
+        });
+        return;
+      }
+      const pageFitScale=(page)=>{
+        return Math.min(printableWidth/page.scrollWidth,printableHeight/page.scrollHeight,1);
+      };
+      pages.forEach((page,index)=>{
+        page.dataset.pdfPreviewPage=String(index+1);
+        page.style.marginBottom=index===modes.length-1?"0":"16px";
+        page.style.maxWidth="100%";
+        page.style.boxShadow="0 4px 18px rgba(0,0,0,.15)";
+        const fitScale=pageFitScale(page);
+        if(fitScale<1){
+          page.style.transform=`scale(${fitScale})`;
+          page.style.transformOrigin="top center";
+        }
+        page.querySelectorAll(".qr-box-unified").forEach((qrCard)=>{
+          const existingTransform=qrCard.style.transform;
+          qrCard.style.transform=`${existingTransform} scale(${1/fitScale})`.trim();
+          qrCard.style.transformOrigin="right top";
+        });
+      });
     }
 
     function fitPagesToPrintableArea(pages,pageHeightMm=297){
@@ -5052,7 +4996,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         content.style.cssText=`position:absolute;top:0;left:${(availableWidth-naturalWidth*scale)/2}px;width:${naturalWidth}px;height:${naturalHeight}px;box-sizing:border-box;padding:${pageStyle.padding};background:${pageStyle.backgroundColor};color:${pageStyle.color};font-family:${pageStyle.fontFamily};font-size:${pageStyle.fontSize};line-height:${pageStyle.lineHeight};display:flex;flex-direction:column;justify-content:${pageStyle.justifyContent};gap:${pageStyle.gap};transform:scale(${scale});transform-origin:top left;overflow:hidden`;
         originalChildren.forEach((child)=>content.append(child));
         page.replaceChildren(content);
-        page.style.cssText=`position:relative;display:block;width:210mm;height:${pageHeightMm}mm;min-height:0;max-height:${pageHeightMm}mm;box-sizing:border-box;margin:0;padding:0;overflow:hidden;transform:none;break-before:auto;page-break-before:auto;break-inside:avoid;page-break-inside:avoid;break-after:${index<pages.length-1?"page":"auto"};page-break-after:${index<pages.length-1?"always":"auto"};background:#fff`;
+        page.style.cssText=`position:relative;display:block;width:210mm;height:${pageHeightMm}mm;min-height:${pageHeightMm}mm;max-height:${pageHeightMm}mm;box-sizing:border-box;margin:0;padding:0;overflow:hidden;transform:none;break-before:${index===0?"auto":"page"};page-break-before:${index===0?"auto":"always"};break-inside:avoid;page-break-inside:avoid;break-after:${index===pages.length-1?"auto":"page"};page-break-after:${index===pages.length-1?"auto":"always"};background:#fff`;
         return {page,content,originalChildren,originalStyle};
       });
     }
@@ -5109,11 +5053,62 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       window.setTimeout(()=>URL.revokeObjectURL(downloadUrl),60000);
     }
 
-    function printPdf(frame){
-      const printWindow=frame.contentWindow;
-      if(!printWindow||typeof printWindow.print!=="function")throw new Error("Il browser non consente la stampa diretta dell'anteprima PDF.");
-      printWindow.focus();
-      printWindow.print();
+    function printPdf(pdfBlob){
+      const pdfUrl=URL.createObjectURL(pdfBlob);
+      const iframe=document.createElement("iframe");
+      iframe.title="Stampa preventivo CLEAN HOUSE";
+      iframe.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;opacity:0;pointer-events:none;border:0;z-index:-1";
+      let cleanupTimer;
+      let printStarted=false;
+      const cleanup=()=>{
+        window.clearTimeout(cleanupTimer);
+        iframe.remove();
+        URL.revokeObjectURL(pdfUrl);
+      };
+      iframe.onload=()=>{
+        if(printStarted)return;
+        printStarted=true;
+        const printWindow=iframe.contentWindow;
+        if(!printWindow){
+          cleanup();
+          alert("Impossibile aprire il PDF per la stampa.");
+          return;
+        }
+        printWindow.addEventListener("afterprint",cleanup,{once:true});
+        window.setTimeout(()=>{
+          try{
+            printWindow.focus();
+            printWindow.print();
+          }catch(error){
+            console.error("PDF print failed",error);
+            cleanup();
+            alert("Impossibile avviare la stampa del PDF. Riprova.");
+          }
+        },250);
+      };
+      iframe.onerror=()=>{
+        cleanup();
+        alert("Impossibile caricare il PDF per la stampa.");
+      };
+      document.body.append(iframe);
+      cleanupTimer=window.setTimeout(cleanup,60000);
+      iframe.src=`${pdfUrl}#view=Fit`;
+    }
+
+    function openPdfInWindow(pdfBlob,outputWindow){
+      const previewUrl=URL.createObjectURL(pdfBlob);
+      try{
+        outputWindow.location.replace(`${previewUrl}#view=FitH`);
+      }catch(error){
+        URL.revokeObjectURL(previewUrl);
+        throw error;
+      }
+      const cleanupPreviewUrl=window.setInterval(()=>{
+        if(outputWindow.closed){
+          window.clearInterval(cleanupPreviewUrl);
+          URL.revokeObjectURL(previewUrl);
+        }
+      },1000);
     }
 
     async function copyPublicLink(){
@@ -5144,29 +5139,22 @@ f("div",{children:"• Ceratura scale se presente marmo"})
     }
 
     async function sharePdf(pdfBlob,fileName){
-      let file=null;
-      if(typeof File==="function")file=new File([pdfBlob],fileName,{type:"application/pdf"});
-      let canShareFile=false;
-      if(file&&typeof navigator.share==="function"&&typeof navigator.canShare==="function"){
-        try{
-          canShareFile=navigator.canShare({files:[file]});
-        }catch(error){
-          console.warn("File sharing capability check failed; using download and link fallback.",error);
-        }
-      }
-      if(canShareFile){
+      const file=new File([pdfBlob],fileName,{type:"application/pdf"});
+      if(typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]})){
         try{
           await navigator.share({files:[file],title:"Preventivo CLEAN HOUSE"});
-          return "shared";
+          return;
         }catch(error){
-          if(error.name==="AbortError")return "cancelled";
-          if(error.name!=="NotAllowedError"&&error.name!=="NotSupportedError")throw error;
-          console.warn("File sharing is not available; using download and link fallback.",error);
+          if(error.name==="AbortError")return;
+          if(error.name==="NotAllowedError"||error.name==="NotSupportedError"){
+            console.warn("File sharing unavailable; downloading the PDF and copying the site link.",error);
+          }else{
+            throw error;
+          }
         }
       }
       downloadPdf(pdfBlob,fileName);
       await copyPublicLink();
-      return "fallback";
     }
 
     async function ensureHtml2PdfLoaded(){
@@ -5191,50 +5179,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       if(typeof window.html2pdf!=="function")throw new Error("Il generatore PDF non è disponibile.");
     }
 
-    function throwIfPdfGenerationAborted(signal){
-      if(!signal?.aborted)return;
-      const error=new Error("Generazione PDF annullata.");
-      error.name="AbortError";
-      throw error;
-    }
-
-    function removeRotationPdfRows(page){
-      const removedRows=/^(?:[•·]\s*)?(?:Pacchetto STANDARD\b|Prezzo base(?:\s+S)?\s+STANDARD\b|Extra giorni calendario comunale\b)/i;
-      Array.from(page.querySelectorAll("*")).forEach(element=>{
-        if(element.children.length===0&&removedRows.test(element.textContent.trim()))element.remove();
-      });
-    }
-
-    async function renderPdfPagesInParallel(pages,options,signal){
-      pages.forEach(page=>{page.dataset.pdfRenderTarget="true"});
-      const workers=pages.map(page=>{
-        const pageOptions={
-          ...options,
-          pagebreak:{mode:[]},
-          html2canvas:{
-            ...options.html2canvas,
-            ignoreElements:element=>{
-              if(element.matches("[data-pdf-render-target]")||element.closest("[data-pdf-render-target]")||element.querySelector("[data-pdf-render-target]"))return false;
-              return !["HEAD","STYLE","LINK","META"].includes(element.tagName);
-            }
-          }
-        };
-        return window.html2pdf().set(pageOptions).from(page).toCanvas();
-      });
-      const canvases=await Promise.all(workers.map(worker=>worker.get("canvas")));
-      throwIfPdfGenerationAborted(signal);
-      if(!canvases.length||canvases.some(canvas=>!canvas.width||!canvas.height))throw new Error("Impossibile renderizzare le pagine del PDF.");
-      const pdf=await workers[0].toPdf().get("pdf");
-      for(let index=1;index<canvases.length;index++){
-        pdf.addPage("a4","portrait");
-        pdf.addImage(canvases[index].toDataURL(options.image.type,options.image.quality),"JPEG",0,0,210,297);
-      }
-      if(pdf.getNumberOfPages()!==pages.length)throw new Error("Il PDF generato non contiene una pagina per ogni servizio.");
-      return pdf.output("blob");
-    }
-
-    async function generatePdfBlob(modes,signal,{lightMode=false}={}){
-      throwIfPdfGenerationAborted(signal);
+    async function generatePdfBlob(modes){
       if(!modes.length)throw new Error("Seleziona un servizio per generare il PDF.");
       const source=document.getElementById("pdf-template");
       if(!source)throw new Error("Modello PDF non trovato.");
@@ -5247,27 +5192,24 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         const pageSource=pages.find(page=>mode==="giardini"?page.querySelector("h1")?.textContent.includes("GIARDINI"):!page.querySelector("h1")?.textContent.includes("GIARDINI"));
         if(!pageSource)throw new Error(`Pagina ${serviceLabels[mode]} non trovata.`);
         const page=pageSource.cloneNode(true);
-        if(mode==="rotazione")removeRotationPdfRows(page);
         ensurePdfVerificationQrs(page,mode);
         updatePageProtocol(page,mode,index,modes.length);
         exportRoot.append(page);
       }
-      if(lightMode){
-        exportRoot.style.fontFamily="Arial,sans-serif";
-        exportRoot.querySelectorAll("*").forEach(element=>{element.style.fontFamily="Arial,sans-serif"});
-      }
+      await prepareImages(exportRoot);
+      await ensureHtml2PdfLoaded();
+      if(typeof window.html2pdf!=="function")throw new Error("Il generatore PDF non è disponibile.");
+      const previewRoot=exportRoot.cloneNode(true);
       const renderHost=document.createElement("div");
       renderHost.id="pdf-render-host";
       renderHost.setAttribute("aria-hidden","true");
       renderHost.style.cssText="position:fixed;top:0;left:0;z-index:-1;width:210mm;max-width:none;pointer-events:none";
       renderHost.append(exportRoot);
       document.body.append(renderHost);
-      const removeRenderHost=()=>renderHost.remove();
-      signal?.addEventListener("abort",removeRenderHost,{once:true});
       const options={
         margin:0,
-        image:{type:"jpeg",quality:lightMode ? 0.75 : 0.9},
-        html2canvas:{scale:lightMode ? 1 : 1.5,useCORS:true,logging:false,backgroundColor:"#ffffff"},
+        image:{type:"jpeg",quality:.98},
+        html2canvas:{scale:2,useCORS:true,logging:false,backgroundColor:"#ffffff"},
         jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},
         pagebreak:{mode:["css","legacy"]}
       };
@@ -5275,19 +5217,13 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       let exportFitPages=[];
       let pdfBlob;
       try{
-        await prepareImages(exportRoot,{lightMode});
-        throwIfPdfGenerationAborted(signal);
-        await ensureHtml2PdfLoaded();
-        throwIfPdfGenerationAborted(signal);
-        if(typeof window.html2pdf!=="function")throw new Error("Il generatore PDF non è disponibile.");
         exportFitPages=fitPagesToPrintableArea(Array.from(exportRoot.children),296.7);
         exportRoot.style.cssText="width:210mm;max-width:100%;margin:0;padding:0;background:#fff";
-        pdfBlob=await renderPdfPagesInParallel(Array.from(exportRoot.children),options,signal);
-        throwIfPdfGenerationAborted(signal);
+        const pdfWorker=window.html2pdf().set(options).from(exportRoot);
+        pdfBlob=await pdfWorker.outputPdf("blob");
         if(!(pdfBlob instanceof Blob)||pdfBlob.type!=="application/pdf"||!pdfBlob.size)throw new Error("Il generatore non ha prodotto un PDF valido.");
-        return {pdfBlob};
+        return {pdfBlob,previewRoot};
       }finally{
-        signal?.removeEventListener("abort",removeRenderHost);
         if(exportFitPages.length)restorePdfPages(exportFitPages);
         renderHost.remove();
         if(originalRootStyle===null)exportRoot.removeAttribute("style");
@@ -5295,14 +5231,19 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       }
     }
 
-    async function deliverGeneratedPdf({pdfBlob},modes,outputMode){
+    async function exportCombined(modes,outputMode="download",outputWindow=null){
+      const {pdfBlob,previewRoot}=await generatePdfBlob(modes);
       if(outputMode==="download"){
         downloadPdf(pdfBlob,"Preventivo-Clean-House.pdf");
-      }else createPdfBlobPreview(pdfBlob,modes,outputMode);
+      }else if(outputMode==="print"){
+        printPdf(pdfBlob);
+      }else if(outputMode==="view"){
+        if(outputWindow)openPdfInWindow(pdfBlob,outputWindow);
+        else createPreview(previewRoot,modes);
+      }else if(outputMode==="share"){
+        await sharePdf(pdfBlob,"Preventivo.pdf");
+      }
     }
-
-    let activePdfGeneration=null;
-    const pdfGenerationTimeoutMs=15000;
 
     function syncExportButton(){
       updateQueued=false;
@@ -5321,96 +5262,29 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         unified.dataset.combinedPdfButton="true";
         unified.className="w-full h-12 flex items-center justify-center rounded-xl bg-black text-white text-base font-bold shadow-lg";
         unified.addEventListener("click",async()=>{
-          if(activePdfGeneration)return;
           const currentModes=selectedModes(originalButtons());
           const outputMode=unified._pdfOutputMode||"download";
-          const lightMode=unified._pdfLightMode===true;
+          const outputWindow=unified._pdfOutputWindow||null;
           unified._pdfOutputMode=null;
-          unified._pdfLightMode=false;
+          unified._pdfOutputWindow=null;
           if(!currentModes.length){
+            outputWindow?.close();
             alert("Seleziona un servizio");
             return;
           }
-          const controller=new AbortController();
-          const generation={controller,outcome:"running"};
-          activePdfGeneration=generation;
-          const cancelGeneration=()=>{
-            if(generation.outcome!=="running")return;
-            generation.outcome="cancelled";
-            controller.abort();
-          };
-          let timeoutId;
-          let notice=null;
           unified.disabled=true;
           unified.textContent="Preparazione PDF...";
-          document.dispatchEvent(new CustomEvent("cleanhouse-pdf-generation",{detail:{busy:true,outputMode,cancel:cancelGeneration}}));
           try{
-            await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-            throwIfPdfGenerationAborted(controller.signal);
-            const startedAt=Date.now();
-            const generationPromise=generatePdfBlob(currentModes,controller.signal,{lightMode});
-            const abortPromise=new Promise((_,reject)=>{
-              controller.signal.addEventListener("abort",()=>{
-                const error=new Error("Generazione PDF annullata.");
-                error.name="AbortError";
-                reject(error);
-              },{once:true});
-            });
-            const timeoutPromise=new Promise((_,reject)=>{
-              timeoutId=window.setTimeout(()=>{
-                if(generation.outcome!=="running")return;
-                generation.outcome="timeout";
-                controller.abort();
-                const error=new Error(`La generazione PDF ha superato ${pdfGenerationTimeoutMs/1000} secondi.`);
-                error.name="TimeoutError";
-                reject(error);
-              },pdfGenerationTimeoutMs);
-            });
-            const generated=await Promise.race([generationPromise,abortPromise,timeoutPromise]);
-            if(Date.now()-startedAt>=pdfGenerationTimeoutMs&&generation.outcome==="running"){
-              generation.outcome="timeout";
-              controller.abort();
-              const error=new Error(`La generazione PDF ha superato ${pdfGenerationTimeoutMs/1000} secondi.`);
-              error.name="TimeoutError";
-              throw error;
-            }
-            window.clearTimeout(timeoutId);
-            timeoutId=null;
-            await deliverGeneratedPdf(generated,currentModes,outputMode);
+            await exportCombined(currentModes,outputMode,outputWindow);
           }catch(error){
-            if(generation.outcome==="cancelled"){
-              notice={type:"info",message:"Generazione PDF annullata."};
-            }else if(generation.outcome==="timeout"){
-              notice={
-                type:"error",
-                message:`La generazione PDF ha superato ${pdfGenerationTimeoutMs/1000} secondi. Schermata sbloccata.`,
-                actionLabel:"Riprova con PDF leggero senza foto",
-                action:()=>{
-                  unified._pdfLightMode=true;
-                  unified._pdfOutputMode=outputMode;
-                  unified.click();
-                }
-              };
-            }else{
-              console.error("PDF generation failed",error);
-              const fallback=outputMode==="view"?"Impossibile caricare o visualizzare il PDF. Verifica la connessione e riprova.":outputMode==="share"?"Impossibile condividere il PDF. Riprova.":outputMode==="print"?"Impossibile preparare la stampa PDF. Riprova.":"Errore durante la generazione PDF. Riprova.";
-              notice={
-                type:"error",
-                message:error instanceof Error?`${fallback} ${error.message}`:fallback,
-                actionLabel:"Riprova",
-                action:()=>{
-                  unified._pdfLightMode=lightMode;
-                  unified._pdfOutputMode=outputMode;
-                  unified.click();
-                }
-              };
-            }
+            outputWindow?.close();
+            console.error("PDF generation failed",error);
+            const fallback=outputMode==="view"?"Impossibile caricare o visualizzare il PDF. Verifica la connessione e riprova.":outputMode==="share"?"Impossibile condividere il PDF. Riprova.":outputMode==="print"?"Impossibile preparare la stampa PDF. Riprova.":"Errore durante la generazione PDF. Riprova.";
+            alert(error instanceof Error?`${fallback} ${error.message}`:fallback);
           }finally{
-            window.clearTimeout(timeoutId);
-            if(activePdfGeneration===generation)activePdfGeneration=null;
             unified.disabled=false;
+            const currentModes=selectedModes(originalButtons());
             unified.textContent="Visualizza PDF";
-            document.dispatchEvent(new CustomEvent("cleanhouse-pdf-generation",{detail:{busy:false,outputMode,notice}}));
           }
         });
       }
@@ -5476,89 +5350,13 @@ f("div",{children:"• Ceratura scale se presente marmo"})
   whatsappFab.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.8 20l1.2-4.1a8.2 8.2 0 1 1 15.2-4.2Z"/><path d="M8.8 8.2c-.3-.4-.5-.4-.8-.4-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.2s.9 2.6 1.1 2.8c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.6.5-.1 1.5-.6 1.7-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3l-1.9-.9c-.2-.1-.4-.1-.6.2-.2.3-.7.9-.9 1-.2.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.4c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2.1-.2-.5-.4-.5-.6-.5H8.8Z"/></svg>';
   document.body.append(whatsappFab);
 
-  let generationBusy=false;
-  let noticeTimer;
   function serviceButtons(){
     return Array.from(document.querySelectorAll("button")).filter(button=>/^Scarica PDF (Pulizia|Rotazione|Giardini)\b/.test(button.textContent.trim()));
   }
   function updateEnabled(){
     const enabled=serviceButtons().length>0;
     bar.classList.toggle("is-disabled",!enabled);
-    [view,download,print,share].forEach(button=>{
-      button.disabled=!enabled||generationBusy;
-      button.setAttribute("aria-disabled",String(!enabled||generationBusy));
-    });
-    view.setAttribute("aria-label",generationBusy?"Preparazione PDF...":"Visualizza PDF");
-    share.setAttribute("aria-label",generationBusy?"Preparazione PDF...":"Condividi PDF");
-  }
-  function showPdfNotice(notice){
-    document.getElementById("combined-pdf-notice")?.remove();
-    window.clearTimeout(noticeTimer);
-    const message=document.createElement("div");
-    message.id="combined-pdf-notice";
-    message.setAttribute("role",notice.type==="error"?"alert":"status");
-    message.setAttribute("aria-live",notice.type==="error"?"assertive":"polite");
-    const messageText=document.createElement("span");
-    messageText.textContent=notice.message;
-    message.append(messageText);
-    const isError=notice.type==="error";
-    message.style.cssText=`position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:99998;max-width:calc(100vw - 24px);box-sizing:border-box;padding:12px 16px;border:1px solid ${isError?"#fecaca":"#bfdbfe"};border-radius:12px;background:${isError?"#fef2f2":"#eff6ff"};color:${isError?"#991b1b":"#1e3a8a"};box-shadow:0 8px 24px rgba(15,23,42,.14);font:600 14px/1.4 Arial,sans-serif;pointer-events:${notice.action?"auto":"none"};${notice.action?"display:flex;flex-direction:column;align-items:flex-start;gap:10px":""}`;
-    if(notice.action){
-      const retry=document.createElement("button");
-      retry.type="button";
-      retry.textContent=notice.actionLabel;
-      retry.style.cssText="min-height:40px;padding:8px 12px;border:0;border-radius:8px;background:#0a1931;color:#fff;font:700 13px Arial,sans-serif;cursor:pointer;touch-action:manipulation";
-      retry.addEventListener("click",()=>{
-        message.remove();
-        window.clearTimeout(noticeTimer);
-        notice.action();
-      },{once:true});
-      message.append(retry);
-    }
-    document.body.append(message);
-    if(!notice.action)noticeTimer=window.setTimeout(()=>message.remove(),8000);
-  }
-  function showPdfLoading(cancel){
-    window.clearTimeout(noticeTimer);
-    document.getElementById("combined-pdf-notice")?.remove();
-    document.getElementById("combined-pdf-loading")?.remove();
-    const loading=document.createElement("div");
-    loading.id="combined-pdf-loading";
-    loading.setAttribute("role","group");
-    loading.setAttribute("aria-label","Preparazione PDF");
-    loading.style.cssText="position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:99998;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#0a1931;box-shadow:0 8px 24px rgba(15,23,42,.16);font:700 14px/1.35 Arial,sans-serif;pointer-events:auto";
-    const message=document.createElement("span");
-    message.textContent="Preparazione PDF...";
-    message.setAttribute("role","status");
-    message.setAttribute("aria-live","polite");
-    const cancelButton=document.createElement("button");
-    cancelButton.type="button";
-    cancelButton.textContent="Annulla";
-    cancelButton.setAttribute("aria-label","Annulla generazione PDF");
-    cancelButton.style.cssText="flex:0 0 auto;min-height:36px;padding:7px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#0a1931;font:700 13px Arial,sans-serif;cursor:pointer;touch-action:manipulation";
-    cancelButton.addEventListener("click",()=>cancel?.());
-    loading.append(message,cancelButton);
-    document.body.append(loading);
-  }
-  document.addEventListener("cleanhouse-pdf-generation",event=>{
-    const detail=event.detail||{};
-    generationBusy=detail.busy===true;
-    if(generationBusy)showPdfLoading(detail.cancel);
-    else document.getElementById("combined-pdf-loading")?.remove();
-    if(!generationBusy&&detail.notice)showPdfNotice(detail.notice);
-    else if(!generationBusy)document.getElementById("combined-pdf-notice")?.remove();
-    updateEnabled();
-  });
-  function runPdfAction(outputMode){
-    if(generationBusy||!requireService())return;
-    const combinedPdfButton=document.querySelector('[data-combined-pdf-button="true"]');
-    if(!combinedPdfButton){
-      alert("Impossibile preparare il PDF selezionato.");
-      return;
-    }
-    if(combinedPdfButton.disabled)return;
-    combinedPdfButton._pdfOutputMode=outputMode;
-    combinedPdfButton.click();
+    [view,download,print,share].forEach(button=>button.setAttribute("aria-disabled",String(!enabled)));
   }
   function requireService(){
     if(bar.classList.contains("is-disabled")){
@@ -5566,6 +5364,28 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       return false;
     }
     return true;
+  }
+  function runPdfAction(outputMode){
+    if(!requireService())return;
+    const combinedPdfButton=document.querySelector('[data-combined-pdf-button="true"]');
+    if(!combinedPdfButton){
+      alert("Impossibile preparare il PDF selezionato.");
+      return;
+    }
+    if(combinedPdfButton.disabled)return;
+    let outputWindow=null;
+    if(outputMode==="view"&&window.matchMedia("(max-width:760px)").matches){
+      outputWindow=window.open("about:blank","_blank");
+      if(!outputWindow){
+        alert("Il browser ha bloccato l'apertura del PDF. Consenti l'apertura in una nuova scheda e riprova.");
+        return;
+      }
+      outputWindow.document.title="Preparazione PDF";
+      outputWindow.document.body.textContent="Preparazione PDF...";
+    }
+    combinedPdfButton._pdfOutputMode=outputMode;
+    combinedPdfButton._pdfOutputWindow=outputWindow;
+    combinedPdfButton.click();
   }
   view.addEventListener("click",()=>runPdfAction("view"));
   download.addEventListener("click",()=>runPdfAction("download"));
@@ -5689,11 +5509,10 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       card.className="service-marketing-card";
       const image=document.createElement("img");
       image.className="service-marketing-image";
+      image.src=imageSrc;
       image.alt=imageAlt;
       image.loading="lazy";
       image.decoding="async";
-      image.fetchPriority="low";
-      image.src=imageSrc;
 
       const body=document.createElement("div");
       body.className="service-marketing-card-body";
@@ -5812,11 +5631,10 @@ f("div",{children:"• Ceratura scale se presente marmo"})
     logoFrame.className="service-about-logo-frame";
     const logo=document.createElement("img");
     logo.className="service-about-logo";
+    logo.src="./logo_hq_1024.png";
     logo.alt="Logo CH Clean House";
     logo.loading="lazy";
     logo.decoding="async";
-    logo.fetchPriority="low";
-    logo.src="./logo_hq_256.jpg";
     logoFrame.append(logo);
 
     const aboutTitle=document.createElement("h2");
@@ -5871,11 +5689,10 @@ f("div",{children:"• Ceratura scale se presente marmo"})
     brandLogoFrame.className="service-company-logo-frame";
     const brandLogo=document.createElement("img");
     brandLogo.className="service-company-logo";
+    brandLogo.src="./logo_hq_1024.png";
     brandLogo.alt="Logo CH Clean House";
     brandLogo.loading="lazy";
     brandLogo.decoding="async";
-    brandLogo.fetchPriority="low";
-    brandLogo.src="./logo_hq_256.jpg";
     brandLogoFrame.append(brandLogo);
     const brandCopy=document.createElement("div");
     const brandTitle=document.createElement("h2");
@@ -6176,91 +5993,5 @@ f("div",{children:"• Ceratura scale se presente marmo"})
   new MutationObserver(enhanceCleaningCard).observe(root,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<style id="clean-house-print-layout">
-@media print {
-  @page { size:A4; margin:0; }
-  html,body {
-    width:210mm !important;
-    height:auto !important;
-    min-height:0 !important;
-    margin:0 !important;
-    padding:0 !important;
-    background:#fff !important;
-  }
-  body > * { display:none !important; visibility:hidden !important; }
-  body:not(.pdf-export-active) > #root,
-  body:not(.pdf-export-active) #root > .min-h-screen,
-  body:not(.pdf-export-active) #root > .min-h-screen > main,
-  body:not(.pdf-export-active) #root > .min-h-screen > main > .space-y-6,
-  body:not(.pdf-export-active) #root > .min-h-screen > main > .space-y-6 > section:has(> #pdf-template),
-  body:not(.pdf-export-active) #pdf-template {
-    display:block !important;
-    visibility:visible !important;
-    position:static !important;
-    width:210mm !important;
-    max-width:none !important;
-    height:auto !important;
-    min-height:0 !important;
-    max-height:none !important;
-    box-sizing:border-box !important;
-    margin:0 !important;
-    padding:0 !important;
-    border:0 !important;
-    border-radius:0 !important;
-    box-shadow:none !important;
-    overflow:visible !important;
-    background:#fff !important;
-  }
-  body:not(.pdf-export-active) #root > .min-h-screen > :not(main),
-  body:not(.pdf-export-active) #root > .min-h-screen > main > .space-y-6 > :not(:has(> #pdf-template)),
-  body:not(.pdf-export-active) #root > .min-h-screen > main > .space-y-6 > section:has(> #pdf-template) > :not(#pdf-template) {
-    display:none !important;
-  }
-  body:not(.pdf-export-active) #pdf-template > div,
-  body.pdf-export-active > #pdf-export-template,
-  body.pdf-export-active #pdf-export-template > div {
-    display:block !important;
-    visibility:visible !important;
-    position:relative !important;
-    width:210mm !important;
-    height:297mm !important;
-    min-height:297mm !important;
-    max-height:297mm !important;
-    box-sizing:border-box !important;
-    margin:0 !important;
-    padding:4mm !important;
-    overflow:hidden !important;
-    break-before:auto !important;
-    page-break-before:auto !important;
-    break-inside:avoid !important;
-    page-break-inside:avoid !important;
-  }
-  body:not(.pdf-export-active) #pdf-template * { visibility:visible !important; }
-  body:not(.pdf-export-active) #pdf-template > div:not(:last-child),
-  body.pdf-export-active #pdf-export-template > div:not(:last-child) {
-    break-after:page !important;
-    page-break-after:always !important;
-  }
-  body:not(.pdf-export-active) #pdf-template > div:last-child,
-  body.pdf-export-active #pdf-export-template > div:last-child,
-  body.pdf-export-active > #pdf-export-template {
-    break-after:auto !important;
-    page-break-after:auto !important;
-  }
-  body.pdf-export-active > #pdf-export-template {
-    display:block !important;
-    visibility:visible !important;
-    position:static !important;
-    width:210mm !important;
-    height:297mm !important;
-    min-height:297mm !important;
-    max-height:297mm !important;
-    margin:0 !important;
-    padding:4mm !important;
-    overflow:hidden !important;
-  }
-  body.pdf-export-active #pdf-export-template * { visibility:visible !important; }
-}
-</style>
 </body>
 </html>
