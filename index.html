@@ -5064,7 +5064,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         content.style.cssText=`position:absolute;top:0;left:${(availableWidth-naturalWidth*scale)/2}px;width:${naturalWidth}px;height:${naturalHeight}px;box-sizing:border-box;padding:${pageStyle.padding};background:${pageStyle.backgroundColor};color:${pageStyle.color};font-family:${pageStyle.fontFamily};font-size:${pageStyle.fontSize};line-height:${pageStyle.lineHeight};display:flex;flex-direction:column;justify-content:${pageStyle.justifyContent};gap:${pageStyle.gap};transform:scale(${scale});transform-origin:top left;overflow:hidden`;
         originalChildren.forEach((child)=>content.append(child));
         page.replaceChildren(content);
-        page.style.cssText=`position:relative;display:block;width:210mm;height:${pageHeightMm}mm;min-height:0;max-height:${pageHeightMm}mm;box-sizing:border-box;margin:0;padding:0;overflow:hidden;transform:none;break-before:${index===0?"auto":"page"};page-break-before:${index===0?"auto":"always"};break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid;background:#fff`;
+        page.style.cssText=`position:relative;display:block;width:210mm;height:${pageHeightMm}mm;min-height:0;max-height:${pageHeightMm}mm;box-sizing:border-box;margin:0;padding:0;overflow:hidden;transform:none;break-before:auto;page-break-before:auto;break-inside:avoid;page-break-inside:avoid;break-after:${index<pages.length-1?"page":"auto"};page-break-after:${index<pages.length-1?"always":"auto"};background:#fff`;
         return {page,content,originalChildren,originalStyle};
       });
     }
@@ -5125,7 +5125,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       const pdfUrl=URL.createObjectURL(pdfBlob);
       const iframe=document.createElement("iframe");
       iframe.title="Stampa preventivo CLEAN HOUSE";
-      iframe.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;opacity:0;pointer-events:none;border:0;z-index:-1";
+      iframe.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;opacity:1;pointer-events:none;border:0;z-index:100000;background:#fff";
       let cleanupTimer;
       let printStarted=false;
       const cleanup=()=>{
@@ -6062,5 +6062,91 @@ f("div",{children:"• Ceratura scale se presente marmo"})
   new MutationObserver(enhanceCleaningCard).observe(root,{childList:true,subtree:true,characterData:true});
 })();
 </script>
+<style id="clean-house-print-layout">
+@media print {
+  @page { size:A4; margin:0; }
+  html,body {
+    width:210mm !important;
+    height:auto !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    background:#fff !important;
+  }
+  body > * { display:none !important; visibility:hidden !important; }
+  body:not(.pdf-export-active) > #root,
+  body:not(.pdf-export-active) #root > .min-h-screen,
+  body:not(.pdf-export-active) #root > .min-h-screen > main,
+  body:not(.pdf-export-active) #root > .min-h-screen > main > .space-y-6,
+  body:not(.pdf-export-active) #root > .min-h-screen > main > .space-y-6 > section:has(> #pdf-template),
+  body:not(.pdf-export-active) #pdf-template {
+    display:block !important;
+    visibility:visible !important;
+    position:static !important;
+    width:210mm !important;
+    max-width:none !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    overflow:visible !important;
+    background:#fff !important;
+  }
+  body:not(.pdf-export-active) #root > .min-h-screen > :not(main),
+  body:not(.pdf-export-active) #root > .min-h-screen > main > .space-y-6 > :not(:has(> #pdf-template)),
+  body:not(.pdf-export-active) #root > .min-h-screen > main > .space-y-6 > section:has(> #pdf-template) > :not(#pdf-template) {
+    display:none !important;
+  }
+  body:not(.pdf-export-active) #pdf-template > div,
+  body.pdf-export-active > #pdf-export-template,
+  body.pdf-export-active #pdf-export-template > div {
+    display:block !important;
+    visibility:visible !important;
+    position:relative !important;
+    width:210mm !important;
+    height:297mm !important;
+    min-height:297mm !important;
+    max-height:297mm !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    padding:4mm !important;
+    overflow:hidden !important;
+    break-before:auto !important;
+    page-break-before:auto !important;
+    break-inside:avoid !important;
+    page-break-inside:avoid !important;
+  }
+  body:not(.pdf-export-active) #pdf-template * { visibility:visible !important; }
+  body:not(.pdf-export-active) #pdf-template > div:not(:last-child),
+  body.pdf-export-active #pdf-export-template > div:not(:last-child) {
+    break-after:page !important;
+    page-break-after:always !important;
+  }
+  body:not(.pdf-export-active) #pdf-template > div:last-child,
+  body.pdf-export-active #pdf-export-template > div:last-child,
+  body.pdf-export-active > #pdf-export-template {
+    break-after:auto !important;
+    page-break-after:auto !important;
+  }
+  body.pdf-export-active > #pdf-export-template {
+    display:block !important;
+    visibility:visible !important;
+    position:static !important;
+    width:210mm !important;
+    height:297mm !important;
+    min-height:297mm !important;
+    max-height:297mm !important;
+    margin:0 !important;
+    padding:4mm !important;
+    overflow:hidden !important;
+  }
+  body.pdf-export-active #pdf-export-template * { visibility:visible !important; }
+}
+</style>
 </body>
 </html>
