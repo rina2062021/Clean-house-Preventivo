@@ -3483,11 +3483,9 @@ function WasteCommercialSelector({value,onChange,customName,onCustomNameChange,c
     ]})
   ]});
 }
-function WasteRotationPriceSummary({pricing,packageType,apartments,formatMoney}){
+function WasteRotationPriceSummary({pricing,formatMoney}){
   const money=(value)=>`${formatMoney(value)}€`;
   return f("div",{className:"rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-1",children:[
-    A("div",{className:"text-[11px] font-semibold text-slate-700",children:pricing.customQuote?["Prezzo base ",pricing.band," ",packageType.toUpperCase(),": Preventivo su misura"]:["Prezzo base ",pricing.band," ",packageType.toUpperCase(),": ",apartments," app × ",money(pricing.pricePerApartment)," / app / mese = ",money(pricing.basePrice)," / mese"]}),
-    A("div",{className:"text-[11px] text-slate-700",children:["Extra giorni calendario comunale (",pricing.distinctDays," giorni): + ",money(pricing.extraDaysPrice)]}),
     pricing.commercialSupplement>0&&A("div",{className:"text-[11px] text-slate-700",children:["Supplemento ",pricing.commercialLabel,": + ",money(pricing.commercialSupplement)," / mese pagato dall'attività"]}),
     pricing.supplySupplement>0&&A("div",{className:"text-[11px] text-slate-700",children:["Supplemento sacchi forniti da CLEAN HOUSE: + ",money(pricing.supplySupplement)]}),
     pricing.greenSupplement>0&&A("div",{className:"text-[11px] text-slate-700",children:["Supplemento raccolta verde: + ",money(pricing.greenSupplement)]}),
@@ -5231,7 +5229,22 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       if(typeof window.html2pdf!=="function")throw new Error("Il generatore PDF non è disponibile.");
     }
 
-    async function generatePdfBlob(modes){
+    function throwIfPdfGenerationAborted(signal){
+      if(!signal?.aborted)return;
+      const error=new Error("Generazione PDF annullata.");
+      error.name="AbortError";
+      throw error;
+    }
+
+    function removeRotationPdfRows(page){
+      const removedRows=/^(?:[•·]\s*)?(?:Pacchetto STANDARD\b|Prezzo base(?:\s+S)?\s+STANDARD\b|Extra giorni calendario comunale\b)/i;
+      Array.from(page.querySelectorAll("*")).forEach(element=>{
+        if(element.children.length===0&&removedRows.test(element.textContent.trim()))element.remove();
+      });
+    }
+
+    async function generatePdfBlob(modes,signal){
+      throwIfPdfGenerationAborted(signal);
       if(!modes.length)throw new Error("Seleziona un servizio per generare il PDF.");
       const source=document.getElementById("pdf-template");
       if(!source)throw new Error("Modello PDF non trovato.");
@@ -5244,12 +5257,15 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         const pageSource=pages.find(page=>mode==="giardini"?page.querySelector("h1")?.textContent.includes("GIARDINI"):!page.querySelector("h1")?.textContent.includes("GIARDINI"));
         if(!pageSource)throw new Error(`Pagina ${serviceLabels[mode]} non trovata.`);
         const page=pageSource.cloneNode(true);
+        if(mode==="rotazione")removeRotationPdfRows(page);
         ensurePdfVerificationQrs(page,mode);
         updatePageProtocol(page,mode,index,modes.length);
         exportRoot.append(page);
       }
       await prepareImages(exportRoot);
+      throwIfPdfGenerationAborted(signal);
       await ensureHtml2PdfLoaded();
+      throwIfPdfGenerationAborted(signal);
       if(typeof window.html2pdf!=="function")throw new Error("Il generatore PDF non è disponibile.");
       const previewRoot=exportRoot.cloneNode(true);
       const renderHost=document.createElement("div");
@@ -5258,6 +5274,8 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       renderHost.style.cssText="position:fixed;top:0;left:0;z-index:-1;width:210mm;max-width:none;pointer-events:none";
       renderHost.append(exportRoot);
       document.body.append(renderHost);
+      const removeRenderHost=()=>renderHost.remove();
+      signal?.addEventListener("abort",removeRenderHost,{once:true});
       const options={
         margin:0,
         image:{type:"jpeg",quality:.98},
@@ -5269,13 +5287,16 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       let exportFitPages=[];
       let pdfBlob;
       try{
+        throwIfPdfGenerationAborted(signal);
         exportFitPages=fitPagesToPrintableArea(Array.from(exportRoot.children),296.7);
         exportRoot.style.cssText="width:210mm;max-width:100%;margin:0;padding:0;background:#fff";
         const pdfWorker=window.html2pdf().set(options).from(exportRoot);
         pdfBlob=await pdfWorker.outputPdf("blob");
+        throwIfPdfGenerationAborted(signal);
         if(!(pdfBlob instanceof Blob)||pdfBlob.type!=="application/pdf"||!pdfBlob.size)throw new Error("Il generatore non ha prodotto un PDF valido.");
         return {pdfBlob,previewRoot};
       }finally{
+        signal?.removeEventListener("abort",removeRenderHost);
         if(exportFitPages.length)restorePdfPages(exportFitPages);
         renderHost.remove();
         if(originalRootStyle===null)exportRoot.removeAttribute("style");
@@ -5283,8 +5304,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       }
     }
 
-    async function exportCombined(modes,outputMode="download"){
-      const {pdfBlob,previewRoot}=await generatePdfBlob(modes);
+    async function deliverGeneratedPdf({pdfBlob,previewRoot},modes,outputMode){
       if(outputMode==="download"){
         downloadPdf(pdfBlob,"Preventivo-Clean-House.pdf");
       }else if(outputMode==="print"){
@@ -5296,6 +5316,8 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         await sharePdf(pdfBlob,"Preventivo.pdf");
       }
     }
+
+    let activePdfGeneration=null;
 
     function syncExportButton(){
       updateQueued=false;
@@ -5314,6 +5336,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         unified.dataset.combinedPdfButton="true";
         unified.className="w-full h-12 flex items-center justify-center rounded-xl bg-black text-white text-base font-bold shadow-lg";
         unified.addEventListener("click",async()=>{
+          if(activePdfGeneration)return;
           const currentModes=selectedModes(originalButtons());
           const outputMode=unified._pdfOutputMode||"download";
           unified._pdfOutputMode=null;
@@ -5321,19 +5344,68 @@ f("div",{children:"• Ceratura scale se presente marmo"})
             alert("Seleziona un servizio");
             return;
           }
+          const controller=new AbortController();
+          const generation={controller,outcome:"running"};
+          activePdfGeneration=generation;
+          const cancelGeneration=()=>{
+            if(generation.outcome!=="running")return;
+            generation.outcome="cancelled";
+            controller.abort();
+          };
+          let timeoutId;
+          let notice=null;
           unified.disabled=true;
           unified.textContent="Preparazione PDF...";
-          document.dispatchEvent(new CustomEvent("cleanhouse-pdf-generation",{detail:{busy:true,outputMode}}));
+          document.dispatchEvent(new CustomEvent("cleanhouse-pdf-generation",{detail:{busy:true,outputMode,cancel:cancelGeneration}}));
           try{
-            await exportCombined(currentModes,outputMode);
+            await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+            throwIfPdfGenerationAborted(controller.signal);
+            const startedAt=Date.now();
+            const generationPromise=generatePdfBlob(currentModes,controller.signal);
+            const abortPromise=new Promise((_,reject)=>{
+              controller.signal.addEventListener("abort",()=>{
+                const error=new Error("Generazione PDF annullata.");
+                error.name="AbortError";
+                reject(error);
+              },{once:true});
+            });
+            const timeoutPromise=new Promise((_,reject)=>{
+              timeoutId=window.setTimeout(()=>{
+                if(generation.outcome!=="running")return;
+                generation.outcome="timeout";
+                controller.abort();
+                const error=new Error("La generazione PDF ha superato 5 secondi.");
+                error.name="TimeoutError";
+                reject(error);
+              },5000);
+            });
+            const generated=await Promise.race([generationPromise,abortPromise,timeoutPromise]);
+            if(Date.now()-startedAt>=5000&&generation.outcome==="running"){
+              generation.outcome="timeout";
+              controller.abort();
+              const error=new Error("La generazione PDF ha superato 5 secondi.");
+              error.name="TimeoutError";
+              throw error;
+            }
+            window.clearTimeout(timeoutId);
+            timeoutId=null;
+            await deliverGeneratedPdf(generated,currentModes,outputMode);
           }catch(error){
-            console.error("PDF generation failed",error);
-            const fallback=outputMode==="view"?"Impossibile caricare o visualizzare il PDF. Verifica la connessione e riprova.":outputMode==="share"?"Impossibile condividere il PDF. Riprova.":outputMode==="print"?"Impossibile preparare la stampa PDF. Riprova.":"Errore durante la generazione PDF. Riprova.";
-            alert(error instanceof Error?`${fallback} ${error.message}`:fallback);
+            if(generation.outcome==="cancelled"){
+              notice={type:"info",message:"Generazione PDF annullata."};
+            }else if(generation.outcome==="timeout"){
+              notice={type:"error",message:"La generazione PDF ha superato 5 secondi. Schermata sbloccata: verifica la connessione e riprova."};
+            }else{
+              console.error("PDF generation failed",error);
+              const fallback=outputMode==="view"?"Impossibile caricare o visualizzare il PDF. Verifica la connessione e riprova.":outputMode==="share"?"Impossibile condividere il PDF. Riprova.":outputMode==="print"?"Impossibile preparare la stampa PDF. Riprova.":"Errore durante la generazione PDF. Riprova.";
+              notice={type:"error",message:error instanceof Error?`${fallback} ${error.message}`:fallback};
+            }
           }finally{
+            window.clearTimeout(timeoutId);
+            if(activePdfGeneration===generation)activePdfGeneration=null;
             unified.disabled=false;
             unified.textContent="Visualizza PDF";
-            document.dispatchEvent(new CustomEvent("cleanhouse-pdf-generation",{detail:{busy:false,outputMode}}));
+            document.dispatchEvent(new CustomEvent("cleanhouse-pdf-generation",{detail:{busy:false,outputMode,notice}}));
           }
         });
       }
@@ -5400,39 +5472,63 @@ f("div",{children:"• Ceratura scale se presente marmo"})
   document.body.append(whatsappFab);
 
   let generationBusy=false;
+  let noticeTimer;
   function serviceButtons(){
     return Array.from(document.querySelectorAll("button")).filter(button=>/^Scarica PDF (Pulizia|Rotazione|Giardini)\b/.test(button.textContent.trim()));
   }
   function updateEnabled(){
     const enabled=serviceButtons().length>0;
     bar.classList.toggle("is-disabled",!enabled);
-    const mobileBusy=generationBusy&&window.matchMedia("(max-width:760px)").matches;
-    [view,share].forEach((button,index)=>{
-      button.disabled=mobileBusy;
-      button.setAttribute("aria-disabled",String(!enabled||mobileBusy));
-      button.setAttribute("aria-label",mobileBusy?"Preparazione PDF...":index===0?"Visualizza PDF":"Condividi PDF");
+    [view,download,print,share].forEach(button=>{
+      button.disabled=generationBusy;
+      button.setAttribute("aria-disabled",String(!enabled||generationBusy));
     });
-    [download,print].forEach(button=>button.setAttribute("aria-disabled",String(!enabled)));
+    view.setAttribute("aria-label",generationBusy?"Preparazione PDF...":"Visualizza PDF");
+    share.setAttribute("aria-label",generationBusy?"Preparazione PDF...":"Condividi PDF");
   }
-  function showPdfLoading(){
-    if(document.getElementById("combined-pdf-loading"))return;
+  function showPdfNotice(notice){
+    document.getElementById("combined-pdf-notice")?.remove();
+    window.clearTimeout(noticeTimer);
+    const message=document.createElement("div");
+    message.id="combined-pdf-notice";
+    message.setAttribute("role",notice.type==="error"?"alert":"status");
+    message.setAttribute("aria-live",notice.type==="error"?"assertive":"polite");
+    message.textContent=notice.message;
+    const isError=notice.type==="error";
+    message.style.cssText=`position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:99998;max-width:calc(100vw - 24px);box-sizing:border-box;padding:12px 16px;border:1px solid ${isError?"#fecaca":"#bfdbfe"};border-radius:12px;background:${isError?"#fef2f2":"#eff6ff"};color:${isError?"#991b1b":"#1e3a8a"};box-shadow:0 8px 24px rgba(15,23,42,.14);font:600 14px/1.4 Arial,sans-serif;pointer-events:none`;
+    document.body.append(message);
+    noticeTimer=window.setTimeout(()=>message.remove(),8000);
+  }
+  function showPdfLoading(cancel){
+    window.clearTimeout(noticeTimer);
+    document.getElementById("combined-pdf-notice")?.remove();
+    document.getElementById("combined-pdf-loading")?.remove();
     const loading=document.createElement("div");
     loading.id="combined-pdf-loading";
-    loading.setAttribute("role","status");
-    loading.setAttribute("aria-live","polite");
-    loading.textContent="Preparazione PDF...";
-    loading.style.cssText="position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(15,23,42,.42);color:#0a1931;font:700 18px Arial,sans-serif";
+    loading.setAttribute("role","group");
+    loading.setAttribute("aria-label","Preparazione PDF");
+    loading.style.cssText="position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:99998;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#0a1931;box-shadow:0 8px 24px rgba(15,23,42,.16);font:700 14px/1.35 Arial,sans-serif;pointer-events:auto";
     const message=document.createElement("span");
-    message.textContent=loading.textContent;
-    message.style.cssText="padding:18px 22px;border-radius:14px;background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.2)";
-    loading.replaceChildren(message);
+    message.textContent="Preparazione PDF...";
+    message.setAttribute("role","status");
+    message.setAttribute("aria-live","polite");
+    const cancelButton=document.createElement("button");
+    cancelButton.type="button";
+    cancelButton.textContent="Annulla";
+    cancelButton.setAttribute("aria-label","Annulla generazione PDF");
+    cancelButton.style.cssText="flex:0 0 auto;min-height:36px;padding:7px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#0a1931;font:700 13px Arial,sans-serif;cursor:pointer;touch-action:manipulation";
+    cancelButton.addEventListener("click",()=>cancel?.());
+    loading.append(message,cancelButton);
     document.body.append(loading);
   }
   document.addEventListener("cleanhouse-pdf-generation",event=>{
-    generationBusy=event.detail?.busy===true;
+    const detail=event.detail||{};
+    generationBusy=detail.busy===true;
     const isMobile=window.matchMedia("(max-width:760px)").matches;
-    if(isMobile&&generationBusy)showPdfLoading();
+    if(isMobile&&generationBusy)showPdfLoading(detail.cancel);
     else document.getElementById("combined-pdf-loading")?.remove();
+    if(!generationBusy&&detail.notice)showPdfNotice(detail.notice);
+    else if(!generationBusy)document.getElementById("combined-pdf-notice")?.remove();
     updateEnabled();
   });
   function runPdfAction(outputMode){
