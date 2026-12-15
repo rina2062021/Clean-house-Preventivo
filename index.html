@@ -5010,6 +5010,46 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       });
     }
 
+    function createPdfBlobPreview(pdfBlob){
+      const previousPreview=document.getElementById("combined-pdf-blob-preview");
+      previousPreview?._cleanup?.();
+      const pdfUrl=URL.createObjectURL(pdfBlob);
+      const overlay=document.createElement("section");
+      overlay.id="combined-pdf-blob-preview";
+      overlay.setAttribute("role","dialog");
+      overlay.setAttribute("aria-modal","true");
+      overlay.setAttribute("aria-label","Anteprima PDF");
+      overlay.style.cssText="position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;background:#f8fafc;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)";
+
+      const toolbar=document.createElement("div");
+      toolbar.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#fff;border-bottom:1px solid #e2e8f0;font:600 14px Arial,sans-serif";
+      const title=document.createElement("strong");
+      title.textContent="Preventivo PDF";
+      const close=document.createElement("button");
+      close.type="button";
+      close.textContent="Chiudi";
+      close.style.cssText="border:1px solid #cbd5e1;border-radius:999px;background:#fff;padding:8px 14px;font:600 14px Arial,sans-serif";
+
+      const frame=document.createElement("iframe");
+      frame.title="Anteprima preventivo PDF";
+      frame.style.cssText="flex:1 1 auto;width:100%;min-height:0;border:0;background:#fff";
+      frame.src=`${pdfUrl}#view=FitH`;
+
+      const cleanup=()=>{
+        overlay.remove();
+        URL.revokeObjectURL(pdfUrl);
+      };
+      overlay._cleanup=cleanup;
+      close.addEventListener("click",cleanup,{once:true});
+      toolbar.append(title,close);
+      overlay.append(toolbar,frame);
+      overlay.addEventListener("keydown",event=>{
+        if(event.key==="Escape")cleanup();
+      });
+      document.body.append(overlay);
+      close.focus();
+    }
+
     function fitPagesToPrintableArea(pages,pageHeightMm=297){
       return pages.map((page,index)=>{
         const originalStyle=page.getAttribute("style");
@@ -5123,22 +5163,6 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       iframe.src=`${pdfUrl}#view=Fit`;
     }
 
-    function openPdfInWindow(pdfBlob,outputWindow){
-      const previewUrl=URL.createObjectURL(pdfBlob);
-      try{
-        outputWindow.location.replace(`${previewUrl}#view=FitH`);
-      }catch(error){
-        URL.revokeObjectURL(previewUrl);
-        throw error;
-      }
-      const cleanupPreviewUrl=window.setInterval(()=>{
-        if(outputWindow.closed){
-          window.clearInterval(cleanupPreviewUrl);
-          URL.revokeObjectURL(previewUrl);
-        }
-      },1000);
-    }
-
     async function copyPublicLink(){
       const publicLink="https://www.chcleanhouse.it";
       if(navigator.clipboard?.writeText){
@@ -5182,7 +5206,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         }
       }
       downloadPdf(pdfBlob,fileName);
-      await copyPublicLink();
+      if(!window.matchMedia("(max-width:760px)").matches)await copyPublicLink();
     }
 
     async function ensureHtml2PdfLoaded(){
@@ -5259,14 +5283,14 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       }
     }
 
-    async function exportCombined(modes,outputMode="download",outputWindow=null){
+    async function exportCombined(modes,outputMode="download"){
       const {pdfBlob,previewRoot}=await generatePdfBlob(modes);
       if(outputMode==="download"){
         downloadPdf(pdfBlob,"Preventivo-Clean-House.pdf");
       }else if(outputMode==="print"){
         printPdf(pdfBlob);
       }else if(outputMode==="view"){
-        if(outputWindow)openPdfInWindow(pdfBlob,outputWindow);
+        if(window.matchMedia("(max-width:760px)").matches)createPdfBlobPreview(pdfBlob);
         else createPreview(previewRoot,modes);
       }else if(outputMode==="share"){
         await sharePdf(pdfBlob,"Preventivo.pdf");
@@ -5292,27 +5316,24 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         unified.addEventListener("click",async()=>{
           const currentModes=selectedModes(originalButtons());
           const outputMode=unified._pdfOutputMode||"download";
-          const outputWindow=unified._pdfOutputWindow||null;
           unified._pdfOutputMode=null;
-          unified._pdfOutputWindow=null;
           if(!currentModes.length){
-            outputWindow?.close();
             alert("Seleziona un servizio");
             return;
           }
           unified.disabled=true;
           unified.textContent="Preparazione PDF...";
+          document.dispatchEvent(new CustomEvent("cleanhouse-pdf-generation",{detail:{busy:true,outputMode}}));
           try{
-            await exportCombined(currentModes,outputMode,outputWindow);
+            await exportCombined(currentModes,outputMode);
           }catch(error){
-            outputWindow?.close();
             console.error("PDF generation failed",error);
             const fallback=outputMode==="view"?"Impossibile caricare o visualizzare il PDF. Verifica la connessione e riprova.":outputMode==="share"?"Impossibile condividere il PDF. Riprova.":outputMode==="print"?"Impossibile preparare la stampa PDF. Riprova.":"Errore durante la generazione PDF. Riprova.";
             alert(error instanceof Error?`${fallback} ${error.message}`:fallback);
           }finally{
             unified.disabled=false;
-            const currentModes=selectedModes(originalButtons());
             unified.textContent="Visualizza PDF";
+            document.dispatchEvent(new CustomEvent("cleanhouse-pdf-generation",{detail:{busy:false,outputMode}}));
           }
         });
       }
@@ -5378,13 +5399,52 @@ f("div",{children:"• Ceratura scale se presente marmo"})
   whatsappFab.innerHTML='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3.8 20l1.2-4.1a8.2 8.2 0 1 1 15.2-4.2Z"/><path d="M8.8 8.2c-.3-.4-.5-.4-.8-.4-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.2s.9 2.6 1.1 2.8c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.7 3.3.6.5-.1 1.5-.6 1.7-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3l-1.9-.9c-.2-.1-.4-.1-.6.2-.2.3-.7.9-.9 1-.2.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.4c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.9-2.1-.2-.5-.4-.5-.6-.5H8.8Z"/></svg>';
   document.body.append(whatsappFab);
 
+  let generationBusy=false;
   function serviceButtons(){
     return Array.from(document.querySelectorAll("button")).filter(button=>/^Scarica PDF (Pulizia|Rotazione|Giardini)\b/.test(button.textContent.trim()));
   }
   function updateEnabled(){
     const enabled=serviceButtons().length>0;
     bar.classList.toggle("is-disabled",!enabled);
-    [view,download,print,share].forEach(button=>button.setAttribute("aria-disabled",String(!enabled)));
+    const mobileBusy=generationBusy&&window.matchMedia("(max-width:760px)").matches;
+    [view,share].forEach((button,index)=>{
+      button.disabled=mobileBusy;
+      button.setAttribute("aria-disabled",String(!enabled||mobileBusy));
+      button.setAttribute("aria-label",mobileBusy?"Preparazione PDF...":index===0?"Visualizza PDF":"Condividi PDF");
+    });
+    [download,print].forEach(button=>button.setAttribute("aria-disabled",String(!enabled)));
+  }
+  function showPdfLoading(){
+    if(document.getElementById("combined-pdf-loading"))return;
+    const loading=document.createElement("div");
+    loading.id="combined-pdf-loading";
+    loading.setAttribute("role","status");
+    loading.setAttribute("aria-live","polite");
+    loading.textContent="Preparazione PDF...";
+    loading.style.cssText="position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(15,23,42,.42);color:#0a1931;font:700 18px Arial,sans-serif";
+    const message=document.createElement("span");
+    message.textContent=loading.textContent;
+    message.style.cssText="padding:18px 22px;border-radius:14px;background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.2)";
+    loading.replaceChildren(message);
+    document.body.append(loading);
+  }
+  document.addEventListener("cleanhouse-pdf-generation",event=>{
+    generationBusy=event.detail?.busy===true;
+    const isMobile=window.matchMedia("(max-width:760px)").matches;
+    if(isMobile&&generationBusy)showPdfLoading();
+    else document.getElementById("combined-pdf-loading")?.remove();
+    updateEnabled();
+  });
+  function runPdfAction(outputMode){
+    if(generationBusy||!requireService())return;
+    const combinedPdfButton=document.querySelector('[data-combined-pdf-button="true"]');
+    if(!combinedPdfButton){
+      alert("Impossibile preparare il PDF selezionato.");
+      return;
+    }
+    if(combinedPdfButton.disabled)return;
+    combinedPdfButton._pdfOutputMode=outputMode;
+    combinedPdfButton.click();
   }
   function requireService(){
     if(bar.classList.contains("is-disabled")){
@@ -5392,28 +5452,6 @@ f("div",{children:"• Ceratura scale se presente marmo"})
       return false;
     }
     return true;
-  }
-  function runPdfAction(outputMode){
-    if(!requireService())return;
-    const combinedPdfButton=document.querySelector('[data-combined-pdf-button="true"]');
-    if(!combinedPdfButton){
-      alert("Impossibile preparare il PDF selezionato.");
-      return;
-    }
-    if(combinedPdfButton.disabled)return;
-    let outputWindow=null;
-    if(outputMode==="view"&&window.matchMedia("(max-width:760px)").matches){
-      outputWindow=window.open("about:blank","_blank");
-      if(!outputWindow){
-        alert("Il browser ha bloccato l'apertura del PDF. Consenti l'apertura in una nuova scheda e riprova.");
-        return;
-      }
-      outputWindow.document.title="Preparazione PDF";
-      outputWindow.document.body.textContent="Preparazione PDF...";
-    }
-    combinedPdfButton._pdfOutputMode=outputMode;
-    combinedPdfButton._pdfOutputWindow=outputWindow;
-    combinedPdfButton.click();
   }
   view.addEventListener("click",()=>runPdfAction("view"));
   download.addEventListener("click",()=>runPdfAction("download"));
