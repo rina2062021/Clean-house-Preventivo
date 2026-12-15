@@ -3173,6 +3173,104 @@ body:not(.pdf-export-active) #root .number-stepper:has(> input[aria-label="Numer
     flex-basis:40px !important;
   }
 }
+@media (min-width:761px) {
+  body:not(.pdf-export-active) main.no-print [role="tablist"][aria-label="Tipo rifiuto"] {
+    display:grid !important;
+    grid-template-columns:repeat(7,minmax(0,1fr)) !important;
+    grid-template-rows:16px 54px !important;
+    align-items:stretch !important;
+    gap:8px !important;
+    width:100% !important;
+    min-width:0 !important;
+  }
+  body:not(.pdf-export-active) main.no-print [role="tablist"][aria-label="Tipo rifiuto"]::before {
+    content:"TIPO DI RACCOLTA";
+    grid-column:1 / -1;
+    grid-row:1;
+    align-self:end;
+    color:#64748b;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.08em;
+    line-height:16px;
+  }
+  body:not(.pdf-export-active) main.no-print [role="tablist"][aria-label="Tipo rifiuto"] > [role="tab"] {
+    box-sizing:border-box !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    min-width:0 !important;
+    height:54px !important;
+    min-height:54px !important;
+    padding:6px 4px !important;
+    border:1px solid #e2e8f0 !important;
+    border-radius:14px !important;
+    background:#fff !important;
+    color:#0a1931 !important;
+    font-size:13px !important;
+    font-weight:700 !important;
+    line-height:1.15 !important;
+    text-align:center !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+  }
+  body:not(.pdf-export-active) main.no-print [role="tablist"][aria-label="Tipo rifiuto"] > [role="tab"][aria-selected="true"] {
+    border-color:#0a1931 !important;
+    background:#0a1931 !important;
+    color:#fff !important;
+  }
+  body:not(.pdf-export-active) main.no-print [role="group"][aria-label^="Giorni raccolta"] {
+    display:grid !important;
+    grid-template-columns:repeat(7,minmax(0,1fr)) !important;
+    grid-template-rows:16px 54px !important;
+    align-items:stretch !important;
+    gap:8px !important;
+    width:100% !important;
+    min-width:0 !important;
+  }
+  body:not(.pdf-export-active) main.no-print [role="group"][aria-label^="Giorni raccolta"]::before {
+    content:"GIORNI";
+    grid-column:1 / -1;
+    grid-row:1;
+    align-self:end;
+    color:#64748b;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.08em;
+    line-height:16px;
+  }
+  body:not(.pdf-export-active) main.no-print [role="group"][aria-label^="Giorni raccolta"] > button {
+    box-sizing:border-box !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:6px !important;
+    width:100% !important;
+    min-width:0 !important;
+    height:54px !important;
+    min-height:54px !important;
+    padding:6px 4px !important;
+    border:1px solid #e2e8f0 !important;
+    border-radius:14px !important;
+    background:#fff !important;
+    color:#64748b !important;
+    font-size:14px !important;
+    font-weight:600 !important;
+    line-height:1.2 !important;
+    white-space:nowrap !important;
+  }
+  body:not(.pdf-export-active) main.no-print [role="group"][aria-label^="Giorni raccolta"] > button > span {
+    flex:0 0 auto !important;
+    font-size:16px !important;
+    line-height:1 !important;
+  }
+  body:not(.pdf-export-active) main.no-print [role="group"][aria-label^="Giorni raccolta"] > button[aria-pressed="true"] {
+    border-color:#0a1931 !important;
+    background:#0a1931 !important;
+    color:#fff !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -4009,6 +4107,34 @@ Link verifica: ${Dt}
             overflow:hidden !important;
             break-inside:avoid !important;
             page-break-inside:avoid !important;
+          }
+          #pdf-export-template {
+            display:block !important;
+            width:210mm !important;
+            max-width:210mm !important;
+            height:auto !important;
+            min-height:0 !important;
+            max-height:none !important;
+            margin:0 !important;
+            padding:0 !important;
+          }
+          #pdf-export-template > div {
+            display:flex !important;
+            width:210mm !important;
+            height:296.7mm !important;
+            min-height:0 !important;
+            max-height:296.7mm !important;
+            box-sizing:border-box !important;
+            margin:0 !important;
+            overflow:hidden !important;
+            break-inside:avoid !important;
+            page-break-inside:avoid !important;
+            break-after:avoid !important;
+            page-break-after:avoid !important;
+          }
+          #pdf-export-template > div + div {
+            break-before:page !important;
+            page-break-before:always !important;
           }
           body > div > header,
           body > div > main,
@@ -4898,7 +5024,7 @@ f("div",{children:"• Ceratura scale se presente marmo"})
         content.style.cssText=`position:absolute;top:0;left:${(availableWidth-naturalWidth*scale)/2}px;width:${naturalWidth}px;height:${naturalHeight}px;box-sizing:border-box;padding:${pageStyle.padding};background:${pageStyle.backgroundColor};color:${pageStyle.color};font-family:${pageStyle.fontFamily};font-size:${pageStyle.fontSize};line-height:${pageStyle.lineHeight};display:flex;flex-direction:column;justify-content:${pageStyle.justifyContent};gap:${pageStyle.gap};transform:scale(${scale});transform-origin:top left;overflow:hidden`;
         originalChildren.forEach((child)=>content.append(child));
         page.replaceChildren(content);
-        page.style.cssText=`position:relative;display:block;width:210mm;height:${pageHeightMm}mm;min-height:${pageHeightMm}mm;max-height:${pageHeightMm}mm;box-sizing:border-box;margin:0;padding:0;overflow:hidden;transform:none;break-before:${index===0?"auto":"page"};page-break-before:${index===0?"auto":"always"};break-inside:avoid;page-break-inside:avoid;break-after:${index===pages.length-1?"auto":"page"};page-break-after:${index===pages.length-1?"auto":"always"};background:#fff`;
+        page.style.cssText=`position:relative;display:block;width:210mm;height:${pageHeightMm}mm;min-height:0;max-height:${pageHeightMm}mm;box-sizing:border-box;margin:0;padding:0;overflow:hidden;transform:none;break-before:${index===0?"auto":"page"};page-break-before:${index===0?"auto":"always"};break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid;background:#fff`;
         return {page,content,originalChildren,originalStyle};
       });
     }
